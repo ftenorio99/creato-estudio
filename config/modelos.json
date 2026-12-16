@@ -1,5 +1,5 @@
 {
-  "_nota": "Preços estimados de dez/2026, em USD. 'id' nulo = identificador ainda não confirmado; confirme antes do primeiro uso (OpenRouter: `npm run modelos`; Kie: página do modelo em docs.kie.ai). Os ids do Kie abaixo vieram da documentação pública, mas ainda não foram testados com uma chave real.",
+  "_nota": "Preços estimados de dez/2026, em USD. 'id' nulo = identificador ainda não confirmado; confirme antes do primeiro uso (OpenRouter: `npm run modelos`; Kie: página do modelo em docs.kie.ai). seedream/4.5-text-to-image foi testado com chave real em 16/12/2026; nano-banana-2 ainda não.",
   "ordem_de_provedores": [
     "kie",
     "openrouter",
@@ -13,7 +13,9 @@
       "auth": "Authorization: Bearer $KIE_API_KEY",
       "docs": "https://docs.kie.ai",
       "obs": "Assíncrono: devolve data.taskId. Estados: waiting, queuing, generating, success, fail. Resultado em data.resultJson (string) → resultUrls; as URLs expiram em ~24 h. Tarefas podem travar: há tempo limite.",
-      "consultar": "GET /api/v1/jobs/recordInfo?taskId=..."
+      "consultar": "GET /api/v1/jobs/recordInfo?taskId=...",
+      "usd_por_credito": 0.005,
+      "obs_credito": "Valor do crédito a confirmar no painel do Kie (pacote comprado ÷ créditos recebidos). Com ele, o custo registrado é o real: créditos consumidos × valor."
     },
     "openrouter": {
       "base": "https://openrouter.ai",
@@ -34,7 +36,7 @@
   "tarefas": {
     "imagem_volume": {
       "modelo": "Seedream 4.5",
-      "preco_estimado": 0.025,
+      "preco_estimado": 0.0325,
       "unidade": "imagem",
       "ids": {
         "kie": "seedream/4.5-text-to-image",
@@ -43,7 +45,7 @@
       "entrada": {
         "quality": "basic"
       },
-      "obs": "Seedream 5.5 existe no Kie e é mais barato (~0,018), mas o id não foi confirmado. Preço do 4.5 é chute conservador: conferir no painel do Kie."
+      "obs": "1º teste real em 16/12/2026: 6,5 créditos por imagem 2048x2048. Seedream 5.5 existe no Kie e é mais barato, mas o id não foi confirmado."
     },
     "imagem_edicao": {
       "modelo": "Nano Banana 2",

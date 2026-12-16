@@ -21,7 +21,9 @@ export async function gerarImagens({ projeto, prompt, nome = 'conceito', n = 1, 
   if (!/^[a-z0-9][a-z0-9-]*$/.test(nome)) throw new Error('--nome inválido (use letras minúsculas, números e hífen)');
   if (!prompt?.trim()) throw new Error('--prompt é obrigatório');
   if (!(Number.isInteger(n) && n >= 1 && n <= 8)) throw new Error('--n deve ser um número de 1 a 8');
-  const cfg = JSON.parse(readFileSync(join(raiz, 'config', 'modelos.json'), 'utf8')).tarefas[tarefa];
+  const config = JSON.parse(readFileSync(join(raiz, 'config', 'modelos.json'), 'utf8'));
+  const cfg = config.tarefas[tarefa];
+  const usdPorCredito = config.provedores?.kie?.usd_por_credito;
   const modelo = cfg?.ids?.kie;
   if (!modelo) throw new Error(`A tarefa "${tarefa}" não tem modelo do Kie confirmado em config/modelos.json`);
 
@@ -39,7 +41,7 @@ export async function gerarImagens({ projeto, prompt, nome = 'conceito', n = 1, 
   const ids = [];
   for (let i = 0; i < n; i++) ids.push(await kie.criarTarefa(modelo, input));
 
-  const feitos = [], falhas = [];
+  const feitos = [], falhas = []; let gasto = 0;
   for (const taskId of ids) {
     try {
       const { urls, creditos } = await kie.esperar(taskId);
@@ -49,12 +51,16 @@ export async function gerarImagens({ projeto, prompt, nome = 'conceito', n = 1, 
         const arq = `${nome}-v${v}${ext}`;
         writeFileSync(join(dir, arq), await kie.baixar(url), { flag: 'wx' });
         writeFileSync(join(dir, `${nome}-v${v}.json`), JSON.stringify({ arquivo: arq, versao: v, pai: null, prompt, formato, tarefa, provedor: 'kie', modelo, taskId, creditos, quando: agora().toISOString() }, null, 2) + '\n', { flag: 'wx' });
-        registrar(projeto, { tarefa, provedor: 'kie', modelo, custo: cfg.preco_estimado, arquivo: `pecas/${arq}`, obs: creditos == null ? 'custo estimado' : `custo estimado; ${creditos} créditos Kie` }, raiz, agora());
+        // Custo real quando o Kie informa os créditos e o valor do crédito está configurado; senão, a estimativa.
+        const real = creditos != null && usdPorCredito > 0;
+        const custo = real ? Math.round(creditos * usdPorCredito * 1e6) / 1e6 : cfg.preco_estimado;
+        registrar(projeto, { tarefa, provedor: 'kie', modelo, custo, arquivo: `pecas/${arq}`, obs: real ? `${creditos} créditos Kie` : 'custo estimado' }, raiz, agora());
+        gasto += custo;
         feitos.push(arq);
       }
     } catch (e) { falhas.push({ taskId, erro: e.message }); }
   }
-  return { feitos, falhas, estimativa };
+  return { feitos, falhas, estimativa, gasto: Math.round(gasto * 1e6) / 1e6 };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -65,7 +71,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const r = await gerarImagens({ projeto: pos[0], prompt: op.prompt, nome: op.nome, n: op.n ? Number(op.n) : 1, formato: op.formato, tarefa: op.tarefa, confirmado: !!op.confirmado });
     for (const f of r.feitos) console.log(`Gerado: projetos/${pos[0]}/pecas/${f}`);
     for (const f of r.falhas) console.error(`Falhou (${f.taskId}): ${f.erro}`);
-    console.log(`${r.feitos.length} imagem(ns), ${r.falhas.length} falha(s). Custo estimado registrado: US$ ${(r.feitos.length * (r.estimativa / (r.feitos.length + r.falhas.length || 1))).toFixed(3)}.`);
+    console.log(`${r.feitos.length} imagem(ns), ${r.falhas.length} falha(s). Custo registrado: US$ ${r.gasto.toFixed(4)}.`);
     if (r.falhas.length) process.exitCode = 1;
   } catch (e) { console.error('Erro: ' + e.message); process.exitCode = 1; }
 }

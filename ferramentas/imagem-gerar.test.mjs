@@ -28,7 +28,17 @@ test('gera N imagens com versões, metadados e custo registrado', async () => {
   assert.equal(p.chamadas[0][1].aspect_ratio, '9:16');
   const meta = JSON.parse(readFileSync(join(r, 'projetos/tenis/pecas/conceito-v2.json'), 'utf8'));
   assert.equal(meta.prompt, 'um tênis'); assert.equal(meta.taskId, 't2');
-  assert.equal(readFileSync(join(r, 'projetos/tenis/custos.jsonl'), 'utf8').trim().split('\n').length, 3);
+  const linhas = readFileSync(join(r, 'projetos/tenis/custos.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.equal(linhas.length, 3);
+  assert.equal(linhas[0].custo, 0.02); // 4 créditos × US$ 0,005: custo real, não a estimativa
+  assert.equal(out.gasto, 0.06);
+});
+
+test('sem créditos informados, registra a estimativa', async () => {
+  const r = raizNova(), p = falso({ esperar: async (id) => ({ urls: [`https://c/${id}.png`], creditos: null }) });
+  const out = await gerarImagens({ projeto: 'a', prompt: 'x', raiz: r, provedor: p });
+  assert.equal(out.gasto, 0.0325);
+  assert.match(readFileSync(join(r, 'projetos/a/custos.jsonl'), 'utf8'), /custo estimado/);
 });
 
 test('segunda rodada continua a numeração e não sobrescreve', async () => {
