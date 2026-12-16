@@ -21,5 +21,15 @@ Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Co
 - `marca/`: identidade do creato (ícones, logos, `tokens.css`).
 - `docs/`: plano do projeto e linha editorial da família de apps.
 
+## Ferramentas prontas
+- `npm run custos`: gasto do mês contra o teto. `node ferramentas/custos.mjs checar <valor>` responde `ok`, `perguntar` ou `bloqueado`; rodar **antes** de toda chamada paga. `node ferramentas/custos.mjs registrar <projeto> --tarefa ... --custo ... --provedor ... --modelo ... --arquivo ...` rodar **depois** de cada chamada paga.
+- `npm run modelos [filtro]`: lista os identificadores de modelos de vídeo do OpenRouter.
+- `npx hyperframes`: CLI de vídeo (init, preview, check, render). Skills: `npm run skills` instala em `~/.claude/skills`.
+- `npm test`: testes das ferramentas.
+
+## HyperFrames: cuidados
+- Usar só o framework aberto, a CLI e as skills. Ignorar os convites da CLI para o HyperFrames Studio e para a nuvem da HeyGen (`share`, `cloud render`): têm plano pago e sobem arquivos para fora.
+- Telemetria desligada: manter `HYPERFRAMES_NO_TELEMETRY=1` no ambiente.
+
 ## Estado
-Fase 0 (fundação) iniciada: estrutura, regras e configuração. Nenhuma ferramenta implementada ainda. Ver `docs/plano.md`.
+Fase 0 (fundação) concluída: estrutura, regras, configuração, script de custos com testes e HyperFrames instalado e testado (render de 10 s). Pendente: confirmar os identificadores de modelo em `config/modelos.json` (campos `ids` nulos) e criar as contas de provedor. Próxima: fase 1 (motor de imagem). Ver `docs/plano.md`.

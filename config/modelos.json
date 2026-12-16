@@ -1,10 +1,31 @@
 {
-  "_nota": "Rascunho da fase 0. Os identificadores exatos de cada modelo em cada provedor ainda precisam ser confirmados antes do primeiro uso. Preços de dez/2026, em USD.",
+  "_nota": "Preços estimados de dez/2026, em USD. 'id' nulo = identificador ainda não confirmado; confirme antes do primeiro uso (OpenRouter: `npm run modelos`; Kie: página do modelo em docs.kie.ai).",
   "ordem_de_provedores": ["kie", "openrouter", "replicate"],
+  "provedores": {
+    "kie": {
+      "base": "https://api.kie.ai",
+      "criar": "POST /api/v1/jobs/createTask",
+      "corpo": "{ model, input: {...}, callBackUrl? }",
+      "auth": "Authorization: Bearer $KIE_API_KEY",
+      "docs": "https://docs.kie.ai",
+      "obs": "Assíncrono: devolve data.taskId; consultar pelo endpoint de detalhes da tarefa (caminho a confirmar na doc). Tarefas podem travar: aplicar tempo limite e cair para o próximo provedor."
+    },
+    "openrouter": {
+      "base": "https://openrouter.ai",
+      "criar": "POST /api/v1/videos",
+      "consultar": "GET /api/v1/videos/{id}",
+      "baixar": "GET /api/v1/videos/{id}/content?index=0",
+      "listar_modelos": "GET /api/v1/videos/models",
+      "auth": "Authorization: Bearer $OPENROUTER_API_KEY",
+      "docs": "https://openrouter.ai/docs/guides/overview/multimodal/video-generation.md",
+      "obs": "O custo real vem em usage.cost na consulta; registrar esse valor, não a estimativa."
+    },
+    "replicate": { "base": "https://api.replicate.com", "auth": "Authorization: Bearer $REPLICATE_API_TOKEN", "obs": "Opcional." }
+  },
   "tarefas": {
-    "imagem_volume": { "modelo": "Seedream 5.5", "preco_estimado": 0.018, "unidade": "imagem" },
-    "imagem_edicao": { "modelo": "Nano Banana 2.1", "preco_estimado": 0.02, "unidade": "imagem" },
-    "video_rascunho": { "modelo": "LTX-2.5 Fast", "preco_estimado": 0.03, "unidade": "segundo" },
-    "video_final": { "modelo": "Wan 3.0", "preco_estimado": 0.04, "unidade": "segundo" }
+    "imagem_volume": { "modelo": "Seedream 5.5", "preco_estimado": 0.018, "unidade": "imagem", "ids": { "kie": null, "openrouter": null } },
+    "imagem_edicao": { "modelo": "Nano Banana 2.1", "preco_estimado": 0.02, "unidade": "imagem", "ids": { "kie": null, "openrouter": null } },
+    "video_rascunho": { "modelo": "LTX-2.5 Fast", "preco_estimado": 0.03, "unidade": "segundo", "ids": { "replicate": null } },
+    "video_final": { "modelo": "Wan 3.0", "preco_estimado": 0.04, "unidade": "segundo", "ids": { "kie": null, "openrouter": null } }
   }
 }
