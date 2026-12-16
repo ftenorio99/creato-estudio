@@ -24,7 +24,8 @@ test('gera N imagens com versões, metadados e custo registrado', async () => {
   const r = raizNova(), p = falso();
   const out = await gerarImagens({ projeto: 'tenis', prompt: 'um tênis', n: 3, formato: '9:16', raiz: r, provedor: p });
   assert.deepEqual(out.feitos, ['conceito-v1.png', 'conceito-v2.png', 'conceito-v3.png']);
-  assert.equal(p.chamadas[0][0], 'seedream/4.5-text-to-image');
+  assert.equal(p.chamadas[0][0], 'seedream/5-5-text-to-image');
+  assert.equal(p.chamadas[0][1].size, '1K');
   assert.equal(p.chamadas[0][1].aspect_ratio, '9:16');
   const meta = JSON.parse(readFileSync(join(r, 'projetos/tenis/pecas/conceito-v2.json'), 'utf8'));
   assert.equal(meta.prompt, 'um tênis'); assert.equal(meta.taskId, 't2');
@@ -37,7 +38,7 @@ test('gera N imagens com versões, metadados e custo registrado', async () => {
 test('sem créditos informados, registra a estimativa', async () => {
   const r = raizNova(), p = falso({ esperar: async (id) => ({ urls: [`https://c/${id}.png`], creditos: null }) });
   const out = await gerarImagens({ projeto: 'a', prompt: 'x', raiz: r, provedor: p });
-  assert.equal(out.gasto, 0.0325);
+  assert.equal(out.gasto, 0.0072);
   assert.match(readFileSync(join(r, 'projetos/a/custos.jsonl'), 'utf8'), /custo estimado/);
 });
 
@@ -59,9 +60,9 @@ test('falha de uma tarefa não perde as outras nem cobra a que falhou', async ()
 
 test('teto do mês bloqueia e limite por tarefa pede confirmação, sem chamar o provedor', async () => {
   const p = falso();
-  const r1 = raizNova({ teto_mensal: 0.01, perguntar_acima_de_por_tarefa: 1 });
+  const r1 = raizNova({ teto_mensal: 0.001, perguntar_acima_de_por_tarefa: 1 });
   await assert.rejects(gerarImagens({ projeto: 'a', prompt: 'x', n: 1, raiz: r1, provedor: p }), /Bloqueado/);
-  const r2 = raizNova({ teto_mensal: 15, perguntar_acima_de_por_tarefa: 0.01 });
+  const r2 = raizNova({ teto_mensal: 15, perguntar_acima_de_por_tarefa: 0.001 });
   await assert.rejects(gerarImagens({ projeto: 'a', prompt: 'x', n: 1, raiz: r2, provedor: p }), /confirmação/);
   assert.equal(p.chamadas.length, 0);
   const ok = await gerarImagens({ projeto: 'a', prompt: 'x', n: 1, raiz: r2, provedor: p, confirmado: true });
@@ -73,7 +74,7 @@ test('entradas inválidas são recusadas', async () => {
   await assert.rejects(gerarImagens({ projeto: '../x', prompt: 'x', raiz: r, provedor: p }));
   await assert.rejects(gerarImagens({ projeto: 'a', prompt: ' ', raiz: r, provedor: p }));
   await assert.rejects(gerarImagens({ projeto: 'a', prompt: 'x', n: 99, raiz: r, provedor: p }));
-  await assert.rejects(gerarImagens({ projeto: 'a', prompt: 'x', tarefa: 'video_final', raiz: r, provedor: p }), /não tem modelo do Kie/);
+  await assert.rejects(gerarImagens({ projeto: 'a', prompt: 'x', tarefa: 'nao-existe', raiz: r, provedor: p }), /não tem modelo do Kie/);
 });
 
 test('proximaVersao ignora outros nomes', () => {
@@ -102,4 +103,10 @@ test('kie: fail, tempo limite, HTTP de erro e chave ausente viram erros claros',
   await assert.rejects(mk(null, false, 402).criarTarefa('m', {}), /HTTP 402: saldo insuficiente/);
   await assert.rejects(mk({}).criarTarefa('m', {}), /não criou a tarefa/);
   assert.throws(() => criarKie({ chave: '' }), /KIE_API_KEY/);
+});
+
+test('kie: saldo lê data e recusa resposta sem número', async () => {
+  const mk = (c) => criarKie({ chave: 'k', fetch: async () => resp(c) });
+  assert.equal(await mk({ code: 200, data: 100.5 }).saldo(), 100.5);
+  await assert.rejects(mk({ code: 401, msg: 'chave inválida' }).saldo(), /chave inválida/);
 });

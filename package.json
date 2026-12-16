@@ -7,6 +7,7 @@
     "custos": "node ferramentas/custos.mjs",
     "modelos": "node ferramentas/modelos-listar.mjs",
     "imagem": "node ferramentas/imagem-gerar.mjs",
+    "saldo": "node ferramentas/saldo.mjs",
     "test": "node --test",
     "skills": "hyperframes skills update"
   },

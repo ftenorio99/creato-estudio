@@ -1,6 +1,6 @@
 // Adaptador do Kie.ai. Docs: https://docs.kie.ai
 // Criar: POST /api/v1/jobs/createTask  ·  Consultar: GET /api/v1/jobs/recordInfo?taskId=...
-// Estados: waiting, queuing, generating, success, fail. As URLs de resultado expiram em ~24 h: baixar logo.
+// Estados: waiting, queuing, generating, success, fail. Saldo: GET /api/v1/chat/credit. Baixar o resultado logo após a geração.
 const BASE = 'https://api.kie.ai';
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -51,5 +51,11 @@ export function criarKie({ chave = process.env.KIE_API_KEY, fetch: f = globalThi
     return Buffer.from(await r.arrayBuffer());
   }
 
-  return { criarTarefa, consultar, esperar, baixar };
+  async function saldo() {
+    const corpo = await json(await f(`${BASE}/api/v1/chat/credit`, { headers: cab }));
+    if (corpo.code !== 200 || typeof corpo.data !== 'number') throw new Error(`Kie não informou o saldo (código ${corpo.code}): ${corpo.msg ?? 'sem mensagem'}`);
+    return corpo.data;
+  }
+
+  return { criarTarefa, consultar, esperar, baixar, saldo };
 }
