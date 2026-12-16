@@ -1,0 +1,6 @@
+.env
+node_modules/
+projetos/*/pecas/
+projetos/*/saida/
+*.log
+.DS_Store

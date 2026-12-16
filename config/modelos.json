@@ -1,0 +1,10 @@
+{
+  "_nota": "Rascunho da fase 0. Os identificadores exatos de cada modelo em cada provedor ainda precisam ser confirmados antes do primeiro uso. Preços de dez/2026, em USD.",
+  "ordem_de_provedores": ["kie", "openrouter", "replicate"],
+  "tarefas": {
+    "imagem_volume": { "modelo": "Seedream 5.5", "preco_estimado": 0.018, "unidade": "imagem" },
+    "imagem_edicao": { "modelo": "Nano Banana 2.1", "preco_estimado": 0.02, "unidade": "imagem" },
+    "video_rascunho": { "modelo": "LTX-2.5 Fast", "preco_estimado": 0.03, "unidade": "segundo" },
+    "video_final": { "modelo": "Wan 3.0", "preco_estimado": 0.04, "unidade": "segundo" }
+  }
+}
