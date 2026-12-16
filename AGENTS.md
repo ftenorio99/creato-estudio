@@ -24,7 +24,7 @@ Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Co
 ## Ferramentas prontas
 - `npm run custos`: gasto do mês contra o teto. `node ferramentas/custos.mjs checar <valor>` responde `ok`, `perguntar` ou `bloqueado`; rodar **antes** de toda chamada paga. `node ferramentas/custos.mjs registrar <projeto> --tarefa ... --custo ... --provedor ... --modelo ... --arquivo ...` rodar **depois** de cada chamada paga.
 - `node ferramentas/imagem-gerar.mjs <projeto> --prompt "..." [--nome conceito] [--n 4] [--formato 9:16]`: gera imagens pelo Kie em `projetos/<projeto>/pecas/`, com versão, metadados (`.json` ao lado) e custo registrado. Checa o teto sozinha; se pedir confirmação, perguntar ao Fernando e repetir com `--confirmado`. Padrão: Seedream 5.5 em 1K (rascunho barato); `--tarefa imagem_final` usa o Seedream 4.5 em 2K, já testado com chave real.
-- `node ferramentas/imagem-editar.mjs <projeto> <arquivo> --prompt "..." [--com ref.png]`: edita uma peça pelo Kie (Nano Banana 2.1). Envia a imagem ao Kie. **Ainda não testada com chave real.**
+- `node ferramentas/imagem-editar.mjs <projeto> <arquivo> --prompt "..." [--com ref.png]`: edita uma peça pelo Kie (Nano Banana 2.1). Envia a imagem ao Kie. Testada com chave real em 16/12/2026 (4 créditos, saída em 1024 px).
 - `node ferramentas/recortar-fundo.mjs <projeto> <arquivo>`: remove o fundo no PC, grátis. Requer `pipx install "rembg[cpu,cli]"`.
 - `node ferramentas/formatos.mjs <projeto> <arquivo> [--formatos 1:1,4:5,9:16,16:9]`: recortes por formato, grátis.
 - `node ferramentas/titulo.mjs <projeto> <arquivo> --texto "..." [--posicao baixo|topo|centro] [--cor #121212] [--faixa]`: título na fonte da marca, grátis. Aplicar **depois** dos formatos.
@@ -39,4 +39,4 @@ Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Co
 - Telemetria desligada: manter `HYPERFRAMES_NO_TELEMETRY=1` no ambiente.
 
 ## Estado
-Fases 0 e 1 escritas. Testado com chave real: `imagem-gerar` (Seedream 4.5) e `saldo`. Testado só localmente: `formatos`, `titulo`, `recortar-fundo`. Só com respostas simuladas: `imagem-editar` e o Seedream 5.5 como padrão. Próxima: fase 2 (vídeo por código com HyperFrames). Ver `docs/plano.md`.
+Fases 0 e 1 escritas. Testado com chave real: `imagem-gerar` (Seedream 4.5), `imagem-editar` (Nano Banana 2.1) e `saldo`. Testado só localmente: `formatos`, `titulo`, `recortar-fundo`. Ainda sem teste real: o Seedream 5.5 como padrão de rascunho. Próxima: fase 2 (vídeo por código com HyperFrames). Ver `docs/plano.md`.
