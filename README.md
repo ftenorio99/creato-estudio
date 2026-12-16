@@ -5,7 +5,7 @@ Estúdio criativo pessoal no Claude Code. Você pede uma peça, a IA gera imagen
 <img src="marca/creato-logo.svg" alt="creato" height="48">
 
 ## Estado
-Fase 0 concluída: estrutura, regras, controle de custos e HyperFrames instalado. A geração por IA (fase 1) ainda não foi implementada.
+Fases 0 e 1: controle de custos, HyperFrames instalado e ferramentas de imagem (gerar, editar, recortar fundo, formatos e título). O vídeo (fase 2) ainda não foi implementado.
 
 - Plano: [docs/plano.md](docs/plano.md)
 - Regras do agente: [AGENTS.md](AGENTS.md)
@@ -13,7 +13,8 @@ Fase 0 concluída: estrutura, regras, controle de custos e HyperFrames instalado
 
 ## Primeiros passos
 ```bash
-npm install          # instala a CLI do HyperFrames
+npm install          # instala a CLI do HyperFrames e o sharp
+pipx install "rembg[cpu,cli]"  # recorte de fundo local (opcional)
 npm run skills       # instala as skills do HyperFrames para o Claude Code
 cp .env.example .env # depois preencha as chaves
 npm test             # confere as ferramentas

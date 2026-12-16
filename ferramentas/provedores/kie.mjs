@@ -2,6 +2,8 @@
 // Criar: POST /api/v1/jobs/createTask  ·  Consultar: GET /api/v1/jobs/recordInfo?taskId=...
 // Estados: waiting, queuing, generating, success, fail. Saldo: GET /api/v1/chat/credit. Baixar o resultado logo após a geração.
 const BASE = 'https://api.kie.ai';
+// Host de envio de arquivos indicado na documentação oficial (docs.kie.ai/file-upload-api/quickstart).
+const ENVIO = 'https://kieai.redpandaai.co';
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function criarKie({ chave = process.env.KIE_API_KEY, fetch: f = globalThis.fetch, esperarMs = dormir } = {}) {
@@ -51,11 +53,23 @@ export function criarKie({ chave = process.env.KIE_API_KEY, fetch: f = globalThi
     return Buffer.from(await r.arrayBuffer());
   }
 
+  // Envia um arquivo local e devolve a URL que os modelos aceitam como entrada. O Kie apaga o envio após 24 h.
+  async function enviar(dados, nomeArquivo, pasta = 'creato') {
+    const form = new FormData();
+    form.append('file', new Blob([dados]), nomeArquivo);
+    form.append('uploadPath', pasta);
+    form.append('fileName', nomeArquivo);
+    const corpo = await json(await f(`${ENVIO}/api/file-stream-upload`, { method: 'POST', headers: { Authorization: cab.Authorization }, body: form }));
+    const url = corpo.data?.downloadUrl;
+    if (!url) throw new Error(`Kie não aceitou o envio de ${nomeArquivo} (código ${corpo.code}): ${corpo.msg ?? 'sem mensagem'}`);
+    return url;
+  }
+
   async function saldo() {
     const corpo = await json(await f(`${BASE}/api/v1/chat/credit`, { headers: cab }));
     if (corpo.code !== 200 || typeof corpo.data !== 'number') throw new Error(`Kie não informou o saldo (código ${corpo.code}): ${corpo.msg ?? 'sem mensagem'}`);
     return corpo.data;
   }
 
-  return { criarTarefa, consultar, esperar, baixar, saldo };
+  return { criarTarefa, consultar, esperar, baixar, enviar, saldo };
 }
