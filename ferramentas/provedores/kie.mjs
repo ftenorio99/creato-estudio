@@ -1,0 +1,55 @@
+// Adaptador do Kie.ai. Docs: https://docs.kie.ai
+// Criar: POST /api/v1/jobs/createTask  ·  Consultar: GET /api/v1/jobs/recordInfo?taskId=...
+// Estados: waiting, queuing, generating, success, fail. As URLs de resultado expiram em ~24 h: baixar logo.
+const BASE = 'https://api.kie.ai';
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export function criarKie({ chave = process.env.KIE_API_KEY, fetch: f = globalThis.fetch, esperarMs = dormir } = {}) {
+  if (!chave) throw new Error('Falta KIE_API_KEY no .env');
+  const cab = { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' };
+
+  async function json(resp) {
+    const corpo = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(`Kie respondeu HTTP ${resp.status}: ${corpo.msg ?? 'sem mensagem'}`);
+    return corpo;
+  }
+
+  async function criarTarefa(model, input) {
+    const corpo = await json(await f(`${BASE}/api/v1/jobs/createTask`, { method: 'POST', headers: cab, body: JSON.stringify({ model, input }) }));
+    const id = corpo.data?.taskId;
+    if (!id) throw new Error(`Kie não criou a tarefa (código ${corpo.code}): ${corpo.msg ?? 'sem mensagem'}`);
+    return id;
+  }
+
+  async function consultar(taskId) {
+    const corpo = await json(await f(`${BASE}/api/v1/jobs/recordInfo?taskId=${encodeURIComponent(taskId)}`, { headers: cab }));
+    const d = corpo.data;
+    if (!d?.state) throw new Error(`Kie não devolveu o estado da tarefa ${taskId}: ${corpo.msg ?? 'sem mensagem'}`);
+    return d;
+  }
+
+  // Espera a tarefa terminar. O Kie às vezes trava tarefas: o tempo limite vira erro em vez de espera infinita.
+  async function esperar(taskId, { limiteMs = 180000, intervaloMs = 4000, agora = Date.now } = {}) {
+    const inicio = agora();
+    for (;;) {
+      const d = await consultar(taskId);
+      if (d.state === 'success') {
+        let r; try { r = JSON.parse(d.resultJson || '{}'); } catch { throw new Error(`Resultado ilegível na tarefa ${taskId}`); }
+        const urls = r.resultUrls ?? [];
+        if (!urls.length) throw new Error(`Tarefa ${taskId} terminou sem arquivos`);
+        return { urls, creditos: d.creditsConsumed ?? null };
+      }
+      if (d.state === 'fail') throw new Error(`Kie falhou na tarefa ${taskId}: ${d.failMsg || d.failCode || 'sem motivo'}`);
+      if (agora() - inicio >= limiteMs) throw new Error(`Tempo limite: tarefa ${taskId} parada em "${d.state}" após ${Math.round(limiteMs / 1000)} s`);
+      await esperarMs(intervaloMs);
+    }
+  }
+
+  async function baixar(url) {
+    const r = await f(url);
+    if (!r.ok) throw new Error(`Não consegui baixar o resultado (HTTP ${r.status})`);
+    return Buffer.from(await r.arrayBuffer());
+  }
+
+  return { criarTarefa, consultar, esperar, baixar };
+}

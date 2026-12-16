@@ -1,6 +1,10 @@
 {
-  "_nota": "Preços estimados de dez/2026, em USD. 'id' nulo = identificador ainda não confirmado; confirme antes do primeiro uso (OpenRouter: `npm run modelos`; Kie: página do modelo em docs.kie.ai).",
-  "ordem_de_provedores": ["kie", "openrouter", "replicate"],
+  "_nota": "Preços estimados de dez/2026, em USD. 'id' nulo = identificador ainda não confirmado; confirme antes do primeiro uso (OpenRouter: `npm run modelos`; Kie: página do modelo em docs.kie.ai). Os ids do Kie abaixo vieram da documentação pública, mas ainda não foram testados com uma chave real.",
+  "ordem_de_provedores": [
+    "kie",
+    "openrouter",
+    "replicate"
+  ],
   "provedores": {
     "kie": {
       "base": "https://api.kie.ai",
@@ -8,7 +12,8 @@
       "corpo": "{ model, input: {...}, callBackUrl? }",
       "auth": "Authorization: Bearer $KIE_API_KEY",
       "docs": "https://docs.kie.ai",
-      "obs": "Assíncrono: devolve data.taskId; consultar pelo endpoint de detalhes da tarefa (caminho a confirmar na doc). Tarefas podem travar: aplicar tempo limite e cair para o próximo provedor."
+      "obs": "Assíncrono: devolve data.taskId. Estados: waiting, queuing, generating, success, fail. Resultado em data.resultJson (string) → resultUrls; as URLs expiram em ~24 h. Tarefas podem travar: há tempo limite.",
+      "consultar": "GET /api/v1/jobs/recordInfo?taskId=..."
     },
     "openrouter": {
       "base": "https://openrouter.ai",
@@ -20,12 +25,56 @@
       "docs": "https://openrouter.ai/docs/guides/overview/multimodal/video-generation.md",
       "obs": "O custo real vem em usage.cost na consulta; registrar esse valor, não a estimativa."
     },
-    "replicate": { "base": "https://api.replicate.com", "auth": "Authorization: Bearer $REPLICATE_API_TOKEN", "obs": "Opcional." }
+    "replicate": {
+      "base": "https://api.replicate.com",
+      "auth": "Authorization: Bearer $REPLICATE_API_TOKEN",
+      "obs": "Opcional."
+    }
   },
   "tarefas": {
-    "imagem_volume": { "modelo": "Seedream 5.5", "preco_estimado": 0.018, "unidade": "imagem", "ids": { "kie": null, "openrouter": null } },
-    "imagem_edicao": { "modelo": "Nano Banana 2.1", "preco_estimado": 0.02, "unidade": "imagem", "ids": { "kie": null, "openrouter": null } },
-    "video_rascunho": { "modelo": "LTX-2.5 Fast", "preco_estimado": 0.03, "unidade": "segundo", "ids": { "replicate": null } },
-    "video_final": { "modelo": "Wan 3.0", "preco_estimado": 0.04, "unidade": "segundo", "ids": { "kie": null, "openrouter": null } }
+    "imagem_volume": {
+      "modelo": "Seedream 4.5",
+      "preco_estimado": 0.025,
+      "unidade": "imagem",
+      "ids": {
+        "kie": "seedream/4.5-text-to-image",
+        "openrouter": null
+      },
+      "entrada": {
+        "quality": "basic"
+      },
+      "obs": "Seedream 5.5 existe no Kie e é mais barato (~0,018), mas o id não foi confirmado. Preço do 4.5 é chute conservador: conferir no painel do Kie."
+    },
+    "imagem_edicao": {
+      "modelo": "Nano Banana 2",
+      "preco_estimado": 0.04,
+      "unidade": "imagem",
+      "ids": {
+        "kie": "nano-banana-2",
+        "openrouter": null
+      },
+      "entrada": {
+        "resolution": "2K",
+        "output_format": "jpg"
+      },
+      "obs": "Aceita image_input (lista de URLs). Preço é chute conservador: conferir no painel do Kie."
+    },
+    "video_rascunho": {
+      "modelo": "LTX-2.5 Fast",
+      "preco_estimado": 0.03,
+      "unidade": "segundo",
+      "ids": {
+        "replicate": null
+      }
+    },
+    "video_final": {
+      "modelo": "Wan 3.0",
+      "preco_estimado": 0.04,
+      "unidade": "segundo",
+      "ids": {
+        "kie": null,
+        "openrouter": null
+      }
+    }
   }
 }

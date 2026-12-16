@@ -6,6 +6,7 @@
   "scripts": {
     "custos": "node ferramentas/custos.mjs",
     "modelos": "node ferramentas/modelos-listar.mjs",
+    "imagem": "node ferramentas/imagem-gerar.mjs",
     "test": "node --test",
     "skills": "hyperframes skills update"
   },
