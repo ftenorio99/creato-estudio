@@ -14,6 +14,9 @@
     "formatos": "node ferramentas/formatos.mjs",
     "titulo": "node ferramentas/titulo.mjs",
     "recortar": "node ferramentas/recortar-fundo.mjs",
+    "promo": "node ferramentas/video-promo.mjs",
+    "narrar": "node ferramentas/narrar.mjs",
+    "finalizar": "node ferramentas/finalizar.mjs",
     "test": "node --test",
     "skills": "hyperframes skills update"
   },
