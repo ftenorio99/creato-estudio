@@ -4,3 +4,6 @@ projetos/*/pecas/
 projetos/*/saida/
 *.log
 .DS_Store
+vozes/
+projetos/*/cenas/*/assets/
+.hyperframes/

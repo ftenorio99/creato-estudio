@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Modelo de cena "promo": uma foto por cena com frase, e um cartão final com a chamada.
+     Não edite os marcadores {{...}}: quem preenche é ferramentas/video-promo.mjs. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{LARGURA}}, height={{ALTURA}}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Creato Titulo";
+        src: url("assets/fonts/CreatoTitulo.ttf") format("truetype");
+        font-weight: 400;
+      }
+      :root {
+        --marca: {{COR}};
+        --marca-suave: {{COR_SUAVE}};
+        --tinta: #ffffff;
+        --u: {{UNIDADE}}px; /* 1% do lado menor do quadro */
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: {{LARGURA}}px; height: {{ALTURA}}px; overflow: hidden; background: #121212; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Creato Titulo", sans-serif; }
+      .cena { position: absolute; inset: 0; overflow: hidden; }
+      .quadro { position: absolute; inset: 0; }
+      .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .sombra { position: absolute; inset: 0; background: linear-gradient(to top, rgba(18, 18, 18, 0.78) 0%, rgba(18, 18, 18, 0.25) 38%, rgba(18, 18, 18, 0) 60%); }
+      .texto { position: absolute; left: calc(var(--u) * 8); right: calc(var(--u) * 8); bottom: calc(var(--u) * 14); }
+      .frase { color: var(--tinta); font-size: calc(var(--u) * 9.2); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+      .fio { width: calc(var(--u) * 14); height: calc(var(--u) * 1.1); background: var(--marca-suave); border-radius: 4px; margin-bottom: calc(var(--u) * 3.2); transform-origin: left center; }
+      #fim .quadro { background: var(--marca); display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 10); gap: calc(var(--u) * 5); }
+      #fim .frase { font-size: calc(var(--u) * 10.5); }
+      .assinatura { color: var(--marca-suave); font-size: calc(var(--u) * 4.2); letter-spacing: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURACAO}}" data-width="{{LARGURA}}" data-height="{{ALTURA}}">
+{{CENAS}}
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+{{TEMPOS}}
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
