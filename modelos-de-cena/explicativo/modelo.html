@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Modelo de cena "explicativo": só tipografia e formas, sem imagens. Tipos de cena: titulo, topicos, numero, frase e fim.
+     Não edite os marcadores {{...}}: quem preenche é ferramentas/video-explicativo.mjs. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{LARGURA}}, height={{ALTURA}}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Creato Titulo";
+        src: url("assets/fonts/CreatoTitulo.ttf") format("truetype");
+        font-weight: 400;
+      }
+      :root {
+        --marca: {{COR}};
+        --marca-suave: {{COR_SUAVE}};
+        --papel: #faf9f6;
+        --tinta: #121212;
+        --apagado: #6b6b66;
+        --u: {{UNIDADE}}px; /* 1% do lado menor do quadro */
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: {{LARGURA}}px; height: {{ALTURA}}px; overflow: hidden; background: var(--papel); }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Creato Titulo", sans-serif; color: var(--tinta); }
+      .cena { position: absolute; inset: 0; overflow: hidden; }
+      .quadro { position: absolute; inset: 0; background: var(--papel); display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 11) calc(var(--u) * 10); gap: calc(var(--u) * 4); }
+      .rotulo { position: absolute; top: calc(var(--u) * 7); left: calc(var(--u) * 10); font-family: "JetBrains Mono", monospace; font-size: calc(var(--u) * 2.6); letter-spacing: 0.06em; color: var(--apagado); }
+      .fio { width: calc(var(--u) * 14); height: calc(var(--u) * 1.1); background: var(--marca); border-radius: 4px; transform-origin: left center; }
+      .grande { font-size: calc(var(--u) * 11); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; max-width: 18ch; }
+      .medio { font-size: calc(var(--u) * 7.2); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; max-width: 22ch; }
+      .apoio { font-size: calc(var(--u) * 4.2); line-height: 1.25; color: var(--apagado); letter-spacing: -0.01em; max-width: 30ch; }
+      .lista { list-style: none; display: flex; flex-direction: column; gap: calc(var(--u) * 3); }
+      .item { display: flex; align-items: baseline; gap: calc(var(--u) * 3); font-size: calc(var(--u) * 5.2); line-height: 1.12; letter-spacing: -0.02em; }
+      .marca-item { flex: none; width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); background: var(--marca); border-radius: 4px; }
+      .valor { font-size: calc(var(--u) * 22); line-height: 0.95; letter-spacing: -0.045em; color: var(--marca); }
+      .compacta .grande { font-size: calc(var(--u) * 8.4); }
+      .compacta .medio { font-size: calc(var(--u) * 5.8); }
+      .compacta .item { font-size: calc(var(--u) * 4.1); }
+      .compacta .lista { gap: calc(var(--u) * 2.2); }
+      .escura .quadro { background: var(--marca); color: #ffffff; }
+      .escura .apoio, .escura .rotulo { color: var(--marca-suave); }
+      .escura .fio { background: var(--marca-suave); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURACAO}}" data-width="{{LARGURA}}" data-height="{{ALTURA}}">
+{{CENAS}}
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+{{TEMPOS}}
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
