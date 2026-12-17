@@ -1,0 +1,26 @@
+{
+  "name": "creato-estudio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "custos": "node ferramentas/custos.mjs",
+    "modelos": "node ferramentas/modelos-listar.mjs",
+    "imagem": "node ferramentas/imagem-gerar.mjs",
+    "saldo": "node ferramentas/saldo.mjs",
+    "editar": "node ferramentas/imagem-editar.mjs",
+    "formatos": "node ferramentas/formatos.mjs",
+    "titulo": "node ferramentas/titulo.mjs",
+    "recortar": "node ferramentas/recortar-fundo.mjs",
+    "test": "node --test",
+    "skills": "hyperframes skills update"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.46"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

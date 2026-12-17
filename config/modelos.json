@@ -1,10 +1,110 @@
 {
-  "_nota": "Rascunho da fase 0. Os identificadores exatos de cada modelo em cada provedor ainda precisam ser confirmados antes do primeiro uso. Preços de dez/2026, em USD.",
-  "ordem_de_provedores": ["kie", "openrouter", "replicate"],
+  "_nota": "Conferido na documentação e na página de preços do Kie em 16/12/2026. Preços em USD; 'a partir de' = opção mais barata do modelo. O custo registrado é sempre o real (créditos consumidos × valor do crédito). 'id' nulo = não confirmado.",
+  "ordem_de_provedores": [
+    "kie",
+    "openrouter",
+    "replicate"
+  ],
+  "provedores": {
+    "kie": {
+      "base": "https://api.kie.ai",
+      "criar": "POST /api/v1/jobs/createTask",
+      "corpo": "{ model, input: {...}, callBackUrl? }",
+      "auth": "Authorization: Bearer $KIE_API_KEY",
+      "docs": "https://docs.kie.ai",
+      "obs": "Assíncrono: devolve data.taskId. Estados: waiting, queuing, generating, success, fail. Resultado em data.resultJson (string) → resultUrls; as URLs expiram em ~24 h. Tarefas podem travar: há tempo limite.",
+      "consultar": "GET /api/v1/jobs/recordInfo?taskId=...",
+      "usd_por_credito": 0.005,
+      "obs_credito": "1 crédito ≈ US$ 0,005 (1.000 créditos = US$ 5), conforme kie.ai/pricing. Créditos não expiram.",
+      "saldo": "GET /api/v1/chat/credit → data = créditos restantes",
+      "upload": "POST /api/file-stream-upload (form: file, uploadPath, fileName) → data.downloadUrl; o arquivo enviado some em 24 h",
+      "limites": "Até 20 novas tarefas a cada 10 s (código 429 acima disso). Arquivos gerados ficam 14 dias; conferência de gasto em kie.ai/logs.",
+      "precos": "https://kie.ai/pricing"
+    },
+    "openrouter": {
+      "base": "https://openrouter.ai",
+      "criar": "POST /api/v1/videos",
+      "consultar": "GET /api/v1/videos/{id}",
+      "baixar": "GET /api/v1/videos/{id}/content?index=0",
+      "listar_modelos": "GET /api/v1/videos/models",
+      "auth": "Authorization: Bearer $OPENROUTER_API_KEY",
+      "docs": "https://openrouter.ai/docs/guides/overview/multimodal/video-generation.md",
+      "obs": "O custo real vem em usage.cost na consulta; registrar esse valor, não a estimativa."
+    },
+    "replicate": {
+      "base": "https://api.replicate.com",
+      "auth": "Authorization: Bearer $REPLICATE_API_TOKEN",
+      "obs": "Opcional."
+    }
+  },
   "tarefas": {
-    "imagem_volume": { "modelo": "Seedream 5.5", "preco_estimado": 0.018, "unidade": "imagem" },
-    "imagem_edicao": { "modelo": "Nano Banana 2.1", "preco_estimado": 0.02, "unidade": "imagem" },
-    "video_rascunho": { "modelo": "LTX-2.5 Fast", "preco_estimado": 0.03, "unidade": "segundo" },
-    "video_final": { "modelo": "Wan 3.0", "preco_estimado": 0.04, "unidade": "segundo" }
+    "imagem_volume": {
+      "modelo": "Seedream 5.5",
+      "preco_estimado": 0.0072,
+      "unidade": "imagem",
+      "ids": {
+        "kie": "seedream/5-5-text-to-image",
+        "openrouter": null
+      },
+      "entrada": {
+        "size": "1K",
+        "output_format": "jpeg"
+      },
+      "obs": "A partir de 1,44 crédito (US$ 0,0072); o tamanho muda o preço (1K, 1.5K, 2K, 3K). Presumo que 1K seja a opção mais barata: conferir os créditos do primeiro uso. Formatos: 1:1, 4:3, 3:4, 16:9, 9:16, 2:3, 3:2, 21:9. Ainda não testado com chave real."
+    },
+    "imagem_edicao": {
+      "modelo": "Nano Banana 2.1",
+      "preco_estimado": 0.02,
+      "unidade": "imagem",
+      "ids": {
+        "kie": "nano-banana-2-1",
+        "openrouter": null
+      },
+      "entrada": {
+        "resolution": "1K",
+        "output_format": "jpg"
+      },
+      "obs": "A partir de 4 créditos (US$ 0,02). Imagens de entrada em image_input: até 10 URLs públicas (JPEG, PNG, WebP, 30 MB cada). Ainda não testado com chave real."
+    },
+    "video_rascunho": {
+      "modelo": "Wan 3.0 em 480P",
+      "preco_estimado": 0.04,
+      "unidade": "segundo",
+      "ids": {
+        "kie": "wan/3-0-video"
+      },
+      "entrada": {
+        "resolution": "480P",
+        "audio": false
+      },
+      "obs": "No Kie o LTX 2.5 Fast custa mais (US$ 0,054/s) que o Wan 3.0, então o rascunho usa o próprio Wan em 480P. Ainda não testado."
+    },
+    "video_final": {
+      "modelo": "Wan 3.0",
+      "preco_estimado": 0.04,
+      "unidade": "segundo",
+      "ids": {
+        "kie": "wan/3-0-video",
+        "openrouter": null
+      },
+      "entrada": {
+        "resolution": "720P",
+        "audio": true
+      },
+      "obs": "A partir de 8 créditos por segundo (US$ 0,04); a resolução muda o preço (480P, 720P, 1080P; o padrão da API é 1080P). Duração de 2 a 30 s. Imagem inicial em first_frame_url. Ainda não testado."
+    },
+    "imagem_final": {
+      "modelo": "Seedream 4.5",
+      "preco_estimado": 0.0325,
+      "unidade": "imagem",
+      "ids": {
+        "kie": "seedream/4.5-text-to-image",
+        "openrouter": null
+      },
+      "entrada": {
+        "quality": "basic"
+      },
+      "obs": "Testado com chave real em 16/12/2026: 6,5 créditos por imagem 2048x2048."
+    }
   }
 }
