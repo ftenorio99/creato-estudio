@@ -22,6 +22,21 @@ Responder com sim ou não, e corrigir cada não:
 - **Consistência:** mesma cor, mesma fonte e mesmo alinhamento do começo ao fim?
 - **Movimento:** cada animação tem uma razão (entrar, destacar, sair)? Nada se mexe só para se mexer.
 
+## Vocabulário para o prompt de imagem
+Depois das cinco linhas, o prompt de imagem (`imagem-gerar`) fica melhor com termos que o modelo reconhece. Escolha **um** de cada linha, no máximo; misturar dois looks ou duas luzes deixa o resultado genérico. Termos em inglês, porque os modelos foram treinados assim. Seleção a partir da lista "112 códigos para imagens" (Human Academy), com descrições nossas.
+
+| Grupo | Termos | Quando usar |
+| --- | --- | --- |
+| Ângulo | `low angle`, `high angle`, `eye level`, `bird's eye view`, `worm's eye view`, `dutch angle`, `isometric` | baixo engrandece; alto mostra o todo; olho é neutro |
+| Plano | `extreme close-up`, `close-up`, `medium shot`, `full body`, `wide shot` | close para textura; aberto para contexto |
+| Composição | `centered composition`, `rule of thirds`, `symmetry`, `negative space`, `foreground framing` | espaço negativo quando vai ter título |
+| Luz | `golden hour`, `blue hour`, `soft light`, `hard light`, `rim light`, `backlight`, `chiaroscuro`, `spotlight`, `high key`, `low key`, `volumetric light` | uma fonte, uma direção, uma cor |
+| Look | `cinematic film still`, `anamorphic`, `35mm film grain`, `medium format`, `polaroid`, `film noir`, `neon noir` | um look por projeto, repetido em todas as peças |
+| Produto | `hero product shot`, `packshot on seamless background`, `macro product detail`, `floating product with soft shadow`, `exploded view`, `flat lay` | packshot para e-commerce; hero para anúncio |
+| Lente | `85mm f/1.8 shallow depth of field`, `35mm`, `telephoto compression`, `macro lens`, `tilt-shift`, `fisheye` | grande-angular distorce produto: evitar em close |
+
+Para outro ângulo **da mesma foto**, não gere de novo: use `npm run angulos` (seção de ângulos em `docs/tecnicas-de-video.md`).
+
 ## Sinais de "cara de IA" a evitar
 - Degradê roxo com azul, brilho neon e vidro fosco sem motivo.
 - Tudo centralizado, com o mesmo peso.

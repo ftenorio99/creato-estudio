@@ -75,3 +75,36 @@ test('recusa entradas que fariam a tarefa falhar, sem gastar', async () => {
   await assert.rejects(gerarClipe({ ...base, arquivo: '../segredo.jpg' }), /Peça inválida/);
   assert.equal(p.envios.length, 0); assert.equal(p.tarefas.length, 0);
 });
+
+test('efeito do catálogo: monta o prompt com o sujeito, usa a duração do efeito e registra o nome', async () => {
+  const r = await raizNova(), p = falso(40);
+  cpSync(join(AQUI, '..', 'config', 'efeitos.json'), join(r, 'config', 'efeitos.json'));
+  await gerarClipe({ projeto: 'p', arquivo: 'foto-v1.jpg', efeito: 'orbita', sujeito: 'the white sneaker', prompt: 'Warm light.', raiz: r, provedor: p });
+  const input = p.tarefas[0][1];
+  assert.match(input.prompt, /^Camera .*around the white sneaker .* Warm light\.$/);
+  assert.doesNotMatch(input.prompt, /\{\{/);
+  assert.equal(input.duration, 5);
+  assert.equal(JSON.parse(readFileSync(join(r, 'projetos/p/pecas/foto-clipe-v1.json'), 'utf8')).efeito, 'orbita');
+});
+
+test('efeito: falha antes de gastar sem sujeito, sem último quadro ou com nome errado', async () => {
+  const r = await raizNova(), p = falso();
+  cpSync(join(AQUI, '..', 'config', 'efeitos.json'), join(r, 'config', 'efeitos.json'));
+  await assert.rejects(gerarClipe({ projeto: 'p', arquivo: 'foto-v1.jpg', efeito: 'orbita', raiz: r, provedor: p }), /precisa de --sujeito/);
+  await assert.rejects(gerarClipe({ projeto: 'p', arquivo: 'foto-v1.jpg', efeito: 'troca-de-cenario', sujeito: 'x', raiz: r, provedor: p }), /precisa do último quadro/);
+  await assert.rejects(gerarClipe({ projeto: 'p', arquivo: 'foto-v1.jpg', efeito: 'nao-existe', raiz: r, provedor: p }), /Efeito desconhecido/);
+  assert.equal(p.envios.length, 0); assert.equal(p.tarefas.length, 0);
+});
+
+test('catálogo de efeitos: todo efeito tem descrição, duração válida e prompt com o sujeito', () => {
+  const { efeitos, categorias } = JSON.parse(readFileSync(join(AQUI, '..', 'config', 'efeitos.json'), 'utf8'));
+  assert.ok(Object.keys(efeitos).length >= 100);
+  assert.equal(Object.keys(categorias).length, 10);
+  for (const [nome, e] of Object.entries(efeitos)) {
+    assert.match(nome, /^[a-z0-9-]+$/);
+    assert.ok(e.descricao && Number.isInteger(e.segundos) && e.segundos >= 2 && e.segundos <= 30, nome);
+    assert.ok(e.prompt.includes('{{sujeito}}'), nome);
+    assert.match(e.prompt, /No text/i, nome);
+    assert.ok(categorias[e.categoria], `${nome}: categoria ${e.categoria}`);
+  }
+});

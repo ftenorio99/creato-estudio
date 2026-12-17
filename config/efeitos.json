@@ -1,0 +1,674 @@
+{
+  "_sobre": "Catálogo de efeitos de clipe (imagem para vídeo), sem amarrar a um modelo. 100 efeitos em 10 categorias, a partir da lista '100 comandos criativos' (Human Academy, descrições resumidas pelo Fernando); prompts escritos por nós no formato de docs/tecnicas-de-video.md. {{sujeito}} vem do --sujeito (curto, em inglês). 'fim' diz como criar o último quadro quando o efeito precisa de um. Nenhum foi testado com chave real ainda.",
+  "efeitos": {
+    "orbita": {
+      "descricao": "A câmera dá meia volta em torno do produto, que fica parado no centro.",
+      "segundos": 5,
+      "prompt": "Camera at the subject's mid height orbits 180 degrees to the right around {{sujeito}} at constant speed, then settles into a short hold. The subject stays perfectly still, centered and the same size in frame. Background shows natural parallax. No zoom, no cuts, no camera shake. The subject keeps its exact shape, colors and details. No text, no logos, no extra objects.",
+      "categoria": "camera"
+    },
+    "aproximacao": {
+      "descricao": "Empurrão lento de câmera até um close do produto, como abertura de anúncio.",
+      "segundos": 5,
+      "prompt": "Locked camera on a slow straight dolly-in toward {{sujeito}}, from a medium shot to a close-up that fills two thirds of the frame, easing into a hold for the last second. No zoom, no orbit, no tilt. Shallow depth of field, the background softly blurred and stable. Lighting stays the same, one soft key light from the left. The subject does not move or change shape. No text, no logos, no extra objects.",
+      "categoria": "camera"
+    },
+    "revelacao-de-cima": {
+      "descricao": "A câmera desce de uma vista de cima até a altura do produto.",
+      "segundos": 5,
+      "prompt": "Camera starts directly above {{sujeito}} looking straight down, then cranes down in one smooth arc to eye level in front of it, ending in a centered hold. One continuous move at constant speed, no zoom, no spin. The subject stays still and keeps its exact shape and colors. Background stays consistent during the move. No text, no logos, no extra objects.",
+      "categoria": "camera"
+    },
+    "flutuar": {
+      "descricao": "Gravidade zero: o produto sobe devagar e pequenos elementos flutuam ao redor.",
+      "segundos": 5,
+      "prompt": "Static locked camera. {{sujeito}} slowly lifts off the surface and floats upward about 10 centimeters, rotating gently 20 degrees, while a few small matching elements drift slowly around it as if in zero gravity. Slow motion, smooth and continuous. The subject keeps its exact shape, colors and details, no deformation. Background and lighting stay unchanged. No camera movement, no text, no logos.",
+      "categoria": "produto"
+    },
+    "mundo-inclina": {
+      "descricao": "O cenário inclina e objetos soltos deslizam, mas o sujeito fica firme no lugar.",
+      "segundos": 5,
+      "prompt": "The whole scene slowly tilts 30 degrees clockwise like a rotating room, and loose small objects slide and tumble across the floor past {{sujeito}}, which stays perfectly upright and still, unaffected by gravity. Camera rotates with the room, no zoom. Smooth and continuous, then the scene settles. The subject keeps its exact shape and colors. No text, no logos, no extra people.",
+      "categoria": "gravidade"
+    },
+    "derreter": {
+      "descricao": "O sujeito derrete em uma poça brilhante. Bom como gancho surreal.",
+      "segundos": 5,
+      "prompt": "Static locked camera. {{sujeito}} slowly melts from the top down into a glossy liquid of its own colors, stretching into thick drips that pool on the floor into a shiny puddle by the end. Smooth and continuous, slow motion. Background and lighting stay exactly the same. No camera movement, no text, no logos, no extra objects.",
+      "categoria": "surreal"
+    },
+    "sumir": {
+      "descricao": "A pessoa desaparece de repente e as roupas caem vazias no chão.",
+      "segundos": 4,
+      "prompt": "Static locked camera, full body shot. {{sujeito}} stands still for one second, then the body instantly vanishes and the empty clothes collapse and fall flat onto the ground with realistic cloth physics. Background and lighting stay exactly the same. No camera movement, no smoke, no flash, no text, no logos.",
+      "categoria": "surreal"
+    },
+    "congelar-tempo": {
+      "descricao": "O sujeito fica parado no ar enquanto o mundo ao redor continua andando. Difícil: teste em rascunho.",
+      "segundos": 5,
+      "prompt": "Static locked camera at eye level. {{sujeito}} is frozen completely still in mid-action, not moving at all, while people, cars and leaves around continue moving at normal speed. Only the surroundings move. The frozen subject keeps its exact pose, shape and colors. No camera movement, no slow motion on the background, no text, no logos.",
+      "categoria": "tempo"
+    },
+    "troca-de-cenario": {
+      "descricao": "Mesmo sujeito, cenário novo: a câmera passa por trás de algo e sai no último quadro.",
+      "segundos": 5,
+      "fim": "Use o imagem-editar na mesma foto pedindo só a troca do fundo (mesmo sujeito, mesmo enquadramento, cenário novo).",
+      "prompt": "Camera slowly pans right past {{sujeito}}, a foreground object briefly fills the frame, and the camera emerges with the same subject now in a completely new setting matching the last frame. One continuous move at constant speed, no zoom, no cuts. The subject keeps its exact shape, colors and position. No text, no logos, no extra objects.",
+      "categoria": "transicoes"
+    },
+    "troca-de-visual": {
+      "descricao": "Transformação suave entre duas versões do produto (cor, material, roupa).",
+      "segundos": 4,
+      "fim": "Use o imagem-editar na mesma foto pedindo só a nova cor, material ou roupa, mantendo enquadramento e fundo.",
+      "prompt": "Static locked camera. {{sujeito}} turns 360 degrees in place at constant speed, and during the turn its look smoothly changes into the version shown in the last frame. Background and lighting stay exactly the same. No camera movement, no flash, no smoke, no text, no logos.",
+      "categoria": "retrato"
+    },
+    "virada-por-cima": {
+      "descricao": "A câmera sobe, vira por cima do sujeito e revela outra cena do outro lado.",
+      "segundos": 5,
+      "fim": "Gere ou edite a cena nova (o que aparece depois da virada) no mesmo formato.",
+      "prompt": "Camera rises above {{sujeito}} and flips overhead in one fast smooth arc, coming down on the other side to reveal the new scene of the last frame. One continuous move, no cuts, no zoom. The motion eases out into a hold at the end. No text, no logos, no extra people.",
+      "categoria": "transicoes"
+    },
+    "afastar": {
+      "descricao": "Começa num close e recua até mostrar o cenário inteiro.",
+      "segundos": 5,
+      "prompt": "Camera starts on a close-up of {{sujeito}} and pulls straight back on the same axis at constant speed, ending on a wide shot where the product fills about one third of the frame, easing into a hold. No zoom, no orbit, no tilt. The subject does not move and keeps its exact shape, colors and details. The newly revealed surroundings match the existing scene. No text, no logos, no extra objects.",
+      "categoria": "camera"
+    },
+    "dolly-zoom": {
+      "descricao": "A câmera avança enquanto o zoom abre: o produto fica do mesmo tamanho e o fundo estica.",
+      "segundos": 4,
+      "prompt": "Dolly zoom effect: the camera physically moves toward {{sujeito}} while the lens zooms out at the same rate, so the product stays exactly the same size in frame while the background stretches and recedes behind it. One continuous move at constant speed. The subject stays still and keeps its exact shape, colors and details. No cuts, no shake, no text, no logos.",
+      "categoria": "camera"
+    },
+    "giro": {
+      "descricao": "O produto gira no próprio eixo, câmera parada, mostrando todos os lados.",
+      "segundos": 5,
+      "prompt": "Static locked camera at the product's mid height. {{sujeito}} rotates 360 degrees on its vertical axis at constant speed, as if on an invisible turntable, staying centered and the same size in frame. Background and lighting stay exactly the same, reflections move naturally across the surface. The product keeps its exact shape, colors and details on every side. No camera movement, no text, no logos.",
+      "categoria": "produto"
+    },
+    "faixa-de-luz": {
+      "descricao": "Uma faixa de luz de estúdio passa pelo produto e realça textura e reflexos.",
+      "segundos": 4,
+      "prompt": "Static locked camera. A narrow band of soft white studio light sweeps once from left to right across {{sujeito}} at constant speed, revealing surface texture and reflections as it passes, in an otherwise darker scene. The product does not move and keeps its exact shape, colors and details. No camera movement, no flicker, no lens flare, no text, no logos.",
+      "categoria": "produto"
+    },
+    "respingo": {
+      "descricao": "Respingo de líquido em câmera lenta em volta do produto, que continua visível.",
+      "segundos": 5,
+      "prompt": "Static locked camera, slow motion. A clear splash of liquid rises around {{sujeito}} from behind, forming a crown of droplets that hang in the air and fall back, never covering the front of the product. The product stays still, dry looking in front, and keeps its exact shape, colors and details. Background and lighting unchanged. No camera movement, no text, no logos.",
+      "categoria": "produto"
+    },
+    "fumaca-revela": {
+      "descricao": "Fumaça densa se abre e revela o produto.",
+      "segundos": 5,
+      "prompt": "Static locked camera. The frame starts filled with soft white smoke in front of {{sujeito}}; the smoke slowly parts to both sides and drifts away, fully revealing the product by the last second. The product stays still and keeps its exact shape, colors and details. Background and lighting unchanged. No camera movement, no fire, no text, no logos.",
+      "categoria": "particulas"
+    },
+    "particulas-formam": {
+      "descricao": "Partículas de luz se juntam e formam o produto.",
+      "segundos": 5,
+      "prompt": "Static locked camera, dark background. Thousands of small glowing particles drift in from the edges of the frame and converge at the center, gathering into the exact shape of {{sujeito}}, which becomes fully solid and real by the last second and matches the image exactly. Smooth and continuous. No camera movement, no text, no logos.",
+      "categoria": "particulas"
+    },
+    "passeio-macro": {
+      "descricao": "Passeio em close pela superfície do produto e depois revela o todo.",
+      "segundos": 5,
+      "prompt": "Camera glides slowly in extreme close-up along the surface of {{sujeito}}, showing material texture in sharp detail with shallow depth of field, then pulls back smoothly to reveal the whole product centered in frame, easing into a hold. One continuous move, no cuts, no zoom. The product does not move and keeps its exact shape, colors and details. No text, no logos.",
+      "categoria": "produto"
+    },
+    "loop": {
+      "descricao": "Movimento suave que termina igual ao começo, para repetir sem emenda.",
+      "segundos": 4,
+      "fim": "Passe a mesma foto de partida em --ate: o clipe termina no quadro em que começou.",
+      "prompt": "Static locked camera. {{sujeito}} gently bobs up a few centimeters and sways slightly, then returns to exactly its starting position so the clip ends on the same frame it began, for a seamless loop. Background and lighting unchanged. The product keeps its exact shape, colors and details. No camera movement, no text, no logos.",
+      "categoria": "surreal"
+    },
+    "rastreio": {
+      "categoria": "camera",
+      "descricao": "Segue o sujeito em movimento a uma distância fixa.",
+      "segundos": 5,
+      "prompt": "Tracking shot: the camera moves alongside {{sujeito}} at a constant distance and height as it moves forward, keeping it centered in frame, background passing with natural parallax. No zoom, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "deslize-lateral": {
+      "categoria": "camera",
+      "descricao": "Deslize lateral com elementos passando em primeiro plano.",
+      "segundos": 5,
+      "prompt": "The camera glides sideways from left to right at constant speed past {{sujeito}}, with out-of-focus foreground elements passing in front of the lens, creating layered parallax. The subject stays still and centered by the end. No zoom, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "subida": {
+      "categoria": "camera",
+      "descricao": "Sobe da altura dos olhos até uma vista ampla do alto.",
+      "segundos": 5,
+      "prompt": "The camera starts at eye level in front of {{sujeito}} and cranes up smoothly, tilting down to keep it in frame, ending high above in a wide view of the surroundings, easing into a hold. One continuous move, no zoom, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "descida-vertical": {
+      "categoria": "camera",
+      "descricao": "Desce na vertical revelando o sujeito de cima para baixo.",
+      "segundos": 5,
+      "prompt": "Pedestal down: the camera moves straight down vertically, without tilting, revealing {{sujeito}} from top to bottom, ending level with its center in a hold. Constant speed, no zoom, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "chicote": {
+      "categoria": "camera",
+      "descricao": "Giro lateral rápido com borrão até um novo enquadramento.",
+      "segundos": 3,
+      "prompt": "Whip pan: the camera holds on {{sujeito}}, then swings rapidly sideways with strong motion blur and settles abruptly on a new framing of the same scene. One fast move, no cuts, no zoom. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "rolagem": {
+      "categoria": "camera",
+      "descricao": "A câmera gira no eixo da lente e o horizonte roda.",
+      "segundos": 5,
+      "prompt": "Camera roll: the camera rotates around its lens axis a full 90 degrees at constant speed while {{sujeito}} stays centered, so the horizon turns in frame, then settles. No zoom, no travel, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "aereo": {
+      "categoria": "aereos",
+      "descricao": "Sobe acima do sujeito e mostra a paisagem em volta.",
+      "segundos": 5,
+      "prompt": "Aerial shot: the camera rises smoothly above {{sujeito}} like a drone, revealing the wide landscape around it, the subject getting smaller but staying centered. Constant speed, ending in a hold. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "drone-fpv": {
+      "categoria": "aereos",
+      "descricao": "Voo de drone baixo e rápido, com curvas inclinadas.",
+      "segundos": 5,
+      "prompt": "FPV drone flight: the camera flies fast and low through the scene with banking turns, weaving toward {{sujeito}} and swooping past it, keeping it in view at the end. Smooth continuous flight, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "mergulho-de-drone": {
+      "categoria": "aereos",
+      "descricao": "Mergulha do alto em direção ao sujeito e nivela.",
+      "segundos": 5,
+      "prompt": "Drone dive: the camera starts high above, dives steeply toward {{sujeito}} and levels out at eye level right in front of it, easing into a hold. One continuous move, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "giro-de-cima": {
+      "categoria": "aereos",
+      "descricao": "Vista de cima girando com o sujeito no centro.",
+      "segundos": 5,
+      "prompt": "Top-down spin: the camera looks straight down on {{sujeito}} from above and rotates slowly 180 degrees around the vertical axis, the subject fixed at the center of frame. Constant speed, no zoom, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "atravessar": {
+      "categoria": "aereos",
+      "descricao": "Atravessa uma porta ou abertura para o outro ambiente.",
+      "segundos": 5,
+      "prompt": "Fly-through: the camera moves forward through a doorway or opening in the scene and emerges into the space where {{sujeito}} is, ending framed on it. One continuous forward move, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "rasante": {
+      "categoria": "aereos",
+      "descricao": "Voo rasante passando pelo sujeito.",
+      "segundos": 4,
+      "prompt": "Low fly-by: the camera flies fast at low height past {{sujeito}}, sweeping by from front-left to back-right with strong parallax, keeping it in frame. One continuous move, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "espiral": {
+      "categoria": "aereos",
+      "descricao": "Subida em espiral que vai abrindo o ambiente.",
+      "segundos": 6,
+      "prompt": "Spiral rise: the camera circles {{sujeito}} while rising, completing one turn and revealing more of the environment, the subject always centered. Constant speed, no zoom, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "foguete": {
+      "categoria": "aereos",
+      "descricao": "Afastamento acelerado até uma paisagem enorme.",
+      "segundos": 5,
+      "prompt": "Rocket zoom out: the camera pulls back and up from {{sujeito}}, accelerating, until it becomes a tiny point in a vast landscape seen from very high. One continuous move, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "tunel": {
+      "categoria": "aereos",
+      "descricao": "Avanço veloz por um túnel de formas ou luzes.",
+      "segundos": 5,
+      "prompt": "Tunnel rush: the camera speeds forward through a tunnel of streaking lights and shapes, emerging at the end in front of {{sujeito}}, which is revealed centered and still. Continuous move, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "pequeno-planeta": {
+      "categoria": "aereos",
+      "descricao": "Cenário curvado em pequeno planeta, girando.",
+      "segundos": 5,
+      "prompt": "Tiny planet effect: the scene around {{sujeito}} curves into a small spherical planet seen from above, which rotates slowly while the subject stands on top, centered. Smooth and continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "camera-lenta": {
+      "categoria": "tempo",
+      "descricao": "Câmera lenta de cinema em cabelo, tecido, gotas ou gestos.",
+      "segundos": 5,
+      "prompt": "Cinematic slow motion: {{sujeito}} performs one simple natural motion at very slow speed, with fine details like fabric, hair or droplets moving gracefully. Static locked camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "rampa-de-velocidade": {
+      "categoria": "tempo",
+      "descricao": "Começa lento, acelera na ação e desacelera no fim.",
+      "segundos": 5,
+      "prompt": "Speed ramp: {{sujeito}} begins a movement in slow motion, the action suddenly speeds up to fast motion at its peak, then slows back to slow motion at the end. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "bullet-time": {
+      "categoria": "tempo",
+      "descricao": "Ação congelada enquanto a câmera faz um arco em volta.",
+      "segundos": 5,
+      "prompt": "Bullet time: the action is frozen mid-moment, with any loose particles or objects suspended in the air, while the camera arcs 120 degrees around {{sujeito}} at constant speed. Nothing moves except the camera. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "timelapse": {
+      "categoria": "tempo",
+      "descricao": "Tempo comprimido: nuvens, luz e ambiente mudando rápido.",
+      "segundos": 6,
+      "prompt": "Timelapse: static locked camera on {{sujeito}}, which stays perfectly still while clouds race across the sky, shadows sweep across the ground and the light changes rapidly. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "hyperlapse": {
+      "categoria": "tempo",
+      "descricao": "A câmera avança enquanto o tempo corre acelerado.",
+      "segundos": 6,
+      "prompt": "Hyperlapse: the camera moves steadily toward {{sujeito}} while time runs fast around it, people and clouds streaking by, light shifting. The subject stays still. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "reverso": {
+      "categoria": "tempo",
+      "descricao": "Ação de trás para frente: elementos voltam à origem.",
+      "segundos": 4,
+      "prompt": "Reverse motion: scattered objects and particles around {{sujeito}} fly backward and reassemble into place as if time runs in reverse, ending in a clean still composition. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "pausa-e-volta": {
+      "categoria": "tempo",
+      "descricao": "Pausa o sujeito no meio da ação e depois retoma.",
+      "segundos": 5,
+      "prompt": "Freeze and unfreeze: {{sujeito}} moves naturally, freezes completely mid-action for two seconds while everything around keeps moving, then resumes its motion smoothly. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "rastro": {
+      "categoria": "tempo",
+      "descricao": "Rastros que somem aos poucos atrás do movimento.",
+      "segundos": 4,
+      "prompt": "Motion trail: as {{sujeito}} moves across the frame, it leaves fading semi-transparent echoes of itself behind, which dissolve gradually. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "trancos": {
+      "categoria": "tempo",
+      "descricao": "Avanço em trancos e pausas ritmadas.",
+      "segundos": 4,
+      "prompt": "Stutter step: {{sujeito}} moves forward in short rhythmic bursts, each followed by a brief still pause, like a beat. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "bumerangue": {
+      "categoria": "tempo",
+      "descricao": "Movimento curto que vai e volta.",
+      "segundos": 3,
+      "prompt": "Boomerang: {{sujeito}} performs a short simple motion forward and then exactly reverses it back to the starting pose, ending where it began. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "mundo-transforma": {
+      "categoria": "mundo",
+      "descricao": "O sujeito fica fixo enquanto o ambiente todo se transforma.",
+      "segundos": 6,
+      "prompt": "World morphing: {{sujeito}} stays perfectly still in the center while the entire surrounding environment smoothly transforms into a completely different setting. Static camera, continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "estacoes": {
+      "categoria": "mundo",
+      "descricao": "Passa pelas quatro estações na mesma cena.",
+      "segundos": 6,
+      "prompt": "Season shift: static camera on {{sujeito}}, which stays unchanged while the scene around it cycles through spring blossoms, summer sun, autumn leaves and winter snow in one continuous shot. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "dia-para-noite": {
+      "categoria": "mundo",
+      "descricao": "O dia vira noite iluminada na mesma tomada.",
+      "segundos": 5,
+      "prompt": "Day to night: static camera on {{sujeito}} as the daylight fades into dusk and then night, with lights turning on around it, the subject lit consistently by the scene. Continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "cidade-vira-natureza": {
+      "categoria": "mundo",
+      "descricao": "Prédios se desfazem em vegetação.",
+      "segundos": 6,
+      "prompt": "City to nature: the buildings around {{sujeito}} dissolve and are overgrown by lush plants and trees until the scene becomes a forest, the subject unchanged in the center. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "quarto-vira-espaco": {
+      "categoria": "mundo",
+      "descricao": "O ambiente vira cena flutuando entre estrelas.",
+      "segundos": 6,
+      "prompt": "Room to space: the walls, floor and ceiling around {{sujeito}} fall away and dissolve into outer space with stars and planets, the subject floating gently in the center. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "deserto-vira-mar": {
+      "categoria": "mundo",
+      "descricao": "Areia vira água e o horizonte vira mar.",
+      "segundos": 6,
+      "prompt": "Desert to ocean: the sand dunes around {{sujeito}} turn into rolling water and the horizon becomes open sea, the subject staying unchanged. Static camera, continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "realidade-dobra": {
+      "categoria": "mundo",
+      "descricao": "Ruas e paredes se dobram para cima ao redor do sujeito.",
+      "segundos": 6,
+      "prompt": "Reality fold: the streets and walls around {{sujeito}} bend and fold upward like paper, curving into a giant enclosure above it, while the subject stays still. Slow continuous camera push-in, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "portal": {
+      "categoria": "mundo",
+      "descricao": "Um portal luminoso se abre e a câmera passa por ele.",
+      "segundos": 5,
+      "prompt": "Portal travel: a glowing circular portal opens in front of the camera, the camera moves through it and arrives at a new place where {{sujeito}} stands centered. Continuous move, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "mundo-miniatura": {
+      "categoria": "mundo",
+      "descricao": "O ambiente vira miniatura sobre uma mesa enquanto a câmera recua.",
+      "segundos": 6,
+      "prompt": "Miniature world: the camera pulls back from {{sujeito}} and the whole scene is revealed to be a small tabletop miniature model on a desk. One continuous pull-back, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "sonho": {
+      "categoria": "mundo",
+      "descricao": "Troca entre ambientes oníricos mantendo o sujeito.",
+      "segundos": 6,
+      "prompt": "Dream shift: {{sujeito}} stays unchanged in the center while the surroundings dissolve softly from one dreamlike environment to another, with gentle haze. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "pecas-separam": {
+      "categoria": "produto",
+      "descricao": "O produto se separa em peças suspensas, de forma controlada.",
+      "segundos": 5,
+      "prompt": "Exploded view: {{sujeito}} slowly separates into its component parts, which float apart in an orderly way and hang in the air, keeping the product recognizable. Static camera, no cuts. The parts match the product's real materials and colors. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "montagem": {
+      "categoria": "produto",
+      "descricao": "Peças se juntam no produto final em destaque.",
+      "segundos": 5,
+      "prompt": "Product assembly: floating parts drift together and click into place, assembling into {{sujeito}}, which ends whole and centered, matching the image exactly. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "explosao-em-volta": {
+      "categoria": "produto",
+      "descricao": "Partículas e objetos explodem em volta do produto intacto.",
+      "segundos": 5,
+      "prompt": "Product explosion: a burst of colorful particles and small related objects bursts outward around {{sujeito}} in slow motion, while the product itself stays intact and still in the center. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "fitas": {
+      "categoria": "produto",
+      "descricao": "Fitas fluidas envolvem o produto e depois se soltam.",
+      "segundos": 5,
+      "prompt": "Ribbon wrap: smooth flowing silk ribbons swirl in and wrap around {{sujeito}}, then unwind and fly away, revealing it fully. Static camera, slow motion, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "comercial": {
+      "categoria": "produto",
+      "descricao": "Movimento curto estilo comercial de TV, fechando no packshot.",
+      "segundos": 5,
+      "prompt": "TV commercial move: a short dynamic camera arc around {{sujeito}} with a light sweep across it, ending on a clean centered packshot hold with empty space around. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "queda-flutuante": {
+      "categoria": "gravidade",
+      "descricao": "Queda sem peso, com roupas e objetos subindo devagar.",
+      "segundos": 5,
+      "prompt": "Floating fall: {{sujeito}} falls backward in slow motion as if weightless, loose fabric and small objects drifting upward around it. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "sem-gravidade": {
+      "categoria": "gravidade",
+      "descricao": "A gravidade some aos poucos e os objetos sobem.",
+      "segundos": 5,
+      "prompt": "Gravity off: gravity slowly disappears and loose objects around {{sujeito}} gently lift off and float upward, the subject rising slightly too. Static camera, slow and continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "gravidade-invertida": {
+      "categoria": "gravidade",
+      "descricao": "Gravidade invertida: tudo cai em direção ao teto.",
+      "segundos": 5,
+      "prompt": "Gravity flip: everything in the scene suddenly falls upward toward the ceiling or sky, objects tumbling up past {{sujeito}}. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "levitar": {
+      "categoria": "gravidade",
+      "descricao": "O sujeito se ergue do chão e fica suspenso.",
+      "segundos": 5,
+      "prompt": "Levitation: {{sujeito}} rises slowly off the ground about half a meter and hangs suspended in the air, its shadow staying on the ground below. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "detritos-em-orbita": {
+      "categoria": "gravidade",
+      "descricao": "Fragmentos orbitam o sujeito de forma controlada.",
+      "segundos": 5,
+      "prompt": "Debris orbit: small rock and glass fragments float up and orbit around {{sujeito}} in a slow steady ring. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "queda-infinita": {
+      "categoria": "gravidade",
+      "descricao": "Queda sem fim por ambientes surreais repetidos.",
+      "segundos": 6,
+      "prompt": "Infinite fall: {{sujeito}} falls downward endlessly through a repeating series of surreal rooms and skies, the camera falling with it, keeping it centered. Continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "andar-na-parede": {
+      "categoria": "gravidade",
+      "descricao": "A pessoa sai do chão e anda pela parede.",
+      "segundos": 5,
+      "prompt": "Wall walk: {{sujeito}} walks forward, steps onto the wall and keeps walking up it perpendicular to the ground, as gravity rotates for it alone. The camera rotates to follow. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "ate-o-ceu": {
+      "categoria": "gravidade",
+      "descricao": "O sujeito sobe através das nuvens até o céu aberto.",
+      "segundos": 6,
+      "prompt": "Sky float: {{sujeito}} rises up through layers of clouds into the open bright sky above, the camera rising with it. Continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "atracao": {
+      "categoria": "gravidade",
+      "descricao": "Objetos espalhados são atraídos para um ponto central.",
+      "segundos": 5,
+      "prompt": "Magnetic pull: scattered objects around the scene slide and fly toward {{sujeito}} at the center, gathering neatly around it. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "degraus-no-ar": {
+      "categoria": "gravidade",
+      "descricao": "Degraus suspensos surgem a cada passo.",
+      "segundos": 5,
+      "prompt": "Floating steps: {{sujeito}} walks forward into the air and a floating stone step appears under each step it takes. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "vira-poeira": {
+      "categoria": "particulas",
+      "descricao": "O sujeito se desfaz em poeira levada pelo vento.",
+      "segundos": 5,
+      "prompt": "Dust dissolve: {{sujeito}} gradually disintegrates into fine dust particles that are carried away by the wind from one side, until it is gone. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "brasas": {
+      "categoria": "particulas",
+      "descricao": "Brasas giram em volta com fumaça leve subindo.",
+      "segundos": 5,
+      "prompt": "Ember swirl: glowing embers swirl around {{sujeito}} with light smoke rising, warm flickering light on its surface. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "fita-de-agua": {
+      "categoria": "particulas",
+      "descricao": "Uma fita de água contínua circula no ar ao redor.",
+      "segundos": 5,
+      "prompt": "Water bend: a continuous ribbon of clear water flows through the air and circles around {{sujeito}}, catching the light. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "gelo": {
+      "categoria": "particulas",
+      "descricao": "Gelo cristalino cresce rápido sobre as superfícies.",
+      "segundos": 5,
+      "prompt": "Ice growth: crystalline frost spreads rapidly across the surfaces around {{sujeito}}, growing ice crystals at the edges of the frame. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "flores": {
+      "categoria": "particulas",
+      "descricao": "Uma onda de flores desabrocha em volta.",
+      "segundos": 5,
+      "prompt": "Flower bloom: a wave of flowers blooms and opens around {{sujeito}}, spreading outward across the ground. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "tempestade-de-areia": {
+      "categoria": "particulas",
+      "descricao": "Parede de areia avança pelo fundo e passa pela câmera.",
+      "segundos": 5,
+      "prompt": "Sandstorm: a wall of sand sweeps in from the background, engulfs the scene behind {{sujeito}} and rushes past the camera. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "raios": {
+      "categoria": "particulas",
+      "descricao": "Raios ramificados com pulsos de luz.",
+      "segundos": 4,
+      "prompt": "Lightning pulse: branching lightning bolts flash in the background behind {{sujeito}}, each pulse briefly lighting it from behind. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "neve": {
+      "categoria": "particulas",
+      "descricao": "Flocos de neve girando com vento suave.",
+      "segundos": 5,
+      "prompt": "Snow swirl: snowflakes swirl gently around {{sujeito}} in a soft wind. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "vento": {
+      "categoria": "retrato",
+      "descricao": "Vento natural em cabelo e roupa, corpo quase parado.",
+      "segundos": 5,
+      "prompt": "Wind blown: a natural breeze moves the hair and clothing of {{sujeito}}, while the body stays almost still. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "virar-a-cabeca": {
+      "categoria": "retrato",
+      "descricao": "A cabeça vira devagar para a câmera e a expressão muda.",
+      "segundos": 4,
+      "prompt": "Head turn: {{sujeito}} slowly turns the head from profile toward the camera and the expression softens into a slight smile. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "microgestos": {
+      "categoria": "retrato",
+      "descricao": "Microgestos: respiração, piscadas, ajuste de postura.",
+      "segundos": 5,
+      "prompt": "Candid motion: {{sujeito}} shows natural micro movements, breathing, blinking, a slight posture adjustment, looking alive. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "caminhar-ate-a-camera": {
+      "categoria": "retrato",
+      "descricao": "A pessoa caminha naturalmente em direção à câmera.",
+      "segundos": 5,
+      "prompt": "Walk toward: {{sujeito}} walks naturally toward the camera from a few meters away, stopping in a medium shot. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "olhar-para-tras": {
+      "categoria": "retrato",
+      "descricao": "A pessoa vira e olha por cima do ombro.",
+      "segundos": 4,
+      "prompt": "Look back: {{sujeito}}, seen from behind, turns and looks back over the shoulder at the camera. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "tecido": {
+      "categoria": "retrato",
+      "descricao": "Onda suave no tecido mostrando caimento e textura.",
+      "segundos": 5,
+      "prompt": "Fabric flow: a soft wave travels through the fabric of {{sujeito}}'s clothing, showing drape and texture. Static camera, slow motion, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "passarela": {
+      "categoria": "retrato",
+      "descricao": "Caminhada de passarela, enquadramento estável.",
+      "segundos": 5,
+      "prompt": "Runway walk: {{sujeito}} walks a runway toward the camera with a confident model stride, the framing stable and centered. Camera tracks back slowly, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "jogar-o-cabelo": {
+      "categoria": "retrato",
+      "descricao": "Um jogar de cabelo fluido e convincente.",
+      "segundos": 3,
+      "prompt": "Hair flip: {{sujeito}} flips the hair in one fluid, natural motion in slow motion. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "silhueta": {
+      "categoria": "retrato",
+      "descricao": "A luz percorre a silhueta escura e revela a pessoa.",
+      "segundos": 5,
+      "prompt": "Silhouette reveal: {{sujeito}} starts as a dark silhouette against a bright background; a soft light sweeps across the front, revealing details. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "corte-casado": {
+      "categoria": "transicoes",
+      "descricao": "Corte entre cenas casando posição e forma.",
+      "segundos": 4,
+      "prompt": "Match cut: one hard cut between two scenes where {{sujeito}} keeps the same position, size and shape in frame, only the setting changes to the last frame. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "objeto-na-frente": {
+      "categoria": "transicoes",
+      "descricao": "Um objeto passa na frente da lente e revela outra cena.",
+      "segundos": 4,
+      "prompt": "Object wipe: an object passes close in front of the lens, filling the frame for a moment, and when it clears the scene has changed to the last frame, {{sujeito}} in the same position. Continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "zoom-por-detalhe": {
+      "categoria": "transicoes",
+      "descricao": "Zoom por um detalhe pequeno até um novo mundo.",
+      "segundos": 5,
+      "prompt": "Zoom through: the camera pushes into a small detail of {{sujeito}} and passes through it, emerging into the new world of the last frame. One continuous move, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "portal-espelho": {
+      "categoria": "transicoes",
+      "descricao": "Entra no reflexo e sai no ambiente refletido.",
+      "segundos": 5,
+      "prompt": "Mirror portal: the camera moves into a mirror reflecting {{sujeito}} and comes out inside the reflected world of the last frame. Continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "reflexo-muda": {
+      "categoria": "transicoes",
+      "descricao": "O reflexo muda enquanto o sujeito real fica igual.",
+      "segundos": 5,
+      "prompt": "Reflection shift: {{sujeito}} stays unchanged while its reflection in a mirror or water slowly transforms into a different version. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "tinta": {
+      "categoria": "transicoes",
+      "descricao": "Tinta se espalha pelo quadro revelando a imagem.",
+      "segundos": 4,
+      "prompt": "Ink reveal: black ink blooms and spreads across the frame, and as it clears it reveals the scene of the last frame with {{sujeito}}. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "papel-rasga": {
+      "categoria": "transicoes",
+      "descricao": "A cena rasga como papel e mostra outra por trás.",
+      "segundos": 4,
+      "prompt": "Paper tear: the scene with {{sujeito}} tears like paper from the center and the torn pieces fall away, revealing the scene of the last frame behind it. Static camera. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "vidro-quebra": {
+      "categoria": "transicoes",
+      "descricao": "A imagem estilhaça como vidro e revela nova cena.",
+      "segundos": 4,
+      "prompt": "Glass shatter: the image with {{sujeito}} cracks and shatters like glass, the shards falling away to reveal the scene of the last frame. Static camera. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "clarao": {
+      "categoria": "transicoes",
+      "descricao": "Clarão forte como transição para outro visual.",
+      "segundos": 3,
+      "prompt": "Light flash: a bright white flash fills the frame and fades, revealing {{sujeito}} in the new look of the last frame. Static camera. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "sombra": {
+      "categoria": "transicoes",
+      "descricao": "Uma sombra grande cruza a cena revelando uma transformação.",
+      "segundos": 5,
+      "prompt": "Shadow reveal: a large shadow sweeps across the scene over {{sujeito}}, and when it passes the subject has transformed into the version of the last frame. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "metal-liquido": {
+      "categoria": "surreal",
+      "descricao": "Metal líquido espelhado escorre e transforma o sujeito.",
+      "segundos": 5,
+      "prompt": "Liquid metal: mirror-like liquid chrome flows over {{sujeito}} from the top, coating it completely in reflective metal. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "holograma": {
+      "categoria": "surreal",
+      "descricao": "Versão holográfica tremulante com linhas de varredura.",
+      "segundos": 4,
+      "prompt": "Hologram: {{sujeito}} turns into a flickering blue holographic projection with scanlines and slight transparency, then stabilizes. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "glitch": {
+      "categoria": "surreal",
+      "descricao": "Falhas digitais rápidas até estabilizar num novo visual.",
+      "segundos": 3,
+      "prompt": "Glitch shift: quick digital glitches, color channel splits and block artifacts flicker over {{sujeito}}, then stabilize into the new look of the last frame. Static camera. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "pixels": {
+      "categoria": "surreal",
+      "descricao": "A imagem explode em blocos de pixel e se recompõe.",
+      "segundos": 4,
+      "prompt": "Pixel burst: {{sujeito}} breaks apart into cubic pixel blocks that scatter outward and then fly back and reassemble perfectly. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "massinha": {
+      "categoria": "surreal",
+      "descricao": "O sujeito muda de forma como massinha, estilo artesanal.",
+      "segundos": 5,
+      "prompt": "Clay morph: {{sujeito}} turns into handmade modeling clay with visible fingerprints and squishes and reshapes playfully, stop-motion style. Static camera. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "desenho-ganha-vida": {
+      "categoria": "surreal",
+      "descricao": "Um desenho em traço vira versão renderizada e ganha movimento.",
+      "segundos": 5,
+      "prompt": "Sketch to life: a pencil line drawing of {{sujeito}} fills in with color, shading and texture until it becomes the real image of the last frame, then moves slightly. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people.",
+      "fim": "Crie antes o último quadro com o imagem-editar ou com os ângulos (mesmo sujeito, mesma posição) e passe em --ate."
+    },
+    "gigante": {
+      "categoria": "surreal",
+      "descricao": "O sujeito cresce até escala monumental enquanto a câmera recua.",
+      "segundos": 5,
+      "prompt": "Giant growth: {{sujeito}} grows to a monumental size, towering over the surroundings, while the camera pulls back to keep it in frame. Continuous, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "ecos": {
+      "categoria": "surreal",
+      "descricao": "Cópias com pequeno atraso seguem o sujeito.",
+      "segundos": 4,
+      "prompt": "Clone echo: as {{sujeito}} moves, semi-transparent copies follow a fraction of a second behind, repeating the motion. Static camera, no cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "zoom-infinito": {
+      "categoria": "surreal",
+      "descricao": "Zoom contínuo por versões repetidas da mesma cena.",
+      "segundos": 6,
+      "prompt": "Infinite zoom: the camera zooms continuously into {{sujeito}}, finding inside it a smaller version of the same scene, again and again, seamless. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    }
+  },
+  "categorias": {
+    "camera": "Movimentos de câmera",
+    "aereos": "Aéreos e imersivos",
+    "tempo": "Tempo e velocidade",
+    "mundo": "Transformações de mundo",
+    "produto": "Produto e publicidade",
+    "gravidade": "Gravidade e movimentos impossíveis",
+    "particulas": "Partículas e elementos",
+    "retrato": "Retrato e moda",
+    "transicoes": "Transições e revelações",
+    "surreal": "Surreal e de impacto"
+  }
+}

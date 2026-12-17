@@ -8,7 +8,7 @@ import { RAIZ, pastaPecas, acharPeca, baseDe, lerArgs, ehPrincipal } from './lib
 import { prepararPago, executarPago, relatar } from './lib/pago.mjs';
 import { criarKie } from './provedores/kie.mjs';
 
-export async function editarImagem({ projeto, arquivo, prompt, com = [], n = 1, formato = 'auto', tarefa = 'imagem_edicao', confirmado = false,
+export async function editarImagem({ projeto, arquivo, prompt, nome, com = [], n = 1, formato = 'auto', tarefa = 'imagem_edicao', confirmado = false, extraMeta = {},
   raiz = RAIZ, provedor, agora = () => new Date() }) {
   if (!prompt?.trim()) throw new Error('--prompt é obrigatório');
   const dir = pastaPecas(raiz, projeto);
@@ -19,8 +19,8 @@ export async function editarImagem({ projeto, arquivo, prompt, com = [], n = 1, 
   const kie = provedor ?? criarKie();
   const urls = [];
   for (const p of pecas) urls.push(await kie.enviar(readFileSync(p.caminho), p.nome, `creato/${projeto}`));
-  return executarPago({ raiz, projeto, nome: `${baseDe(pecas[0].nome)}-edit`, tarefa, n, plano, agora, kie,
-    input: { prompt, image_input: urls, aspect_ratio: formato }, meta: { pai: pecas[0].nome, referencias: pecas.slice(1).map((p) => p.nome), operacao: 'editar', prompt, formato } });
+  return executarPago({ raiz, projeto, nome: nome ?? `${baseDe(pecas[0].nome)}-edit`, tarefa, n, plano, agora, kie,
+    input: { prompt, image_input: urls, aspect_ratio: formato }, meta: { pai: pecas[0].nome, referencias: pecas.slice(1).map((p) => p.nome), operacao: 'editar', prompt, formato, ...extraMeta } });
 }
 
 if (ehPrincipal(import.meta)) {

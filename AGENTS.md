@@ -11,6 +11,7 @@ Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Co
 6. **Provedor trocável.** Modelos e provedores ficam em `config/modelos.json`; as receitas não citam provedor.
 7. **Planejar, aprovar, construir, provar.** Vale para mudanças no próprio estúdio. Para gerar conteúdo, basta pedir.
 8. **Chaves só no `.env`.** Nunca em commit, log ou conversa.
+9. **Mudança que não foi sua é do Fernando.** Se aparecer um arquivo alterado que o agente não mexeu, não sobrescrever nem desfazer: assumir que foi de propósito ou perguntar.
 
 ## Pastas
 - `config/`: modelos, preços e limites.
@@ -32,7 +33,9 @@ Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Co
 - `node ferramentas/video-promo.mjs <projeto> --fotos a.jpg,b-clipe-v1.mp4 --frases "Um|Dois" --chamada "..." [--formato 9:16|1:1|16:9] [--segundos 3.5]`: monta a cena em `projetos/<projeto>/cenas/<nome>-vN.cena/` a partir de `modelos-de-cena/promo/modelo.html`, checa e renderiza o MP4 em `saida/`, grátis. `--so-montar` para só gerar a cena.
 - `node ferramentas/narrar.mjs <projeto> --texto "..."`: narração local com o Piper, grátis. Requer o Piper e uma voz em `vozes/` (ver `docs/narracao.md`).
 - `node ferramentas/finalizar.mjs <projeto> <video.mp4> [--narracao x.wav] [--musica y.mp3]`: junta som ao vídeo e acerta o volume com o FFmpeg, grátis.
-- `node ferramentas/video-clipe.mjs <projeto> <arquivo> --prompt "movimento" [--segundos 5] [--final] [--formato adaptive|9:16|...] [--ate outra.jpg]`: anima uma imagem aprovada pelo Kie (Wan 3.0). **É a chamada mais cara do estúdio**: rascunho em 480P sem áudio custa 8 créditos por segundo (US$ 0,04); `--final` em 720P com áudio custa 16 (US$ 0,08). Envia a imagem ao Kie. Checa o teto sozinha. Sempre dizer o custo ao Fernando antes de rodar. O clipe sai em `pecas/` e entra no `video-promo` como qualquer foto.
+- `node ferramentas/video-clipe.mjs <projeto> <arquivo> --prompt "movimento" [--segundos 5] [--final] [--formato adaptive|9:16|...] [--ate outra.jpg]`: anima uma imagem aprovada pelo Kie (Wan 3.0). **É a chamada mais cara do estúdio**: rascunho em 480P sem áudio custa 8 créditos por segundo (US$ 0,04); `--final` em 720P com áudio custa 16 (US$ 0,08). Envia a imagem ao Kie. Checa o teto sozinha. Sempre dizer o custo ao Fernando antes de rodar. O clipe sai em `pecas/` e entra no `video-promo` como qualquer foto. Com `--efeito <nome> --sujeito "..."` usa um efeito pronto de `config/efeitos.json`.
+- `npm run efeitos [nome|categoria]`: lista os mais de 100 efeitos prontos para o clipe (10 categorias), com duração e custo, grátis. Nenhum testado com chave real ainda.
+- `npm run angulos -- <projeto> <foto> --angulos tres-quartos,close --sujeito "..."`: novos ângulos da mesma foto pelo modelo de edição (cerca de US$ 0,02 cada; envia a foto ao Kie). Sem argumentos, lista o catálogo `config/angulos.json`. Serve para tomadas extras e para o último quadro (`--ate`) das transições. Como escrever prompts de clipe e diagnosticar defeitos: `docs/tecnicas-de-video.md`.
 - `node ferramentas/video-explicativo.mjs <projeto> [--roteiro roteiro.json] [--formato 16:9|9:16|1:1]`: vídeo explicativo só com texto e formas, a partir de `projetos/<projeto>/roteiro.json`, grátis. Receita e tipos de cena: `receitas/explicativo/SKILL.md`.
 - `node ferramentas/video-produto3d.mjs <projeto> <recorte.png> --frase "..." --chamada "..."`: o produto recortado num cenário 3D (Three.js r159 dentro do HyperFrames), grátis. Exige PNG transparente do `recortar-fundo`.
 - `node ferramentas/quadros.mjs <projeto> <video.mp4> [--n 6]`: folha de quadros em `saida/` para conferir e criticar um vídeo sem assistir, grátis.

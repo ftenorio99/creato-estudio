@@ -9,6 +9,7 @@ import { gerarFormatos, dimensoes } from './formatos.mjs';
 import { porTitulo } from './titulo.mjs';
 import { recortarFundo } from './recortar-fundo.mjs';
 import { editarImagem } from './imagem-editar.mjs';
+import { gerarAngulos, montarAngulo } from './angulos.mjs';
 import { criarKie } from './provedores/kie.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -91,4 +92,25 @@ test('kie.enviar: manda multipart ao host de envio e lê downloadUrl', async () 
   assert.equal(await kie.enviar(Buffer.from('x'), 'a.png', 'creato/p'), 'https://f/a.png');
   assert.equal(visto[0], 'https://kieai.redpandaai.co/api/file-stream-upload');
   assert.ok(visto[1].body instanceof FormData); assert.equal(visto[1].body.get('uploadPath'), 'creato/p');
+});
+
+test('ângulos: um arquivo por ângulo, prompt em cinco blocos com o sujeito e o ângulo registrado', async () => {
+  const r = await raizCom(); cpSync(join(AQUI, '..', 'config', 'angulos.json'), join(r, 'config', 'angulos.json'));
+  const prompts = [];
+  const kie = { enviar: async (_d, nome) => `https://up/${nome}`, criarTarefa: async (_m, i) => { prompts.push(i.prompt); return 't'; },
+    esperar: async () => ({ urls: ['https://c/x.jpg'], creditos: 4 }), baixar: async () => Buffer.from('i') };
+  const out = await gerarAngulos({ projeto: 'p', arquivo: 'foto-v1.jpg', angulos: 'tres-quartos, close', sujeito: 'the white sneaker', raiz: r, provedor: kie });
+  assert.deepEqual(out.feitos, ['foto-tres-quartos-v1.jpg', 'foto-close-v1.jpg']); assert.equal(out.gasto, 0.04);
+  for (const bloco of ['REFERENCE LOCK', 'CAMERA', 'LIGHT', 'POST', 'AVOID']) assert.match(prompts[0], new RegExp(bloco));
+  assert.match(prompts[0], /45 degrees to the right around the white sneaker/); assert.doesNotMatch(prompts[0], /\{\{/);
+  assert.equal(JSON.parse(readFileSync(join(pecas(r), 'foto-close-v1.json'), 'utf8')).angulo, 'close');
+});
+
+test('ângulos: nome errado ou sem sujeito falha antes de gastar qualquer ângulo', async () => {
+  const r = await raizCom(); cpSync(join(AQUI, '..', 'config', 'angulos.json'), join(r, 'config', 'angulos.json'));
+  let enviou = false; const kie = { enviar: async () => { enviou = true; } };
+  await assert.rejects(gerarAngulos({ projeto: 'p', arquivo: 'foto-v1.jpg', angulos: 'close,nao-existe', sujeito: 'x', raiz: r, provedor: kie }), /Ângulo desconhecido/);
+  await assert.rejects(gerarAngulos({ projeto: 'p', arquivo: 'foto-v1.jpg', angulos: 'close', raiz: r, provedor: kie }), /--sujeito/);
+  assert.equal(enviou, false);
+  assert.throws(() => montarAngulo({ raiz: r, angulo: 'close', sujeito: ' ' }), /--sujeito/);
 });
