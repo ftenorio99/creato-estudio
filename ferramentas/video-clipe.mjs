@@ -2,6 +2,7 @@
 // Anima uma imagem aprovada num clipe curto (imagem para vídeo). É a chamada mais cara do estúdio: cobra por segundo.
 // Atenção: a imagem é enviada ao Kie (o envio fica disponível por 24 h no servidor deles).
 // Uso: node ferramentas/video-clipe.mjs <projeto> <arquivo-em-pecas> --prompt "movimento desejado" [--segundos 5] [--final] [--formato adaptive] [--ate outra.jpg] [--confirmado]
+//   Ou com um efeito pronto de config/efeitos.json: --efeito orbita --sujeito "the white sneaker" [--prompt "detalhe extra"]. Lista: npm run efeitos.
 //   Sem --final: rascunho em 480P sem áudio (8 créditos por segundo). Com --final: 720P com áudio (16 créditos por segundo).
 import { readFileSync } from 'node:fs';
 import { join, extname } from 'node:path';
@@ -24,9 +25,27 @@ async function conferirImagem(peca) {
   return dados;
 }
 
-export async function gerarClipe({ projeto, arquivo, prompt, segundos = 5, final = false, formato = 'adaptive', ate, confirmado = false,
+export const lerEfeitos = (raiz = RAIZ) => JSON.parse(readFileSync(join(raiz, 'config', 'efeitos.json'), 'utf8')).efeitos;
+
+// Monta o prompt de um efeito do catálogo. Falha antes de gastar se faltar o sujeito ou o último quadro.
+export function montarEfeito({ raiz = RAIZ, efeito, sujeito, extra, ate }) {
+  const ef = lerEfeitos(raiz)[efeito];
+  if (!ef) throw new Error(`Efeito desconhecido: ${efeito}. Veja a lista com npm run efeitos`);
+  if (ef.prompt.includes('{{sujeito}}') && !sujeito?.trim()) throw new Error(`O efeito ${efeito} precisa de --sujeito (descrição curta do que está na imagem, de preferência em inglês)`);
+  if (ef.fim && !ate) throw new Error(`O efeito ${efeito} precisa do último quadro (--ate). ${ef.fim}`);
+  let prompt = ef.prompt.replaceAll('{{sujeito}}', sujeito?.trim() ?? '');
+  if (extra?.trim()) prompt += ' ' + extra.trim();
+  return { prompt, segundos: ef.segundos };
+}
+
+export async function gerarClipe({ projeto, arquivo, prompt, efeito, sujeito, segundos, final = false, formato = 'adaptive', ate, confirmado = false,
   raiz = RAIZ, provedor, agora = () => new Date() }) {
-  if (!prompt?.trim()) throw new Error('--prompt é obrigatório (descreva o movimento)');
+  if (efeito) {
+    const ef = montarEfeito({ raiz, efeito, sujeito, extra: prompt, ate });
+    prompt = ef.prompt; segundos ??= ef.segundos;
+  }
+  segundos ??= 5;
+  if (!prompt?.trim()) throw new Error('--prompt é obrigatório (descreva o movimento) ou use --efeito');
   if (!(Number.isInteger(segundos) && segundos >= 2 && segundos <= 30)) throw new Error('--segundos deve ser um número inteiro de 2 a 30');
   if (!FORMATOS.includes(formato)) throw new Error(`--formato deve ser um destes: ${FORMATOS.join(', ')}`);
   const dir = pastaPecas(raiz, projeto);
@@ -42,13 +61,13 @@ export async function gerarClipe({ projeto, arquivo, prompt, segundos = 5, final
   const input = { prompt: prompt.trim(), first_frame_url: urls[0], ...(urls[1] ? { last_frame_url: urls[1] } : {}), aspect_ratio: formato, duration: segundos };
   // Vídeo demora mais que imagem: espera até 10 minutos antes de desistir.
   return executarPago({ raiz, projeto, nome: `${baseDe(pecas[0].nome)}-clipe`, tarefa, n: 1, plano, agora, kie, input, espera: { limiteMs: 600000, intervaloMs: 8000 },
-    meta: { pai: pecas[0].nome, ate: pecas[1]?.nome ?? null, operacao: 'clipe', prompt: prompt.trim(), segundos, formato, qualidade: final ? 'final' : 'rascunho' } });
+    meta: { pai: pecas[0].nome, ate: pecas[1]?.nome ?? null, operacao: 'clipe', efeito: efeito ?? null, prompt: prompt.trim(), segundos, formato, qualidade: final ? 'final' : 'rascunho' } });
 }
 
 if (ehPrincipal(import.meta)) {
   try {
     try { process.loadEnvFile(join(RAIZ, '.env')); } catch {}
     const { pos, op } = lerArgs(process.argv.slice(2), ['confirmado', 'final']);
-    relatar(pos[0], await gerarClipe({ projeto: pos[0], arquivo: pos[1], prompt: op.prompt, segundos: op.segundos ? Number(op.segundos) : undefined, final: !!op.final, formato: op.formato, ate: op.ate, confirmado: !!op.confirmado }));
+    relatar(pos[0], await gerarClipe({ projeto: pos[0], arquivo: pos[1], prompt: op.prompt, efeito: op.efeito, sujeito: op.sujeito, segundos: op.segundos ? Number(op.segundos) : undefined, final: !!op.final, formato: op.formato, ate: op.ate, confirmado: !!op.confirmado }));
   } catch (e) { console.error('Erro: ' + e.message); process.exitCode = 1; }
 }

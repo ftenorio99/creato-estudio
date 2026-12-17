@@ -27,8 +27,9 @@ Para um plano de abertura com profundidade: o produto recortado flutua num cená
 ## Clipe generativo (opcional, pago)
 Usar só quando o movimento fizer diferença e **só em imagem já aprovada**: é a chamada mais cara do estúdio.
 1. Dizer o custo antes: rascunho custa US$ 0,04 por segundo (5 s = US$ 0,20) e final custa US$ 0,08 por segundo (5 s = US$ 0,40). Conferir `npm run saldo` e esperar o ok.
-2. Rascunho: `node ferramentas/video-clipe.mjs <projeto> <arquivo> --prompt "câmera se aproxima devagar, cadarços balançam com o vento" --segundos 5`. O prompt descreve o **movimento**, não a imagem.
-3. Mostrar o rascunho. Só com o movimento aprovado, repetir com `--final` (720P com áudio).
+2. Rascunho com um efeito pronto: `npm run efeitos` lista o catálogo (`config/efeitos.json`) e `node ferramentas/video-clipe.mjs <projeto> <arquivo> --efeito orbita --sujeito "the white sneaker"` gera. Efeitos marcados "precisa do último quadro" pedem `--ate fim.jpg`, criado antes com o `imagem-editar` na mesma foto.
+   Ou com prompt próprio: `--prompt "..." --segundos 5`, escrito na ordem de `docs/tecnicas-de-video.md` (câmera, um movimento, ritmo, proibições, sujeito, fundo, fim, negativos). O prompt descreve o **movimento**, não a imagem.
+3. Mostrar o rascunho com `npm run quadros`. Se saiu ruim, diagnosticar pela seção 5 de `docs/tecnicas-de-video.md` antes de tentar de novo. Só com o movimento aprovado, repetir com `--final` (720P com áudio).
 4. Usar o `.mp4` em `--fotos` do `video-promo`, no lugar da foto. O clipe precisa durar pelo menos `--segundos` + 0,5 s da cena.
 - A imagem de entrada não pode ter transparência: usar a peça com fundo, não o recorte.
 - Não enviar foto de pessoas ou de documentos sem o ok do Fernando.

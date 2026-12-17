@@ -1,0 +1,63 @@
+{
+  "_sobre": "Catálogo de efeitos para o video-clipe (Wan 3.0). Prompts escritos por nós seguindo docs/tecnicas-de-video.md: câmera, um movimento com quantidade, ritmo, movimentos proibidos, sujeito, fundo, estado final e negativos. {{sujeito}} é trocado pelo --sujeito (descrição curta, de preferência em inglês). 'fim' diz como criar o último quadro com o imagem-editar quando o efeito precisa de um.",
+  "efeitos": {
+    "orbita": {
+      "descricao": "A câmera dá meia volta em torno do produto, que fica parado no centro.",
+      "segundos": 5,
+      "prompt": "Camera at the subject's mid height orbits 180 degrees to the right around {{sujeito}} at constant speed, then settles into a short hold. The subject stays perfectly still, centered and the same size in frame. Background shows natural parallax. No zoom, no cuts, no camera shake. The subject keeps its exact shape, colors and details. No text, no logos, no extra objects."
+    },
+    "aproximacao": {
+      "descricao": "Empurrão lento de câmera até um close do produto, como abertura de anúncio.",
+      "segundos": 5,
+      "prompt": "Locked camera on a slow straight dolly-in toward {{sujeito}}, from a medium shot to a close-up that fills two thirds of the frame, easing into a hold for the last second. No zoom, no orbit, no tilt. Shallow depth of field, the background softly blurred and stable. Lighting stays the same, one soft key light from the left. The subject does not move or change shape. No text, no logos, no extra objects."
+    },
+    "revelacao-de-cima": {
+      "descricao": "A câmera desce de uma vista de cima até a altura do produto.",
+      "segundos": 5,
+      "prompt": "Camera starts directly above {{sujeito}} looking straight down, then cranes down in one smooth arc to eye level in front of it, ending in a centered hold. One continuous move at constant speed, no zoom, no spin. The subject stays still and keeps its exact shape and colors. Background stays consistent during the move. No text, no logos, no extra objects."
+    },
+    "flutuar": {
+      "descricao": "Gravidade zero: o produto sobe devagar e pequenos elementos flutuam ao redor.",
+      "segundos": 5,
+      "prompt": "Static locked camera. {{sujeito}} slowly lifts off the surface and floats upward about 10 centimeters, rotating gently 20 degrees, while a few small matching elements drift slowly around it as if in zero gravity. Slow motion, smooth and continuous. The subject keeps its exact shape, colors and details, no deformation. Background and lighting stay unchanged. No camera movement, no text, no logos."
+    },
+    "mundo-inclina": {
+      "descricao": "O cenário inclina e objetos soltos deslizam, mas o sujeito fica firme no lugar.",
+      "segundos": 5,
+      "prompt": "The whole scene slowly tilts 30 degrees clockwise like a rotating room, and loose small objects slide and tumble across the floor past {{sujeito}}, which stays perfectly upright and still, unaffected by gravity. Camera rotates with the room, no zoom. Smooth and continuous, then the scene settles. The subject keeps its exact shape and colors. No text, no logos, no extra people."
+    },
+    "derreter": {
+      "descricao": "O sujeito derrete em uma poça brilhante. Bom como gancho surreal.",
+      "segundos": 5,
+      "prompt": "Static locked camera. {{sujeito}} slowly melts from the top down into a glossy liquid of its own colors, stretching into thick drips that pool on the floor into a shiny puddle by the end. Smooth and continuous, slow motion. Background and lighting stay exactly the same. No camera movement, no text, no logos, no extra objects."
+    },
+    "sumir": {
+      "descricao": "A pessoa desaparece de repente e as roupas caem vazias no chão.",
+      "segundos": 4,
+      "prompt": "Static locked camera, full body shot. {{sujeito}} stands still for one second, then the body instantly vanishes and the empty clothes collapse and fall flat onto the ground with realistic cloth physics. Background and lighting stay exactly the same. No camera movement, no smoke, no flash, no text, no logos."
+    },
+    "congelar-tempo": {
+      "descricao": "O sujeito fica parado no ar enquanto o mundo ao redor continua andando. Difícil: teste em rascunho.",
+      "segundos": 5,
+      "prompt": "Static locked camera at eye level. {{sujeito}} is frozen completely still in mid-action, not moving at all, while people, cars and leaves around continue moving at normal speed. Only the surroundings move. The frozen subject keeps its exact pose, shape and colors. No camera movement, no slow motion on the background, no text, no logos."
+    },
+    "troca-de-cenario": {
+      "descricao": "Mesmo sujeito, cenário novo: a câmera passa por trás de algo e sai no último quadro.",
+      "segundos": 5,
+      "fim": "Use o imagem-editar na mesma foto pedindo só a troca do fundo (mesmo sujeito, mesmo enquadramento, cenário novo).",
+      "prompt": "Camera slowly pans right past {{sujeito}}, a foreground object briefly fills the frame, and the camera emerges with the same subject now in a completely new setting matching the last frame. One continuous move at constant speed, no zoom, no cuts. The subject keeps its exact shape, colors and position. No text, no logos, no extra objects."
+    },
+    "troca-de-visual": {
+      "descricao": "Transformação suave entre duas versões do produto (cor, material, roupa).",
+      "segundos": 4,
+      "fim": "Use o imagem-editar na mesma foto pedindo só a nova cor, material ou roupa, mantendo enquadramento e fundo.",
+      "prompt": "Static locked camera. {{sujeito}} turns 360 degrees in place at constant speed, and during the turn its look smoothly changes into the version shown in the last frame. Background and lighting stay exactly the same. No camera movement, no flash, no smoke, no text, no logos."
+    },
+    "virada-por-cima": {
+      "descricao": "A câmera sobe, vira por cima do sujeito e revela outra cena do outro lado.",
+      "segundos": 5,
+      "fim": "Gere ou edite a cena nova (o que aparece depois da virada) no mesmo formato.",
+      "prompt": "Camera rises above {{sujeito}} and flips overhead in one fast smooth arc, coming down on the other side to reveal the new scene of the last frame. One continuous move, no cuts, no zoom. The motion eases out into a hold at the end. No text, no logos, no extra people."
+    }
+  }
+}
