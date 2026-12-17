@@ -9,7 +9,7 @@ Objetivo: sair de um assunto e chegar a um vídeo de 15 a 60 s, em 16:9, 9:16 ou
 ## Passos
 1. **Roteiro.** Escrever `projetos/<nome>/roteiro.json` (modelo em `receitas/explicativo/roteiro-exemplo.json`). Uma ideia por cena, de 3 a 8 cenas. Mostrar o roteiro em texto e esperar o ok antes de renderizar.
 2. **Montar e renderizar.** `node ferramentas/video-explicativo.mjs <projeto> [--formato 16:9]`. Um vídeo de 20 s leva perto de 1 minuto.
-3. **Conferir.** Extrair um quadro do meio de cada cena com o FFmpeg e olhar: nada cortado, texto legível, sem palavra órfã feia.
+3. **Crítica.** `node ferramentas/quadros.mjs <projeto> <video.mp4> --n <número de cenas>` gera uma folha de quadros. Olhar e responder à lista de crítica de `docs/direcao-de-arte.md`: nada cortado, texto legível, sem palavra órfã feia.
 4. **Narração e som (opcional).** `node ferramentas/narrar.mjs` com o texto falado, depois `node ferramentas/finalizar.mjs`. Ajustar `segundos` das cenas para o vídeo passar da narração em pelo menos 1 s.
 5. **Outros formatos.** Só depois de o primeiro ser aprovado, repetir com `--formato 9:16` ou `1:1`.
 

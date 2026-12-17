@@ -7,15 +7,22 @@ description: Monta um vídeo promocional curto a partir de imagens já aprovadas
 Objetivo: transformar de 1 a 6 imagens ou clipes aprovados num vídeo de 8 a 25 s, em 9:16, 1:1 ou 16:9. Tudo roda no PC e custa US$ 0. Só as imagens, se ainda não existirem, custam (receita `anuncio-imagem`).
 
 ## Passos
-1. **Roteiro.** Escrever no `brief.md` uma frase curta por imagem (até 70 caracteres, de preferência até 30) e a chamada do cartão final. Mostrar o roteiro e esperar o ok antes de renderizar.
+1. **Roteiro.** Escrever no `brief.md` uma frase curta por imagem (até 70 caracteres, de preferência até 30) e a chamada do cartão final. Mostrar o roteiro e esperar o ok antes de renderizar. Incluir no brief as cinco linhas de direção de arte de `docs/direcao-de-arte.md`.
 2. **Imagens no formato certo.** O vídeo preenche o quadro cortando a foto pelo centro. Para 9:16, gerar a imagem já em 9:16 ou passar antes por `node ferramentas/formatos.mjs <projeto> <arquivo> --formatos 9:16`. Usar imagens **sem título**: o texto é do vídeo.
 3. **Narração (opcional).** `node ferramentas/narrar.mjs <projeto> --texto "..."`. Anotar a duração que o comando informa.
 4. **Duração.** O vídeo dura `fotos × segundos + 3`. Com narração, escolher `--segundos` para o total passar da narração em pelo menos 1 s.
 5. **Montar e renderizar.** `node ferramentas/video-promo.mjs <projeto> --fotos a.jpg,b.jpg --frases "Frase 1|Frase 2" --chamada "..." [--assinatura "..."] [--formato 9:16] [--segundos 3.5] [--cor "#5B21B6" --cor-suave "#E6DDFB"]`. O render de 15 s leva perto de 1 minuto.
-6. **Conferir.** Extrair 4 ou 5 quadros do MP4 com o FFmpeg e olhar: texto legível, produto inteiro, nada cortado. Se algo estiver errado, corrigir e renderizar de novo (sai uma versão nova).
+6. **Crítica.** `node ferramentas/quadros.mjs <projeto> <video.mp4>` gera uma folha de quadros em `saida/`. Olhar a folha e responder à lista de crítica de `docs/direcao-de-arte.md`: texto legível, produto inteiro, nada cortado, nada sobrando. Se algo estiver errado, corrigir e renderizar de novo (sai uma versão nova).
 7. **Som.** `node ferramentas/finalizar.mjs <projeto> <video.mp4> [--narracao narracao-v1.wav] [--musica trilha-v1.mp3]`. A música precisa estar em `pecas/` e ser de uso livre; o volume final sai em -16 LUFS.
 8. **Outros formatos.** Repetir os passos 5 a 7 com `--formato 1:1` e `16:9` só depois de o primeiro ser aprovado.
 9. **Entrega.** Informar os arquivos em `saida/` e que o gasto foi zero.
+
+## Produto em 3D (opcional, grátis)
+Para um plano de abertura com profundidade: o produto recortado flutua num cenário 3D enquanto a câmera se aproxima.
+1. Recortar o produto: `node ferramentas/recortar-fundo.mjs <projeto> <arquivo>`.
+2. `node ferramentas/video-produto3d.mjs <projeto> <recorte.png> --frase "..." --chamada "..." [--formato 9:16] [--segundos 6]`.
+3. Passar pela crítica como qualquer vídeo. O resultado é um MP4 completo, com cartão final; não entra como cena do `video-promo`.
+- O produto é uma imagem plana: funciona de frente. Não serve para girar o produto.
 
 ## Clipe generativo (opcional, pago)
 Usar só quando o movimento fizer diferença e **só em imagem já aprovada**: é a chamada mais cara do estúdio.

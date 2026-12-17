@@ -16,6 +16,8 @@
     "recortar": "node ferramentas/recortar-fundo.mjs",
     "clipe": "node ferramentas/video-clipe.mjs",
     "explicativo": "node ferramentas/video-explicativo.mjs",
+    "produto3d": "node ferramentas/video-produto3d.mjs",
+    "quadros": "node ferramentas/quadros.mjs",
     "promo": "node ferramentas/video-promo.mjs",
     "narrar": "node ferramentas/narrar.mjs",
     "finalizar": "node ferramentas/finalizar.mjs",
@@ -26,6 +28,7 @@
     "hyperframes": "0.10.46"
   },
   "dependencies": {
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "three": "0.159.0"
   }
 }
