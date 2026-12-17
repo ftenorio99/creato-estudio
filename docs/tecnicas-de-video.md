@@ -66,7 +66,16 @@ Antes de pagar um clipe, dá para tirar outras tomadas da foto aprovada com o mo
 
 Serve para duas coisas: mais tomadas no vídeo promo sem pagar clipe, e o último quadro (`--ate`) dos efeitos de transição, com enquadramento travado.
 
-## 8. Efeitos que saem melhor em código
+## 8. O que os testes já mostraram
+
+Primeiro lote real, em 17/12/2026 (pelo Higgsfield, foto do tênis na praia):
+
+- **Ângulos:** três quartos e de cima saíram bons. Close e contrapicado voltaram quase iguais à foto: quando a mudança pedida é pequena, o modelo de edição devolve a mesma imagem. Por isso a trava agora exige enquadramento "claramente diferente" e esses dois ângulos pedem mudanças grandes. O modelo também pode inventar texto em etiquetas (palmilha): conferir.
+- **Órbita:** ótima. Meia volta limpa, produto idêntico, fundo com paralaxe.
+- **Giro:** girou, mas o tênis saiu do chão e flutuou. O prompt agora manda a sola ficar no chão.
+- **Faixa de luz:** não apareceu faixa nenhuma; o modelo escureceu a cena e aproximou a câmera. Esse efeito precisa de foto com fundo escuro ou de estúdio.
+
+## 9. Efeitos que saem melhor em código
 
 Alguns efeitos populares não precisam de IA: colagem com vários quadros, cópias do sujeito recortado deslizando em camadas, janelas de interface, linhas de rastreio, partículas e fragmentos. Saem de graça no HyperFrames com o recorte do `recortar-fundo`, e sem defeitos de geração. São candidatos a novos modelos de cena.
 
