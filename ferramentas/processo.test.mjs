@@ -75,3 +75,19 @@ test('quadros: monta a folha versionada sem sobrescrever', async () => {
   await assert.rejects(tirarQuadros({ projeto: 'p', video: 'promo-9x16-v1.mp4', tempos: [11], raiz, rodar }), /entre 0 e 10/);
   await assert.rejects(tirarQuadros({ projeto: 'p', video: 'promo-9x16-v1.mp4', n: 1, raiz, rodar }), /--n/);
 });
+
+test('detector: escolhe a cena, traduz os achados e não sai da pasta', async () => {
+  const { detectar } = await import('./detectar.mjs');
+  const raiz = mkdtempSync(join(tmpdir(), 'creato-det-'));
+  for (const c of ['promo-9x16-v1.cena', 'promo-9x16-v2.cena']) { mkdirSync(join(raiz, 'projetos', 'p', 'cenas', c), { recursive: true }); writeFileSync(join(raiz, 'projetos', 'p', 'cenas', c, 'index.html'), '<html></html>'); }
+  const vistos = [];
+  const achado = [{ antipattern: 'tight-leading', name: 'Tight line height', severity: 'warning', line: 49, snippet: 'line-height 1.25x (need >=1.3)', description: 'x' }];
+  const rodar = (alvo) => { vistos.push(alvo); return { status: 0, stdout: JSON.stringify(alvo.includes('-v1.') ? achado : []), stderr: '' }; };
+  const r = detectar({ projeto: 'p', cena: 'promo-9x16-v1.cena', raiz, rodar });
+  assert.deepEqual(r.achados, [{ regra: 'tight-leading', nome: 'Tight line height', linha: 49, detalhe: 'line-height 1.25x (need >=1.3)', gravidade: 'warning', explicacao: 'x' }]);
+  assert.ok(vistos[0].endsWith(join('cenas', 'promo-9x16-v1.cena', 'index.html')));
+  assert.equal(detectar({ projeto: 'p', cena: 'promo-9x16-v2.cena', raiz, rodar }).achados.length, 0);
+  assert.throws(() => detectar({ projeto: 'p', cena: '../../x.cena', raiz, rodar }), /Cena não encontrada/);
+  assert.throws(() => detectar({ projeto: 'vazio', raiz, rodar }), /não tem cenas/);
+  assert.throws(() => detectar({ projeto: 'p', cena: 'promo-9x16-v1.cena', raiz, rodar: () => ({ status: 1, stdout: 'falhou', stderr: 'erro y' }) }), /não respondeu como esperado/);
+});
