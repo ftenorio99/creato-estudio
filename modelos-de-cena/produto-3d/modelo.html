@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- Modelo de cena "produto-3d": o produto recortado flutua num cenário 3D (Three.js) enquanto a câmera se aproxima; texto e cartão final por cima.
+     Não edite os marcadores {{...}}: quem preenche é ferramentas/video-produto3d.mjs. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{LARGURA}}, height={{ALTURA}}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Creato Titulo";
+        src: url("assets/fonts/CreatoTitulo.ttf") format("truetype");
+        font-weight: 400;
+      }
+      :root {
+        --marca: {{COR}};
+        --marca-suave: {{COR_SUAVE}};
+        --tinta: #121212;
+        --u: {{UNIDADE}}px; /* 1% do lado menor do quadro */
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: {{LARGURA}}px; height: {{ALTURA}}px; overflow: hidden; background: var(--marca-suave); }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Creato Titulo", sans-serif; }
+      #palco { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .cena { position: absolute; inset: 0; overflow: hidden; }
+      .quadro { position: absolute; inset: 0; }
+      .texto { position: absolute; left: calc(var(--u) * 8); bottom: calc(var(--u) * 12); max-width: {{LARGURA_TEXTO}}; }
+      .frase { color: var(--tinta); font-size: calc(var(--u) * 8.6); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+      .fio { width: calc(var(--u) * 14); height: calc(var(--u) * 1.1); background: var(--marca); border-radius: 4px; margin-bottom: calc(var(--u) * 3.2); transform-origin: left center; }
+      #fim .quadro { background: var(--marca); display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 10); gap: calc(var(--u) * 5); }
+      #fim .frase { color: #ffffff; font-size: calc(var(--u) * 10.5); }
+      .assinatura { color: var(--marca-suave); font-size: calc(var(--u) * 4.2); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURACAO}}" data-width="{{LARGURA}}" data-height="{{ALTURA}}">
+      <canvas id="palco" class="clip" data-start="0" data-duration="{{DURACAO}}" data-track-index="0" width="{{LARGURA}}" height="{{ALTURA}}" style="z-index:1"></canvas>
+      <div id="cena1" class="cena clip" data-start="0" data-duration="{{DURACAO_CENA}}" data-track-index="1" style="z-index:2">
+        <div class="quadro"><div class="texto"><div class="fio"></div><p class="frase">{{FRASE}}</p></div></div>
+      </div>
+      <div id="fim" class="cena clip" data-start="{{INICIO_FIM}}" data-duration="3" data-track-index="2" style="z-index:3">
+        <div class="quadro"><p class="frase">{{CHAMADA}}</p>{{ASSINATURA}}</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cena1 .fio", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0.9);
+      tl.fromTo("#cena1 .frase", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.0);
+      tl.fromTo("#fim .quadro", { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, {{INICIO_FIM}});
+      tl.fromTo("#fim .frase", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, {{INICIO_FIM}} + 0.3);
+      tl.fromTo("#fim .assinatura", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, {{INICIO_FIM}} + 0.7);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+    <!-- Three.js r159 em arquivo local: é a última versão com o pacote clássico, que a checagem do HyperFrames reconhece como biblioteca. -->
+    <script src="lib/three.min.js"></script>
+    <script>
+      // O 3D não tem relógio próprio: cada quadro é desenhado a partir do tempo que o HyperFrames informa (evento hf-seek).
+      (() => {
+
+      const L = {{LARGURA}}, A = {{ALTURA}}, DUR = {{DURACAO_CENA}}, DEITADO = L > A;
+      const cor = new THREE.Color("{{COR}}"), suave = new THREE.Color("{{COR_SUAVE}}");
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("palco"), antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(L, A, false);
+      const cena = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, L / A, 0.1, 60);
+
+      // Sorteio com semente fixa: o mesmo vídeo sai igual em todo render.
+      function sorteio(semente) {
+        let a = semente >>> 0;
+        return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      }
+      function pintar(tam, desenhar) {
+        const c = document.createElement("canvas"); c.width = c.height = tam; desenhar(c.getContext("2d"), tam);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      }
+
+      // Fundo: um degradê do tom suave para um tom um pouco mais fechado, bem atrás de tudo.
+      const fechado = suave.clone().lerp(cor, 0.22);
+      const fundo = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ map: pintar(256, (g, s) => {
+        const d = g.createRadialGradient(s * 0.5, s * 0.42, s * 0.05, s * 0.5, s * 0.5, s * 0.75);
+        d.addColorStop(0, "#" + suave.clone().lerp(new THREE.Color("#ffffff"), 0.55).getHexString()); d.addColorStop(0.55, "#" + suave.getHexString()); d.addColorStop(1, "#" + fechado.getHexString());
+        g.fillStyle = d; g.fillRect(0, 0, s, s);
+      }) }));
+      fundo.position.z = -9; cena.add(fundo);
+
+      // Formas soltas em três profundidades: é o deslocamento entre elas e o produto que dá a sensação de 3D.
+      cena.add(new THREE.HemisphereLight(0xffffff, fechado, 1.6));
+      const luz = new THREE.DirectionalLight(0xffffff, 1.4); luz.position.set(-3, 4, 5); cena.add(luz);
+      const alvoX = DEITADO ? 1.5 : 0;
+      const r = sorteio(7), formas = [];
+      const moldes = [new THREE.IcosahedronGeometry(1, 0), new THREE.TorusGeometry(0.8, 0.28, 12, 32), new THREE.SphereGeometry(1, 24, 16), new THREE.BoxGeometry(1.3, 1.3, 1.3)];
+      for (let i = 0; i < 15; i++) {
+        const tom = suave.clone().lerp(cor, 0.25 + r() * 0.55);
+        const m = new THREE.Mesh(moldes[i % moldes.length], new THREE.MeshStandardMaterial({ color: tom, roughness: 0.55, metalness: 0.05 }));
+        const longe = i % 3; // 0 = atrás, 1 = meio, 2 = à frente
+        // As formas ficam fora da área do texto: metade de cima no quadro em pé, lado direito no deitado.
+        m.userData = { x: DEITADO ? 0.1 + r() * 4.4 : (r() - 0.5) * 4.6, y: DEITADO ? (r() - 0.5) * 4.4 : -0.25 + r() * 4.2, z: [-5.5, -2.6, 1.3][longe] + (r() - 0.5) * 1.4, giro: 0.15 + r() * 0.5, fase: r() * 6.28, sobe: 0.05 + r() * 0.12 };
+        // Nada atravessa o produto: as formas da frente ficam nas bordas do quadro.
+        if (longe === 2 && Math.abs(m.userData.x - alvoX) < 1.2) m.userData.x = alvoX + (m.userData.x < alvoX ? -1 : 1) * (1.2 + r() * 0.6);
+        m.scale.setScalar(longe === 2 ? 0.07 + r() * 0.07 : 0.12 + r() * 0.2);
+        formas.push(m); cena.add(m);
+      }
+
+      // Produto: a imagem recortada num plano, com uma sombra de contato pintada logo abaixo.
+      const grupo = new THREE.Group(); cena.add(grupo);
+      const sombra = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: pintar(256, (g, s) => {
+        const d = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); d.addColorStop(0, "rgba(18,18,18,0.34)"); d.addColorStop(1, "rgba(18,18,18,0)"); g.fillStyle = d; g.fillRect(0, 0, s, s);
+      }) }));
+      cena.add(sombra);
+      const alvo = new THREE.Vector3(alvoX, DEITADO ? 0 : 0.42, 0);
+      let altura = 1;
+
+      const pronto = new THREE.TextureLoader().loadAsync("assets/{{PRODUTO}}").then((tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const visivelA = 2 * 5 * Math.tan((35 * Math.PI) / 360), visivelL = visivelA * (L / A);
+        const prop = tex.image.width / tex.image.height;
+        altura = Math.min(visivelA * (DEITADO ? 0.6 : 0.46), (visivelL * (DEITADO ? 0.42 : 0.8)) / prop);
+        const plano = new THREE.Mesh(new THREE.PlaneGeometry(altura * prop, altura), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.02 }));
+        grupo.add(plano);
+        sombra.scale.set(altura * prop * 1.1, altura * 0.2, 1);
+        desenhar(0);
+      });
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {}; window.__hf.buildReady["produto3d"] = pronto;
+
+      const suavizar = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+      function desenhar(t) {
+        const p = suavizar(t / DUR);
+        // A câmera mergulha em direção ao produto e desliza de lado: um movimento só, sem ficar girando.
+        camera.position.set(alvo.x + (DEITADO ? -1.1 : -0.75) * (1 - p) + 0.18, alvo.y + 0.5 * (1 - p), 6.3 - 1.3 * p);
+        camera.lookAt(alvo.x, alvo.y, 0);
+        const flutua = Math.sin(t * 1.1) * 0.035;
+        grupo.position.set(alvo.x, alvo.y + flutua, 0);
+        grupo.rotation.y = -0.22 * (1 - p); // o plano começa levemente de lado e termina de frente
+        const entrada = suavizar(t / 0.9);
+        grupo.scale.setScalar(0.82 + 0.18 * entrada);
+        sombra.position.set(alvo.x, alvo.y - altura * 0.5 - 0.03, 0.01);
+        sombra.material.opacity = entrada * (1 - flutua * 4);
+        for (const m of formas) {
+          const u = m.userData;
+          m.position.set(u.x, u.y + Math.sin(t * 0.6 + u.fase) * u.sobe + t * u.sobe * 0.35, u.z);
+          m.rotation.set(u.fase + t * u.giro, u.fase * 0.7 + t * u.giro * 0.8, 0);
+        }
+        renderer.render(cena, camera);
+      }
+      window.addEventListener("hf-seek", (e) => { e.detail.waitUntil?.(pronto); desenhar(Math.min(e.detail.time, DUR + 3)); });
+      })();
+    </script>
+  </body>
+</html>

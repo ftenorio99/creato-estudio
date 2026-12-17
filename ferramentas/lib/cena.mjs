@@ -17,15 +17,18 @@ export function rodarHyperframes(args, cwd) {
   return { ok: r.status === 0, saida: `${r.stdout ?? ''}${r.stderr ?? ''}`.trim(), erro: r.error };
 }
 
-// copias: [{ de: caminho absoluto, para: nome dentro de assets/ }]. meta: o que vai no .json ao lado do vídeo.
-export function produzirCena({ raiz = RAIZ, projeto, base, html, duracao, copias = [], meta = {}, soMontar = false, executar = rodarHyperframes }) {
+// copias: [{ de: caminho absoluto (ou dados: Buffer), para: nome dentro de assets/ }]. bibliotecas: o mesmo, dentro de lib/ (código que a cena importa).
+// meta: o que vai no .json ao lado do vídeo.
+export function produzirCena({ raiz = RAIZ, projeto, base, html, duracao, copias = [], bibliotecas = [], meta = {}, soMontar = false, executar = rodarHyperframes }) {
   validarNome(projeto, 'Nome de projeto');
   const cenasDir = join(raiz, 'projetos', projeto, 'cenas'), saidaDir = join(raiz, 'projetos', projeto, 'saida');
   // A versão vale para a cena e para o vídeo: usa o maior número já existente nas duas pastas.
   const v = Math.max(proximaVersao(cenasDir, base), proximaVersao(saidaDir, base));
   const pasta = join(cenasDir, `${base}-v${v}.cena`);
   mkdirSync(join(pasta, 'assets', 'fonts'), { recursive: true });
-  for (const c of copias) copyFileSync(c.de, join(pasta, 'assets', c.para));
+  for (const c of copias) c.dados ? writeFileSync(join(pasta, 'assets', c.para), c.dados, { flag: 'wx' }) : copyFileSync(c.de, join(pasta, 'assets', c.para));
+  if (bibliotecas.length) mkdirSync(join(pasta, 'lib'), { recursive: true });
+  for (const b of bibliotecas) copyFileSync(b.de, join(pasta, 'lib', b.para));
   copyFileSync(FONTE, join(pasta, 'assets', 'fonts', 'CreatoTitulo.ttf'));
   writeFileSync(join(pasta, 'index.html'), html, { flag: 'wx' });
   const cena = `projetos/${projeto}/cenas/${base}-v${v}.cena`;

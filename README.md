@@ -5,7 +5,7 @@ Estúdio criativo pessoal no Claude Code. Você pede uma peça, a IA gera imagen
 <img src="marca/creato-logo.svg" alt="creato" height="48">
 
 ## Estado
-Fases 0 a 4: controle de custos, ferramentas de imagem (gerar, editar, recortar fundo, formatos e título) e vídeo por código (promo com HyperFrames, narração local com o Piper e som com o FFmpeg). Também há o clipe generativo (imagem para vídeo com o Wan 3.0, pago por segundo) e o vídeo explicativo só com texto animado. Falta a fase 5, o painel visual.
+Fases 0 a 4: controle de custos, ferramentas de imagem (gerar, editar, recortar fundo, formatos e título) e vídeo por código (promo com HyperFrames, narração local com o Piper e som com o FFmpeg). Também há o clipe generativo (imagem para vídeo com o Wan 3.0, pago por segundo) e o vídeo explicativo só com texto animado. Há ainda uma cena de produto em 3D (Three.js) e etapas de direção de arte e crítica em todas as receitas. Falta a fase 5, o painel visual.
 
 - Plano: [docs/plano.md](docs/plano.md)
 - Regras do agente: [AGENTS.md](AGENTS.md)
