@@ -29,9 +29,10 @@ Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Co
 - `node ferramentas/formatos.mjs <projeto> <arquivo> [--formatos 1:1,4:5,9:16,16:9]`: recortes por formato, grátis.
 - `node ferramentas/titulo.mjs <projeto> <arquivo> --texto "..." [--posicao baixo|topo|centro] [--cor #121212] [--faixa]`: título na fonte da marca, grátis. Aplicar **depois** dos formatos.
 - Receita completa: `receitas/anuncio-imagem/SKILL.md`.
-- `node ferramentas/video-promo.mjs <projeto> --fotos a.jpg,b.jpg --frases "Um|Dois" --chamada "..." [--formato 9:16|1:1|16:9] [--segundos 3.5]`: monta a cena em `projetos/<projeto>/cenas/<nome>-vN.cena/` a partir de `modelos-de-cena/promo/modelo.html`, checa e renderiza o MP4 em `saida/`, grátis. `--so-montar` para só gerar a cena.
+- `node ferramentas/video-promo.mjs <projeto> --fotos a.jpg,b-clipe-v1.mp4 --frases "Um|Dois" --chamada "..." [--formato 9:16|1:1|16:9] [--segundos 3.5]`: monta a cena em `projetos/<projeto>/cenas/<nome>-vN.cena/` a partir de `modelos-de-cena/promo/modelo.html`, checa e renderiza o MP4 em `saida/`, grátis. `--so-montar` para só gerar a cena.
 - `node ferramentas/narrar.mjs <projeto> --texto "..."`: narração local com o Piper, grátis. Requer o Piper e uma voz em `vozes/` (ver `docs/narracao.md`).
 - `node ferramentas/finalizar.mjs <projeto> <video.mp4> [--narracao x.wav] [--musica y.mp3]`: junta som ao vídeo e acerta o volume com o FFmpeg, grátis.
+- `node ferramentas/video-clipe.mjs <projeto> <arquivo> --prompt "movimento" [--segundos 5] [--final] [--formato adaptive|9:16|...] [--ate outra.jpg]`: anima uma imagem aprovada pelo Kie (Wan 3.0). **É a chamada mais cara do estúdio**: rascunho em 480P sem áudio custa 8 créditos por segundo (US$ 0,04); `--final` em 720P com áudio custa 16 (US$ 0,08). Envia a imagem ao Kie. Checa o teto sozinha. Sempre dizer o custo ao Fernando antes de rodar. O clipe sai em `pecas/` e entra no `video-promo` como qualquer foto.
 - Receita completa do vídeo: `receitas/promo-video/SKILL.md`.
 - `npm run saldo`: créditos restantes no Kie.
 - `npm run modelos [filtro]`: lista os identificadores de modelos de vídeo do OpenRouter.
@@ -45,4 +46,4 @@ Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Co
 - Comandos permitidos da CLI: `init`, `check`, `snapshot`, `preview`, `render`, `doctor`, `skills update`, `telemetry disable`.
 
 ## Estado
-Fases 0, 1 e 2 escritas. Testado com chave real: `imagem-gerar` (Seedream 4.5), `imagem-editar` (Nano Banana 2.1) e `saldo`. Testado no PC ou na nuvem, sem custo: `formatos`, `titulo`, `recortar-fundo`, `video-promo` (9:16 e 16:9 renderizados na nuvem), `narrar` (Piper 1.9.2 com voz antiga) e `finalizar`. Ainda sem teste: o Seedream 5.5 como padrão de rascunho, o vídeo 1:1 renderizado e a fase 2 no PC do Fernando. Próxima: fase 3 (clipe generativo com Wan 3.0, pago). Ver `docs/plano.md`.
+Fases 0 a 3 escritas. Testado com chave real: `imagem-gerar` (Seedream 4.5), `imagem-editar` (Nano Banana 2.1) e `saldo`. Testado sem custo: `formatos`, `titulo`, `recortar-fundo`, `video-promo` (no PC do Fernando em 9:16; na nuvem também em 1:1, 16:9 e com clipe), `narrar` (só na nuvem, Piper 1.9.2 com voz antiga) e `finalizar` (só na nuvem). **Ainda sem teste real: `video-clipe` (só respostas simuladas)** e o Seedream 5.5 como padrão de rascunho. Próxima: fase 4 (receita explicativo). Ver `docs/plano.md`.

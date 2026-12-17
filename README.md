@@ -5,7 +5,7 @@ Estúdio criativo pessoal no Claude Code. Você pede uma peça, a IA gera imagen
 <img src="marca/creato-logo.svg" alt="creato" height="48">
 
 ## Estado
-Fases 0, 1 e 2: controle de custos, ferramentas de imagem (gerar, editar, recortar fundo, formatos e título) e vídeo por código (promo com HyperFrames, narração local com o Piper e som com o FFmpeg). O clipe generativo (fase 3) ainda não foi implementado.
+Fases 0, 1 e 2: controle de custos, ferramentas de imagem (gerar, editar, recortar fundo, formatos e título) e vídeo por código (promo com HyperFrames, narração local com o Piper e som com o FFmpeg). A fase 3 acrescenta o clipe generativo (imagem para vídeo com o Wan 3.0, pago por segundo), ainda sem teste com chave real.
 
 - Plano: [docs/plano.md](docs/plano.md)
 - Regras do agente: [AGENTS.md](AGENTS.md)
