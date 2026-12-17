@@ -85,11 +85,11 @@
     "giro": {
       "descricao": "O produto gira no próprio eixo, câmera parada, mostrando todos os lados.",
       "segundos": 5,
-      "prompt": "Static locked camera at the product's mid height. {{sujeito}} rotates 360 degrees on its vertical axis at constant speed, as if on an invisible turntable, staying centered and the same size in frame. Background and lighting stay exactly the same, reflections move naturally across the surface. The product keeps its exact shape, colors and details on every side. No camera movement, no text, no logos.",
+      "prompt": "Static locked camera at the product's mid height. {{sujeito}} rotates 360 degrees on its vertical axis at constant speed, as if on an invisible turntable, its sole always touching the ground, never lifting or floating, staying centered and the same size in frame. Background and lighting stay exactly the same, reflections move naturally across the surface. The product keeps its exact shape, colors and details on every side. No camera movement, no text, no logos.",
       "categoria": "produto"
     },
     "faixa-de-luz": {
-      "descricao": "Uma faixa de luz de estúdio passa pelo produto e realça textura e reflexos.",
+      "descricao": "Uma faixa de luz de estúdio passa pelo produto e realça textura e reflexos. Precisa de foto com fundo escuro ou de estúdio: num cenário claro, o modelo só escurece a cena.",
       "segundos": 4,
       "prompt": "Static locked camera. A narrow band of soft white studio light sweeps once from left to right across {{sujeito}} at constant speed, revealing surface texture and reflections as it passes, in an otherwise darker scene. The product does not move and keeps its exact shape, colors and details. No camera movement, no flicker, no lens flare, no text, no logos.",
       "categoria": "produto"
