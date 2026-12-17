@@ -15,6 +15,7 @@
     "titulo": "node ferramentas/titulo.mjs",
     "recortar": "node ferramentas/recortar-fundo.mjs",
     "clipe": "node ferramentas/video-clipe.mjs",
+    "explicativo": "node ferramentas/video-explicativo.mjs",
     "promo": "node ferramentas/video-promo.mjs",
     "narrar": "node ferramentas/narrar.mjs",
     "finalizar": "node ferramentas/finalizar.mjs",

@@ -1,0 +1,11 @@
+{
+  "cor": "#5B21B6",
+  "cor_suave": "#E6DDFB",
+  "cenas": [
+    { "tipo": "titulo", "texto": "Como funciona o estúdio creato", "apoio": "Imagem e vídeo sem assinatura, pagando só o que usar." },
+    { "tipo": "topicos", "titulo": "Três regras que seguram o custo", "itens": ["Explorar barato em imagem", "Pagar caro uma vez só", "Montar o vídeo por código, de graça"] },
+    { "tipo": "numero", "valor": "US$ 0,20", "legenda": "foi o custo de um clipe de 5 segundos no primeiro teste real." },
+    { "tipo": "frase", "texto": "Nada é sobrescrito: cada tentativa vira uma versão nova, com o custo anotado." },
+    { "tipo": "fim", "texto": "Peça ao Claude Code e aprove cada etapa", "apoio": "creato estúdio" }
+  ]
+}

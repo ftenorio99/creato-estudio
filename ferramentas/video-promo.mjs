@@ -4,21 +4,18 @@
 // Uso: node ferramentas/video-promo.mjs <projeto> --fotos a-v1.jpg,b-clipe-v1.mp4 --frases "Frase 1|Frase 2" --chamada "Peça já"
 //        [--assinatura "creato"] [--formato 9:16|1:1|16:9] [--cor "#5B21B6"] [--cor-suave "#E6DDFB"]
 //        [--segundos 3.5] [--nome promo] [--so-montar]
-import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync, copyFileSync, existsSync, renameSync, rmSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RAIZ, validarNome, pastaPecas, acharPeca, proximaVersao, lerArgs, ehPrincipal } from './lib/pecas.mjs';
+import { RAIZ, validarNome, pastaPecas, acharPeca, lerArgs, ehPrincipal } from './lib/pecas.mjs';
+import { produzirCena, escapar, seg, preencher } from './lib/cena.mjs';
 import { dimensoes } from './formatos.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const MODELO = join(AQUI, '..', 'modelos-de-cena', 'promo', 'modelo.html');
-const FONTE = join(AQUI, 'fontes', 'CreatoTitulo.ttf');
 const FORMATOS = ['9:16', '1:1', '16:9'];
 const FIM = 3; // segundos do cartão final
 const SOBRE = 0.5; // quanto cada cena fica por baixo da seguinte, para a troca não piscar
-const escapar = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const seg = (n) => Number(n.toFixed(3));
 
 // Devolve o HTML da composição. Função pura: tudo o que aparece depende só dos argumentos.
 export function montarHtml({ modelo, fotos, frases, chamada, assinatura = '', largura, altura, cor = '#5B21B6', corSuave = '#E6DDFB', segundos = 3.5 }) {
@@ -59,47 +56,20 @@ export function montarHtml({ modelo, fotos, frases, chamada, assinatura = '', la
   tempos.push(`      tl.fromTo("#fim .frase", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, ${seg(iniFim + 0.3)});`);
   if (assinatura) tempos.push(`      tl.fromTo("#fim .assinatura", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, ${seg(iniFim + 0.7)});`);
   const campos = { LARGURA: largura, ALTURA: altura, UNIDADE: Math.min(largura, altura) / 100, DURACAO: duracao, COR: cor, COR_SUAVE: corSuave, CENAS: cenas.join('\n'), TEMPOS: tempos.join('\n') };
-  const html = modelo.replace(/\{\{([A-Z_]+)\}\}/g, (tudo, k) => (k in campos ? String(campos[k]) : tudo));
-  return { html, duracao };
+  return { html: preencher(modelo, campos), duracao };
 }
 
-function rodar(args, cwd) {
-  const bin = join(RAIZ, 'node_modules', '.bin', 'hyperframes');
-  if (!existsSync(bin)) throw new Error('HyperFrames não instalado: rode "npm install" na raiz do estúdio');
-  const r = spawnSync(bin, args, { cwd, encoding: 'utf8', env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: '1' } });
-  return { ok: r.status === 0, saida: `${r.stdout ?? ''}${r.stderr ?? ''}`.trim(), erro: r.error };
-}
-
-export function montarPromo({ projeto, fotos, frases, chamada, assinatura, formato = '9:16', cor, corSuave, segundos, nome = 'promo', soMontar = false, raiz = RAIZ, executar = rodar }) {
+export function montarPromo({ projeto, fotos, frases, chamada, assinatura, formato = '9:16', cor, corSuave, segundos, nome = 'promo', soMontar = false, raiz = RAIZ, executar }) {
   if (!FORMATOS.includes(formato)) throw new Error(`--formato deve ser um destes: ${FORMATOS.join(', ')}`);
   validarNome(nome, 'Nome do vídeo');
   const pecas = pastaPecas(raiz, projeto);
   const achadas = (fotos ?? []).map((f) => acharPeca(pecas, f));
   const { width: largura, height: altura } = dimensoes(formato, 1080);
   const base = `${nome}-${formato.replace(':', 'x')}`;
-  const cenasDir = join(raiz, 'projetos', projeto, 'cenas'), saidaDir = join(raiz, 'projetos', projeto, 'saida');
-  // A versão vale para a cena e para o vídeo: usa o maior número já existente nas duas pastas.
-  const v = Math.max(proximaVersao(cenasDir, base), proximaVersao(saidaDir, base));
-  const pasta = join(cenasDir, `${base}-v${v}.cena`);
   const nomes = achadas.map((p, i) => `foto${i + 1}${extname(p.nome).toLowerCase()}`);
   const { html, duracao } = montarHtml({ modelo: readFileSync(MODELO, 'utf8'), fotos: nomes, frases: frases ?? [], chamada, assinatura, largura, altura, cor, corSuave, segundos });
-  mkdirSync(join(pasta, 'assets', 'fonts'), { recursive: true });
-  achadas.forEach((p, i) => copyFileSync(p.caminho, join(pasta, 'assets', nomes[i])));
-  copyFileSync(FONTE, join(pasta, 'assets', 'fonts', 'CreatoTitulo.ttf'));
-  writeFileSync(join(pasta, 'index.html'), html, { flag: 'wx' });
-  const cena = `projetos/${projeto}/cenas/${base}-v${v}.cena`;
-  if (soMontar) return { cena, video: null, duracao };
-
-  const checagem = executar(['check', '--json'], pasta);
-  if (!checagem.ok) throw new Error(`A cena não passou na checagem do HyperFrames (${cena}):\n${checagem.saida.slice(-1500)}`);
-  mkdirSync(saidaDir, { recursive: true });
-  const video = `${base}-v${v}.mp4`, destino = join(saidaDir, video), temp = join(pasta, 'render.mp4');
-  if (existsSync(destino)) throw new Error(`Já existe ${video}: nada foi sobrescrito`);
-  const r = executar(['render', '-o', temp, '--quiet'], pasta);
-  if (!r.ok || !existsSync(temp)) { rmSync(temp, { force: true }); throw new Error(`O render falhou (${cena}):\n${(r.saida || String(r.erro ?? '')).slice(-1500)}`); }
-  renameSync(temp, destino);
-  writeFileSync(join(saidaDir, `${base}-v${v}.json`), JSON.stringify({ arquivo: video, versao: v, cena, operacao: 'video-promo', formato, largura, altura, duracao, fotos: achadas.map((p) => p.nome), frases, chamada, custo: 0, quando: new Date().toISOString() }, null, 2) + '\n', { flag: 'wx' });
-  return { cena, video: `projetos/${projeto}/saida/${video}`, duracao };
+  return produzirCena({ raiz, projeto, base, html, duracao, soMontar, executar, copias: achadas.map((p, i) => ({ de: p.caminho, para: nomes[i] })),
+    meta: { operacao: 'video-promo', formato, largura, altura, fotos: achadas.map((p) => p.nome), frases, chamada } });
 }
 
 if (ehPrincipal(import.meta)) {
