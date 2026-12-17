@@ -97,12 +97,14 @@ test('efeito: falha antes de gastar sem sujeito, sem último quadro ou com nome 
 });
 
 test('catálogo de efeitos: todo efeito tem descrição, duração válida e prompt com o sujeito', () => {
-  const efeitos = JSON.parse(readFileSync(join(AQUI, '..', 'config', 'efeitos.json'), 'utf8')).efeitos;
-  assert.ok(Object.keys(efeitos).length >= 8);
+  const { efeitos, categorias } = JSON.parse(readFileSync(join(AQUI, '..', 'config', 'efeitos.json'), 'utf8'));
+  assert.ok(Object.keys(efeitos).length >= 100);
+  assert.equal(Object.keys(categorias).length, 10);
   for (const [nome, e] of Object.entries(efeitos)) {
     assert.match(nome, /^[a-z0-9-]+$/);
     assert.ok(e.descricao && Number.isInteger(e.segundos) && e.segundos >= 2 && e.segundos <= 30, nome);
     assert.ok(e.prompt.includes('{{sujeito}}'), nome);
     assert.match(e.prompt, /No text/i, nome);
+    assert.ok(categorias[e.categoria], `${nome}: categoria ${e.categoria}`);
   }
 });

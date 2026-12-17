@@ -24,6 +24,9 @@ Para um plano de abertura com profundidade: o produto recortado flutua num cená
 3. Passar pela crítica como qualquer vídeo. O resultado é um MP4 completo, com cartão final; não entra como cena do `video-promo`.
 - O produto é uma imagem plana: funciona de frente. Não serve para girar o produto.
 
+## Mais tomadas da mesma foto (barato)
+Antes de pensar em clipe: `npm run angulos -- <projeto> <foto> --angulos tres-quartos,close,de-cima --sujeito "..."` gera outros ângulos da foto aprovada (cerca de US$ 0,02 cada, dizer o total antes). As fotos novas entram em `--fotos` do `video-promo`.
+
 ## Clipe generativo (opcional, pago)
 Usar só quando o movimento fizer diferença e **só em imagem já aprovada**: é a chamada mais cara do estúdio.
 1. Dizer o custo antes: rascunho custa US$ 0,04 por segundo (5 s = US$ 0,20) e final custa US$ 0,08 por segundo (5 s = US$ 0,40). Conferir `npm run saldo` e esperar o ok.

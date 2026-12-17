@@ -21,7 +21,7 @@ Escreva como uma lista para uma equipe de filmagem, não como uma descrição bo
 7. **Estado final** (como o último segundo deve ficar).
 8. **Negativos gerais:** "No text, no logos, no extra objects".
 
-Os efeitos de `config/efeitos.json` seguem essa ordem e servem de exemplo.
+Os efeitos de `config/efeitos.json` seguem essa ordem e servem de exemplo. São mais de 100, em 10 categorias, escritos sem amarrar a um modelo: `npm run efeitos` lista tudo e `npm run efeitos produto` lista uma categoria.
 
 ## 3. Vocabulário de câmera
 
@@ -60,7 +60,13 @@ Lente e luz também ajudam: "shallow depth of field" (fundo desfocado), "one sof
 
 O Wan 3.0 aceita o primeiro e o último quadro (`--ate`). É assim que se fazem transformações e transições: o `imagem-editar` cria o último quadro a partir da mesma foto (troca de fundo, de cor, de roupa) e o prompt descreve um movimento contínuo que liga os dois. Mantenha o enquadramento igual nos dois quadros; quanto mais diferentes, mais o modelo inventa no meio.
 
-## 7. Efeitos que saem melhor em código
+## 7. Vários ângulos da mesma foto
+
+Antes de pagar um clipe, dá para tirar outras tomadas da foto aprovada com o modelo de edição: `npm run angulos -- <projeto> <foto> --angulos tres-quartos,close,de-cima --sujeito "the white sneaker"` (cerca de US$ 0,02 cada). O prompt tem cinco blocos: **trava da referência** (mesmo produto, mesma luz, mesma sessão, só a câmera muda), **câmera** (posição, lente, enquadramento), **luz** (mesma direção da original), **acabamento** e **evitar**. A trava é o que mantém o produto idêntico. Estrutura vista no guia "20 ângulos de câmera" (Human Academy); os textos do catálogo `config/angulos.json` são nossos e pensados para produto.
+
+Serve para duas coisas: mais tomadas no vídeo promo sem pagar clipe, e o último quadro (`--ate`) dos efeitos de transição, com enquadramento travado.
+
+## 8. Efeitos que saem melhor em código
 
 Alguns efeitos populares não precisam de IA: colagem com vários quadros, cópias do sujeito recortado deslizando em camadas, janelas de interface, linhas de rastreio, partículas e fragmentos. Saem de graça no HyperFrames com o recorte do `recortar-fundo`, e sem defeitos de geração. São candidatos a novos modelos de cena.
 
@@ -72,3 +78,9 @@ Guias lidos em dezembro de 2026 (conteúdo do Higgsfield, todos os direitos dele
 - Why Your AI Video Doesn't Follow the Prompt: https://higgsfield.ai/blog/ai-video-prompt-mistakes
 - How to Avoid Distortions in AI Videos: https://higgsfield.ai/blog/how-to-avoid-distortions-ai-videos
 - Galeria de efeitos (só como inspiração de quais efeitos existem): https://higgsfield.ai/ai/video/effects
+
+Material da Human Academy enviado pelo Fernando (lista de nomes e descrições resumidas; prompts reescritos por nós):
+
+- 100 comandos criativos (efeitos de clipe)
+- 20 ângulos de câmera (estrutura de prompt em cinco blocos)
+- 112 códigos para imagem (vocabulário em `docs/direcao-de-arte.md`)

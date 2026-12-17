@@ -16,6 +16,7 @@
     "recortar": "node ferramentas/recortar-fundo.mjs",
     "clipe": "node ferramentas/video-clipe.mjs",
     "efeitos": "node ferramentas/efeitos.mjs",
+    "angulos": "node ferramentas/angulos.mjs",
     "explicativo": "node ferramentas/video-explicativo.mjs",
     "produto3d": "node ferramentas/video-produto3d.mjs",
     "detectar": "node ferramentas/detectar.mjs",
