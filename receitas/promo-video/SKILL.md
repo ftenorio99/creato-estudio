@@ -4,7 +4,7 @@ description: Monta um vídeo promocional curto a partir de imagens já aprovadas
 ---
 # Receita: promo em vídeo
 
-Objetivo: transformar de 1 a 6 imagens aprovadas num vídeo de 8 a 25 s, em 9:16, 1:1 ou 16:9. Tudo roda no PC e custa US$ 0. Só as imagens, se ainda não existirem, custam (receita `anuncio-imagem`).
+Objetivo: transformar de 1 a 6 imagens ou clipes aprovados num vídeo de 8 a 25 s, em 9:16, 1:1 ou 16:9. Tudo roda no PC e custa US$ 0. Só as imagens, se ainda não existirem, custam (receita `anuncio-imagem`).
 
 ## Passos
 1. **Roteiro.** Escrever no `brief.md` uma frase curta por imagem (até 70 caracteres, de preferência até 30) e a chamada do cartão final. Mostrar o roteiro e esperar o ok antes de renderizar.
@@ -16,6 +16,15 @@ Objetivo: transformar de 1 a 6 imagens aprovadas num vídeo de 8 a 25 s, em 9:16
 7. **Som.** `node ferramentas/finalizar.mjs <projeto> <video.mp4> [--narracao narracao-v1.wav] [--musica trilha-v1.mp3]`. A música precisa estar em `pecas/` e ser de uso livre; o volume final sai em -16 LUFS.
 8. **Outros formatos.** Repetir os passos 5 a 7 com `--formato 1:1` e `16:9` só depois de o primeiro ser aprovado.
 9. **Entrega.** Informar os arquivos em `saida/` e que o gasto foi zero.
+
+## Clipe generativo (opcional, pago)
+Usar só quando o movimento fizer diferença e **só em imagem já aprovada**: é a chamada mais cara do estúdio.
+1. Dizer o custo antes: rascunho custa US$ 0,04 por segundo (5 s = US$ 0,20) e final custa US$ 0,08 por segundo (5 s = US$ 0,40). Conferir `npm run saldo` e esperar o ok.
+2. Rascunho: `node ferramentas/video-clipe.mjs <projeto> <arquivo> --prompt "câmera se aproxima devagar, cadarços balançam com o vento" --segundos 5`. O prompt descreve o **movimento**, não a imagem.
+3. Mostrar o rascunho. Só com o movimento aprovado, repetir com `--final` (720P com áudio).
+4. Usar o `.mp4` em `--fotos` do `video-promo`, no lugar da foto. O clipe precisa durar pelo menos `--segundos` + 0,5 s da cena.
+- A imagem de entrada não pode ter transparência: usar a peça com fundo, não o recorte.
+- Não enviar foto de pessoas ou de documentos sem o ok do Fernando.
 
 ## Regras
 - Para mudar o desenho ou a animação, editar `modelos-de-cena/promo/modelo.html` (vale para os próximos vídeos) ou o `index.html` da pasta `.cena` (vale só para aquele) e renderizar com `npx hyperframes render` dentro dela.

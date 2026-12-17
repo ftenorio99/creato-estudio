@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Monta um vídeo promocional por código (HyperFrames): uma foto por cena com uma frase, e um cartão final.
+// Monta um vídeo promocional por código (HyperFrames): uma foto ou um clipe por cena com uma frase, e um cartão final.
 // Roda no próprio PC, sem custo. Precisa de FFmpeg e Chrome (o HyperFrames usa os dois).
-// Uso: node ferramentas/video-promo.mjs <projeto> --fotos a-v1.jpg,b-v1.jpg --frases "Frase 1|Frase 2" --chamada "Peça já"
+// Uso: node ferramentas/video-promo.mjs <projeto> --fotos a-v1.jpg,b-clipe-v1.mp4 --frases "Frase 1|Frase 2" --chamada "Peça já"
 //        [--assinatura "creato"] [--formato 9:16|1:1|16:9] [--cor "#5B21B6"] [--cor-suave "#E6DDFB"]
 //        [--segundos 3.5] [--nome promo] [--so-montar]
 import { spawnSync } from 'node:child_process';
@@ -32,22 +32,25 @@ export function montarHtml({ modelo, fotos, frases, chamada, assinatura = '', la
   const cenas = [], tempos = [];
   fotos.forEach((foto, i) => {
     const ini = seg(i * segundos), id = `cena${i + 1}`;
-    cenas.push(`      <div id="${id}" class="cena clip" data-start="${ini}" data-duration="${seg(segundos + SOBRE)}" data-track-index="${i % 2}" style="z-index:${i + 1}">
-        <div class="quadro">
-          <img class="foto" src="assets/${foto}" alt="" />
+    const ehVideo = /\.(mp4|mov|webm)$/i.test(foto), z = (i + 1) * 2, dur = seg(segundos + SOBRE);
+    // Um clipe entra como <video> com tempo próprio (regra do HyperFrames), logo abaixo da cena que leva o texto.
+    if (ehVideo) cenas.push(`      <video id="video${i + 1}" class="filme clip" muted playsinline data-start="${ini}" data-duration="${dur}" data-track-index="${2 + (i % 2)}" style="z-index:${z - 1}" src="assets/${foto}"></video>`);
+    cenas.push(`      <div id="${id}" class="cena clip" data-start="${ini}" data-duration="${dur}" data-track-index="${i % 2}" style="z-index:${z}">
+        <div class="quadro">${ehVideo ? '' : `
+          <img class="foto" src="assets/${foto}" alt="" />`}
           <div class="sombra"></div>
           <div class="texto"><div class="fio"></div><p class="frase">${escapar(frases[i].trim())}</p></div>
         </div>
       </div>`);
     // A foto se aproxima devagar a cena toda; o texto entra depois dela. Sentido do zoom alterna a cada cena.
     const [de, para] = i % 2 === 0 ? [1.12, 1] : [1, 1.12];
-    if (i > 0) tempos.push(`      tl.fromTo("#${id} .quadro", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, ${ini});`);
-    tempos.push(`      tl.fromTo("#${id} .foto", { scale: ${de} }, { scale: ${para}, duration: ${seg(segundos + SOBRE)}, ease: "none" }, ${ini});`);
+    if (i > 0) tempos.push(`      tl.fromTo("${ehVideo ? `#video${i + 1}, ` : ''}#${id} .quadro", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, ${ini});`);
+    if (!ehVideo) tempos.push(`      tl.fromTo("#${id} .foto", { scale: ${de} }, { scale: ${para}, duration: ${dur}, ease: "none" }, ${ini});`);
     tempos.push(`      tl.fromTo("#${id} .fio", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, ${seg(ini + 0.35)});`);
     tempos.push(`      tl.fromTo("#${id} .frase", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, ${seg(ini + 0.45)});`);
   });
   const iniFim = seg(fotos.length * segundos);
-  cenas.push(`      <div id="fim" class="cena clip" data-start="${iniFim}" data-duration="${FIM}" data-track-index="${fotos.length % 2}" style="z-index:${fotos.length + 1}">
+  cenas.push(`      <div id="fim" class="cena clip" data-start="${iniFim}" data-duration="${FIM}" data-track-index="${fotos.length % 2}" style="z-index:${fotos.length * 2 + 2}">
         <div class="quadro">
           <p class="frase">${escapar(chamada.trim())}</p>${assinatura ? `\n          <p class="assinatura">${escapar(assinatura.trim())}</p>` : ''}
         </div>

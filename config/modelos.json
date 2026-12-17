@@ -1,5 +1,5 @@
 {
-  "_nota": "Conferido na documentação e na página de preços do Kie em 16/12/2026. Preços em USD; 'a partir de' = opção mais barata do modelo. O custo registrado é sempre o real (créditos consumidos × valor do crédito). 'id' nulo = não confirmado.",
+  "_nota": "Conferido na documentação e na página de preços do Kie em 16/12/2026 (vídeo: kie.ai/wan3.0-video em 17/12/2026). Preços em USD; 'a partir de' = opção mais barata do modelo. O custo registrado é sempre o real (créditos consumidos × valor do crédito). 'id' nulo = não confirmado.",
   "ordem_de_provedores": [
     "kie",
     "openrouter",
@@ -77,11 +77,11 @@
         "resolution": "480P",
         "audio": false
       },
-      "obs": "No Kie o LTX 2.5 Fast custa mais (US$ 0,054/s) que o Wan 3.0, então o rascunho usa o próprio Wan em 480P. Ainda não testado."
+      "obs": "8 créditos por segundo em 480P (US$ 0,04). No Kie o LTX 2.5 Fast custa mais (US$ 0,054/s), então o rascunho usa o próprio Wan em 480P, sem áudio. Ainda não testado com chave real."
     },
     "video_final": {
       "modelo": "Wan 3.0",
-      "preco_estimado": 0.04,
+      "preco_estimado": 0.08,
       "unidade": "segundo",
       "ids": {
         "kie": "wan/3-0-video",
@@ -91,7 +91,7 @@
         "resolution": "720P",
         "audio": true
       },
-      "obs": "A partir de 8 créditos por segundo (US$ 0,04); a resolução muda o preço (480P, 720P, 1080P; o padrão da API é 1080P). Duração de 2 a 30 s. Imagem inicial em first_frame_url. Ainda não testado."
+      "obs": "16 créditos por segundo em 720P (US$ 0,08); 1080P custa 32 créditos por segundo (US$ 0,16) e é o padrão da API, por isso a resolução vai sempre explícita. Duração de 2 a 30 s. Imagem inicial em first_frame_url (JPEG, PNG sem transparência, BMP ou WEBP; lados de 240 a 8000 px; até 20 MB). Ainda não testado com chave real."
     },
     "imagem_final": {
       "modelo": "Seedream 4.5",

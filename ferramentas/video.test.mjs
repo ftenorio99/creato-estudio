@@ -112,3 +112,12 @@ test('finalizar: versiona a saída e avisa quando a narração não cabe', () =>
   assert.throws(() => finalizar({ projeto: 'p', video: 'promo-9x16-v1.mp4', raiz, rodar }), /narracao/);
   assert.throws(() => finalizar({ projeto: 'p', video: 'nao-tem.mp4', narracao: 'narracao-v1.wav', raiz, rodar }), /não encontrada/);
 });
+
+test('promo: um clipe vira <video> com tempo próprio e sem zoom', () => {
+  const { html } = montarHtml({ ...base, fotos: ['foto1.jpg', 'foto2.mp4'] });
+  assert.match(html, /<video id="video2" class="filme clip" muted playsinline data-start="3.5" data-duration="4"[^>]*src="assets\/foto2.mp4">/);
+  assert.doesNotMatch(html, /<img class="foto" src="assets\/foto2/);
+  assert.match(html, /tl\.fromTo\("#video2, #cena2 \.quadro", \{ opacity: 0 \}/);
+  assert.doesNotMatch(html, /#cena2 \.foto/);
+  assert.match(html, /#cena1 \.foto/);
+});
