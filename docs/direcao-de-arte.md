@@ -30,5 +30,17 @@ Responder com sim ou não, e corrigir cada não:
 - Sombra em tudo e cantos muito arredondados.
 - Movimento constante em todos os elementos ao mesmo tempo.
 
-## Ferramentas de fora (opcionais)
-O estúdio não depende de nenhuma. Se quiser uma segunda opinião automática sobre páginas e layouts, o Impeccable (Apache 2.0) tem comandos de crítica. Ele envia telemetria por padrão: desligar com `npx impeccable telemetry off` antes de usar. O Taste Skill (MIT) é voltado a sites e traz links de afiliado no material dele; aqui só as ideias foram aproveitadas.
+## Impeccable na crítica
+O Impeccable (Apache 2.0) entra em dois pontos, sempre depois de montar a cena e antes de entregar. As cenas do estúdio são HTML, então ele consegue lê-las.
+
+1. **Detector automático.** `node ferramentas/detectar.mjs <projeto> [cena.cena]` passa as regras do Impeccable no `index.html` da cena e lista os pontos por linha. Já vem instalado pelo `npm install`, em versão fixa, e roda com a telemetria desligada. É aviso, não trava: as regras foram feitas para páginas da web, e um título grande com entrelinha justa costuma ser intencional.
+2. **Crítica do agente.** Com a skill do Impeccable instalada no Claude Code, pedir `/impeccable critique` apontando para o `index.html` da cena e para a folha de quadros. Usar a resposta junto com a lista de crítica acima. Outros comandos úteis em cena: `/impeccable typeset` (tipografia), `/impeccable layout` (espaços), `/impeccable animate` (movimento), `/impeccable distill` (tirar sobras) e `/impeccable polish` (acabamento).
+
+Regras de uso no estúdio:
+- Correção que vale para todos os vídeos vai no `modelos-de-cena/<modelo>/modelo.html`. Correção de um vídeo só vai no `index.html` da pasta `.cena`, seguida de novo render.
+- Toda mudança respeita as regras do HyperFrames: `fromTo`, nada de relógio, sorteio ou rede.
+- Telemetria: antes do primeiro uso da skill, rodar uma vez `npx impeccable telemetry off`. O detector do estúdio já roda com `DO_NOT_TRACK=1`. Mesmo desligada, a skill ainda busca um catálogo de direções visuais no site dela quando começa um design novo; por isso, no estúdio, a direção de arte vem deste documento e do `brief.md`, e o Impeccable entra só para criticar e ajustar.
+- Não usar `/impeccable live` nem a extensão de navegador em cenas: são feitos para páginas da web em execução.
+
+## Outras referências
+O Taste Skill (MIT) é voltado a sites e traz links de afiliado no material dele; aqui só as ideias foram aproveitadas, na lista de sinais acima.

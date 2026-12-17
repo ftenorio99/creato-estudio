@@ -17,6 +17,7 @@
     "clipe": "node ferramentas/video-clipe.mjs",
     "explicativo": "node ferramentas/video-explicativo.mjs",
     "produto3d": "node ferramentas/video-produto3d.mjs",
+    "detectar": "node ferramentas/detectar.mjs",
     "quadros": "node ferramentas/quadros.mjs",
     "promo": "node ferramentas/video-promo.mjs",
     "narrar": "node ferramentas/narrar.mjs",
@@ -25,7 +26,8 @@
     "skills": "hyperframes skills update"
   },
   "devDependencies": {
-    "hyperframes": "0.10.46"
+    "hyperframes": "0.10.46",
+    "impeccable": "4.13.16"
   },
   "dependencies": {
     "sharp": "^0.35.6",
