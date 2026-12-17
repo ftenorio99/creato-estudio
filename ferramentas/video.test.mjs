@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { montarHtml, montarPromo } from './video-promo.mjs';
+import { montarHtml, montarPromo, lerPreco } from './video-promo.mjs';
 import { narrar, duracaoWav, acharVoz } from './narrar.mjs';
 import { argumentos, finalizar } from './finalizar.mjs';
 
@@ -35,6 +35,20 @@ test('promo: duração, cenas e texto escapado', () => {
   assert.match(html, /Venha &#60;ver&#62;/);
   assert.doesNotMatch(html, /\{\{/);
   assert.doesNotMatch(html, /gsap\.from\(|Math\.random|Date\.now/); // regras do HyperFrames
+});
+
+test('promo: cartão final com preço', () => {
+  assert.equal(lerPreco(''), null);
+  assert.deepEqual(lerPreco('R$ 8'), { antigo: '', atual: 'R$ 8', parcelas: '' });
+  assert.deepEqual(lerPreco('De R$ 10|Por R$ 8|ou 2x de R$ 4'), { antigo: 'De R$ 10', atual: 'Por R$ 8', parcelas: 'ou 2x de R$ 4' });
+  assert.throws(() => lerPreco('De R$ 10||x'), /preço atual/);
+  assert.throws(() => lerPreco('a|b|c|d'), /até 3 partes/);
+  const { html, duracao } = montarHtml({ ...base, preco: lerPreco('De R$ 10|Por R$ 8|ou 2x de R$ 4') });
+  assert.equal(duracao, 11.5); // cartão final cresce para 4,5 s
+  assert.match(html, /id="fim" class="cena clip" data-start="7" data-duration="4.5"/);
+  assert.match(html, /<p class="antigo">De R\$ 10<\/p>/);
+  assert.match(html, /tl\.fromTo\("#fim \.atual"/);
+  assert.doesNotMatch(html, /\{\{/);
 });
 
 test('promo: recusa entradas erradas', () => {

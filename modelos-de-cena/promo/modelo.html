@@ -31,6 +31,10 @@
       .fio { width: calc(var(--u) * 14); height: calc(var(--u) * 1.1); background: var(--marca-suave); border-radius: 4px; margin-bottom: calc(var(--u) * 3.2); transform-origin: left center; }
       #fim .quadro { background: var(--marca); display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 10); gap: calc(var(--u) * 5); }
       #fim .frase { font-size: calc(var(--u) * 10.5); }
+      .preco { display: flex; flex-direction: column; gap: calc(var(--u) * 1.6); }
+      .preco .antigo { color: var(--marca-suave); font-size: calc(var(--u) * 5.4); text-decoration: line-through; text-decoration-thickness: 0.08em; opacity: 0.85; }
+      .preco .atual { color: var(--tinta); font-size: calc(var(--u) * 9.5); white-space: nowrap; line-height: 1; letter-spacing: -0.03em; transform-origin: left center; }
+      .preco .parcelas { color: var(--marca-suave); font-size: calc(var(--u) * 5.4); }
       .assinatura { color: var(--marca-suave); font-size: calc(var(--u) * 4.2); letter-spacing: 0; }
     </style>
   </head>
