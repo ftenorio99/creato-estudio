@@ -16,8 +16,8 @@ Resumo para quem continua o trabalho, no Claude Code do PC ou na nuvem. O histó
 Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 
 ## Provedores: situação atual
-- **Kie** é o provedor das ferramentas (`config/modelos.json`). Funciona com chave real, mas em 17/12 o Fernando não conseguiu pôr mais créditos. Saldo baixo: rodar `npm run saldo` antes de qualquer chamada paga.
-- **Higgsfield** (plano Starter do Fernando, ativo até 31/12/2026; os créditos se perdem depois) foi usado pelo conector do Claude, não pelas ferramentas. Nenhuma ferramenta do repositório chama o Higgsfield. Saldo em 18/12: cerca de 72 créditos. Gastar só com o ok do Fernando, lote por lote.
+- **Kie** é o provedor das ferramentas (`config/modelos.json`). Funciona com chave real, mas em 17/12 o Fernando não conseguiu pôr mais créditos. Em 18/12 a consulta de saldo indicou chave expirada. Rodar `npm run saldo` antes de qualquer chamada paga.
+- **Higgsfield** (plano Starter do Fernando, ativo até 31/12/2026; os créditos se perdem depois) foi usado pelos conectores do Claude e do Codex. Nenhuma ferramenta do repositório chama o Higgsfield. Saldo em 18/12 após o estudo do mascote do kairo: 69,11 créditos. Gastar só com o ok do Fernando, lote por lote.
 - **Próximo provedor**: ainda não escolhido. Pesquisados: OpenRouter (preço oficial, cartão com taxa), WaveSpeed (cartão e PayPal, créditos não expiram), fal e Replicate (créditos valem 1 ano). Trocar é mexer em `config/modelos.json` e em `ferramentas/provedores/`.
 
 ## O que os testes ensinaram
@@ -37,6 +37,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
 - Escolher o provedor depois do Higgsfield.
 - Mascote do kairo: folha de modelo e o filme "Areia que escapa" (15 s, com trilha que bateu 3 de 3 viradas) feitos e aprovados em 18/12; renderizados só na nuvem.
+- [Mascote V2 do kairo](../projetos/blackbox-kairo/LEIAME-v2.md) em revisão. Oito expressões em SVG, conceito do Higgsfield e estudo do Tripo HD 2.5. Modelo reconstruído no Blender com areia e vidro separados, exportado em GLB e conferido localmente. A V1 segue no filme.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
 - Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1); falta um filme de teste num estilo dele (ver `docs/direcao-de-arte.md`).
