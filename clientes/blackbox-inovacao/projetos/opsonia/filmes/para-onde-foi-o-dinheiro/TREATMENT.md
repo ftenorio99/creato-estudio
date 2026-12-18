@@ -32,7 +32,7 @@ Storyboard: `storyboard.jpg` (fonte em HTML na pasta de trabalho, `projetos/blac
 | 1 | 0,0–2,0 | Detalhe, frontal | Travada | "R$ 1.098,20" sai do ruído de dígitos e trava um dígito por semicolcheia; rótulo mono "GASTO DO MÊS · DEZEMBRO". Sem legenda | O gancho é o número; a câmera parada dá a ele a tela inteira |
 | 2 | 2,0–4,0 | Geral do palco | Travada; quem se move é o número | O número sai uma batida antes e cai na vaga dele no cartão do painel em 2,0 (1,55–2,0); o celular em pé se monta em volta. Legenda 1 | O número é do seu mês, dentro do app; a câmera parada deixa o movimento para a interface |
 | 3 | 4,0–6,0 | Geral | Travada | **Movimento-assinatura:** o cartão do gasto sai do celular e se esvazia. Cada nota que voa (curvas do mesmo lado, acelerando) desconta do contador e soma no total do palco: 1.098,20 → 0,00 de um lado, 0,00 → 1.098,20 do outro | A resposta à pergunta, vista: o dinheiro sai do número e vai para as notas. Nada se perde no caminho |
-| 4 | 6,0–8,0 | Médio | Travada | Soma "DEZEMBRO · 5 NOTAS · R$ 1.098,20" fecha embaixo; a nota do Mercado São Jorge ganha o contorno azul. Legenda 2 | Um respiro para ler; o azul aponta para onde vamos |
+| 4 | 6,0–8,0 | Médio | Travada | Soma "DEZEMBRO · 5 NOTAS · R$ 1.098,20" fecha embaixo; a nota do Mercado Bom Preço ganha o contorno azul. Legenda 2 | Um respiro para ler; o azul aponta para onde vamos |
 | 5 | 8,0–10,0 | Médio | A linha se expande na nota; travelling vertical lento acompanhando a luz | A linha azul vira a nota inteira (12 itens); uma faixa de luz desce e acende um item por semicolcheia | Ler a nota como o olho lê: de cima para baixo |
 | 6 | 10,0–12,0 | Médio | Travada | 10,0–10,5 trilha a zero e os itens sem alta se recolhem, um por semicolcheia. Em 10,5, 11,0 e 11,5 acendem as altas: café ▲ 18,6%, leite ▲ 7,2%, azeite ▲ 12,4%. Legenda 3 | Subtração: tirando o resto, sobra a resposta |
 | 7 | 12,0–13,0 | Geral | Travada | Recolher: os selos vermelhos se retraem (o vermelho não volta), os itens voam para o celular, que volta ao lugar do plano 2 | Desmontar uma peça por batida; voltar ao quadro do começo |
@@ -84,8 +84,8 @@ Storyboard: `storyboard.jpg` (fonte em HTML na pasta de trabalho, `projetos/blac
 - Final: símbolo 260 px, "opsonia" em Archivo 800 170 px, fio de 560 px, slogan em Archivo 600 44 px com "sua lista" no azul da marca (#7da7ee).
 
 ## 9. Dados de exemplo (inventados)
-- Dezembro: 5 notas que somam R$ 1.098,20: Atacado do Largo 16/12 R$ 398,70; Mercado São Jorge 13/12 R$ 186,40 (12 itens); Padaria Aurora 10/12 R$ 23,50; Sacolão da Vila 07/12 R$ 64,90; Atacado do Largo 03/12 R$ 424,70.
-- Nota do Mercado São Jorge (soma R$ 186,40): café torrado 500 g 21,90; arroz 5 kg 27,90; leite integral 1 L ×6 32,94; banana prata 1,2 kg 8,38; azeite 500 ml 42,40; pão de forma 9,49; feijão carioca 1 kg 8,99; ovos 12 un 14,90; tomate 1 kg 7,48; macarrão 500 g 4,59; iogurte natural 7,43.
+- Dezembro: 5 notas que somam R$ 1.098,20: Atacadão Sul 16/12 R$ 398,70; Mercado Bom Preço 13/12 R$ 186,40 (12 itens); Padaria Aurora 10/12 R$ 23,50; Sacolão da Vila 07/12 R$ 64,90; Atacadão Sul 03/12 R$ 424,70.
+- Nota do Mercado Bom Preço (soma R$ 186,40): café torrado 500 g 21,90; arroz 5 kg 27,90; leite integral 1 L ×6 32,94; banana prata 1,2 kg 8,38; azeite 500 ml 42,40; pão de forma 9,49; feijão carioca 1 kg 8,99; ovos 12 un 14,90; tomate 1 kg 7,48; macarrão 500 g 4,59; iogurte natural 7,43.
 - Altas (acima de 5% em 3 meses, como o app): café ▲ 18,6%, azeite ▲ 12,4%, leite ▲ 7,2%. Inflação pessoal 3,1% (no painel do plano 2).
 - Lista "Compras da semana": café 17,80; arroz 27,90; leite ×6 30,72; azeite 37,90; total estimado R$ 114,32.
 - Nomes de loja escolhidos para não lembrar redes reais.
