@@ -6,7 +6,7 @@
   "duracao": 15,
   "fontes": ["Archivo.ttf", "JetBrainsMono-Medium.ttf", "JetBrainsMono-Bold.ttf"],
   "arquivos": { "mascote.js": "marca/mascote/mascote.js" },
-  "cortes": [4, 8, 12],
+  "cortes": [4, 8],
   "fim": 12,
   "trilha": "Ainda sem trilha."
 }
