@@ -1,0 +1,14 @@
+{
+  "nome": "opsonia",
+  "o_que_e": "Notas fiscais de compra viram histórico de gastos e de preços, no celular (ὀψωνία, as compras do mercado).",
+  "repositorio": "ftenorio99/opsonia",
+  "design": "docs/design.md (caderno de contas escuro: fundo #0f1215, cartões #171b1f, azul de ação #4dacf6; a interface ainda diz NoteWise, mas o nome é opsonia)",
+  "cores": {
+    "suave": "#d6e6fb",
+    "media": "#7da7ee",
+    "marca": "#1e40af"
+  },
+  "tema": "escuro",
+  "simbolo": "cesta de compras",
+  "pasta_de_trabalho": "projetos/blackbox-opsonia"
+}
