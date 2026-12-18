@@ -60,7 +60,7 @@ Este repositório é um estúdio criativo operado pelo Claude Code, para o Ferna
 ## Estado
 Fases 0 a 4 prontas, mais animatic, trilha, clientes e filme de app. O resumo completo (o que foi testado, onde e o que os testes ensinaram) está em `docs/estado.md`: ler antes de começar uma tarefa nova. Pontos que mudam o trabalho:
 - O Kie é o provedor das ferramentas, mas está com saldo baixo: rodar `npm run saldo` antes de qualquer chamada paga.
-- O Higgsfield foi usado só pelo conector do Claude, fora das ferramentas, e só com ok do Fernando por lote.
+- O Higgsfield é o provedor principal (plano Starter, 270 créditos por mês que não acumulam). Por enquanto é usado só pelo conector do Claude, fora das ferramentas, e só com ok do Fernando por lote. Teto do estúdio: US$ 20 por mês.
 - Three.js preso na 0.159.0 (a checagem do HyperFrames barra as versões só em módulo).
 - Ao terminar algo que muda o estado, atualizar `docs/estado.md` no mesmo PR.
 
