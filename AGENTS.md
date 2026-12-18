@@ -47,7 +47,7 @@ Este repositório é um estúdio criativo operado pelo Claude Code, para o Ferna
 - Direção de arte e crítica: `docs/direcao-de-arte.md`. Toda receita começa pelas cinco linhas de direção e termina pela lista de crítica.
 - Receita completa do vídeo: `receitas/promo-video/SKILL.md`.
 - `npm run saldo [-- --provedor kie]`: créditos restantes no provedor padrão (Higgsfield).
-- Provedores das ferramentas pagas: `ferramentas/provedores/` (Higgsfield pela CLI oficial, Kie pela API). A ordem fica em `config/modelos.json` (`ordem_de_provedores`); `--provedor` ou `CREATO_PROVEDOR=kie` trocam numa chamada. O Higgsfield precisa da CLI no PC: `npm install -g @higgsfield/cli`, `higgsfield auth login` e `higgsfield workspace set <id>`. Na sandbox do Claude Code, a CLI precisa de `fnf-api-gw.higgsfield.ai` liberado, e o download do resultado, de `NODE_USE_ENV_PROXY=1` e do host `*.cloudfront.net`.
+- Provedores das ferramentas pagas: `ferramentas/provedores/` (Higgsfield pela CLI oficial, Kie pela API). A ordem fica em `config/modelos.json` (`ordem_de_provedores`); `--provedor` ou `CREATO_PROVEDOR=kie` trocam numa chamada. O Higgsfield precisa da CLI no PC: `npm install -g @higgsfield/cli`, `higgsfield auth login` e `higgsfield workspace set <id>`. Na sandbox do Claude Code, liberar `fnf-api-gw.higgsfield.ai`, `upload.higgsfield.ai` (envio de arquivo) e `*.cloudfront.net` (download), e rodar com `NODE_USE_ENV_PROXY=1`. Testado com créditos reais em 18/12/2026 (gerar, editar e clipe).
 - `npm run modelos [filtro]`: lista os identificadores de modelos de vídeo do OpenRouter.
 - `npx hyperframes`: CLI de vídeo (init, preview, check, render). Skills: `npm run skills` instala em `~/.claude/skills`.
 - `npm test`: testes das ferramentas.

@@ -10,15 +10,16 @@
     "higgsfield": {
       "via": "CLI oficial @higgsfield/cli (comando higgsfield), com a conta e os créditos do plano; a API paga à parte não é usada",
       "instalar": "npm install -g @higgsfield/cli · higgsfield auth login · higgsfield workspace set <id> (higgsfield workspace list mostra o id)",
-      "gerar": "higgsfield generate create <modelo> --param valor ... --json → tarefa; generate wait <id>; generate get <id> → status, result_url",
+      "gerar": "higgsfield generate create <modelo> --param valor ... --json → lista com o número da tarefa ([\"uuid\"], CLI 1.2.2); generate wait <id>; generate get <id> → status, result_url",
       "estimar": "higgsfield generate cost <modelo> ... --json → { credits } (não cria tarefa)",
       "saldo": "higgsfield account status --json → credits",
       "custo_real": "higgsfield account transactions --json: o gasto com o horário mais próximo da criação da tarefa",
       "entrada": "arquivo local: a CLI envia sozinha (--image-references, --start-image, --end-image)",
-      "rede": "fnf-api-gw.higgsfield.ai (CLI) e *.cloudfront.net (arquivos gerados)",
+      "rede": "fnf-api-gw.higgsfield.ai (CLI), upload.higgsfield.ai (envio de arquivo) e *.cloudfront.net (arquivos gerados)",
       "usd_por_credito": 0.0704,
       "obs_credito": "Plano Starter: US$ 19 por mês, 270 créditos que se renovam a cada mês e não acumulam (US$ 19 / 270 ≈ 0,0704).",
-      "docs": "https://github.com/higgsfield-ai/cli"
+      "docs": "https://github.com/higgsfield-ai/cli",
+      "testado": "18/12/2026, com créditos reais: imagem-gerar (Seedream 5.5 1k, 1 crédito), imagem-editar (Nano Banana 2.1 1k, 1,5) e video-clipe (Wan 3.0 480p 2 s, 1,5). O custo real do extrato bateu com a queda do saldo (4 créditos)."
     },
     "kie": {
       "base": "https://api.kie.ai",
