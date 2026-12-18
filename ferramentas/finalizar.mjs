@@ -29,7 +29,8 @@ export function argumentos({ video, narracao, musica, duracao, volumeMusica = na
   if (narracao) {
     args.push('-i', narracao);
     // Com música, a voz também vira "chave" do abafador: a trilha baixa só enquanto alguém fala.
-    filtros.push(`[${n}:a]adelay=${Math.round(atraso * 1000)}:all=1,apad${musica ? ',asplit=2[voz][chave]' : '[voz]'}`); mix.push('[voz]'); n++;
+    // A voz vira estéreo antes da mistura: narração mono na frente deixava o vídeo inteiro mono (prova de 18/12).
+    filtros.push(`[${n}:a]adelay=${Math.round(atraso * 1000)}:all=1,apad,aformat=channel_layouts=stereo${musica ? ',asplit=2[voz][chave]' : '[voz]'}`); mix.push('[voz]'); n++;
   }
   if (musica) {
     // A música repete até cobrir o vídeo, fica baixa e some no último segundo.

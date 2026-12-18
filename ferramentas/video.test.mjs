@@ -124,14 +124,14 @@ test('narração: lê a duração do WAV e grava a peça com um Piper simulado',
 test('finalizar: argumentos do FFmpeg com voz e música', () => {
   const a = argumentos({ video: 'v.mp4', narracao: 'n.wav', musica: 'm.mp3', duracao: 13.5, destino: 'd.mp4', ganho: 2.5 });
   const filtro = a[a.indexOf('-filter_complex') + 1];
-  assert.match(filtro, /\[1:a\]adelay=400:all=1,apad,asplit=2\[voz\]\[chave\]/);
+  assert.match(filtro, /\[1:a\]adelay=400:all=1,apad,aformat=channel_layouts=stereo,asplit=2\[voz\]\[chave\]/);
   assert.match(filtro, /\[2:a\]volume=0\.2,.*afade=t=out:st=12\.50:d=1\[cheia\]/);
   assert.match(filtro, /\[cheia\]\[chave\]sidechaincompress=[^;]*\[trilha\]/); // a música abaixa só sob a voz
   assert.match(filtro, /amix=inputs=2.*atrim=0:13\.500,volume=2\.50dB,alimiter/);
   assert.doesNotMatch(filtro, /loudnorm/); // loudnorm de uma passada bombeia o volume
   const medir = argumentos({ video: 'v.mp4', narracao: 'n.wav', duracao: 13.5, destino: 'd.mp4' });
   assert.match(medir[medir.indexOf('-filter_complex') + 1], /ebur128\[som\]$/);
-  assert.match(medir[medir.indexOf('-filter_complex') + 1], /apad\[voz\]/); // só voz: sem chave
+  assert.match(medir[medir.indexOf('-filter_complex') + 1], /apad,aformat=channel_layouts=stereo\[voz\]/); // só voz: sem chave
   assert.deepEqual(medir.slice(-3), ['-f', 'null', '-']);
   assert.ok(a.includes('-n') && !a.includes('-y')); // nunca sobrescreve
   assert.deepEqual(a.slice(a.indexOf('-c:v'), a.indexOf('-c:v') + 2), ['-c:v', 'copy']);
