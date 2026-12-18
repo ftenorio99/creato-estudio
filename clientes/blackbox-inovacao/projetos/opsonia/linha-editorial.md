@@ -3,8 +3,9 @@
 Regras fixas para toda peça do opsonia. Mudar uma regra é decisão do Fernando, registrada aqui.
 
 ## Mensagem
-- O que é: um caderno de contas no celular. A pessoa importa a nota fiscal da compra e o app guarda o que ela gastou e quanto cada produto custou (ὀψωνία, as compras do mercado).
-- Promessa: "Lembre quanto custa sua lista." É o slogan de fechamento; não inventar outro (escolhido em 18/12/2026; substituiu "Da nota fiscal ao preço certo.").
+- O que é: a lista de compras com memória. A pessoa importa a nota fiscal da compra e o app guarda quanto cada produto custou, mostra o histórico de cada um e monta a próxima lista com esses preços (ὀψωνία, as compras do mercado).
+- Foco: gestão da lista de compras e histórico de preço de cada produto. Não é um pesquisador ou comparador de preços: a loja aparece como parte do histórico, não como busca de oferta. Decidido pelo Fernando em 18/12/2026 (substituiu "um caderno de contas no celular").
+- Promessa: "Lembre quanto custa sua lista." É o slogan de fechamento; não inventar outro (escolhido pelo Fernando em 18/12/2026; substituiu "Da nota fiscal ao preço certo.").
 - Provas que podem aparecer: importar a nota em PDF ou foto, a prévia com loja, data, itens e total, o painel do mês (gasto, variação, inflação pessoal, gráfico por mês), a alta de preço com selo e percentual, o histórico de um produto com menor, maior e preço por loja, e a lista de compras com preço de referência, itens marcados e total estimado.
 - Nunca mostrar o que o opsonia não faz: editar a nota na prévia, editar ou excluir uma nota salva, alertas de oportunidade, recompra ou substituto, resumo semanal, notificação no celular, comparação com marketplaces, impostos da nota, modo claro, entrada com Google.
 - O nome é sempre "opsonia". "NoteWise" não aparece em nenhuma peça.
