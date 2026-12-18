@@ -19,12 +19,12 @@ Objetivo: um filme de 15 s em 16:9 que mostra o app em uso, feito só em código
    - final por volta de 12 s com símbolo animado, nome e slogan, no ar por 3 s;
    - texto de leitura com pelo menos 28 px; detalhes da interface podem ser menores.
    Anotar no `filme.json`: `app`, `formato`, `duracao`, `fontes` (de `clientes/<cliente>/fontes/`), `arquivos` (símbolos de `marca/`), `cortes` e `fim`.
-3. **Render.** `npm run filme -- <cliente> <projeto> <filme>`. Checa e renderiza; a cena vai para a pasta de trabalho do projeto (`projetos/<cliente-curto>-<projeto>/`).
+3. **Render.** `npm run filme -- <cliente> <projeto> <filme>`. Checa e renderiza. Se algo atravessa a tela depressa (cartões voando, coluna que recolhe), ligar o desfoque de movimento do próprio HyperFrames com `data-motion-blur="on"` no `#root` (ver `docs/direcao-de-arte.md`); a cena vai para a pasta de trabalho do projeto (`projetos/<cliente-curto>-<projeto>/`).
 4. **Crítica.** `node ferramentas/quadros.mjs <pasta-de-trabalho> <video.mp4>` e, para as passagens, a mesma com `--cortes` (quadro antes e depois de cada virada). Olhar as folhas: textos sobrepostos, interface cortada, tela vazia no começo, final curto. Corrigir no `index.html` do cliente e renderizar de novo.
 5. **Trilha (paga, pedir ok).**
    - `npm run trilha -- pedido <pasta-de-trabalho> <video.mp4>` monta o pedido com os tempos do `filme.json`. Ajustar o estilo à linha editorial, sempre com percussão marcada (pads sozinhos ignoram os tempos).
    - Gerar a música (testado: ElevenLabs Music v2.5 pelo Higgsfield, cerca de 2 créditos por 15 s) e salvar em `pecas/`.
    - `npm run trilha -- conferir <pasta-de-trabalho> <video.mp4> <musica> --bpm <o do pedido>` mostra quais viradas bateram e se a música tem pulso (contraste 4 ou mais).
    - Se faltar a queda ou o impacto final, montar por trechos, sem custo: `npm run trilha -- editar <pasta-de-trabalho> <musica> --trechos "0-10,10-12:noite,18-21"` (cada trecho é ini-fim da música original; `:noite` abafa e baixa; o último trecho costuma ser o tempo final da música com a cauda). Cortar sempre no começo de um compasso: `npm run trilha -- analisar <pasta-de-trabalho> <musica>` lista esses tempos.
-6. **Mixar.** `node ferramentas/finalizar.mjs <pasta-de-trabalho> <video.mp4> --musica <trilha>`: volume em -16 LUFS.
+6. **Mixar.** `node ferramentas/finalizar.mjs <pasta-de-trabalho> <video.mp4> --musica <trilha>`: volume em -16 LUFS. Com narração (voz padrão: Helena, ver `docs/narracao.md`), somar `--narracao <arquivo> --atraso <s>`; a música abaixa sozinha sob a voz.
 7. **Entrega.** O MP4 final e o custo (créditos da trilha). Se o Fernando aprovar, o filme fica guardado no cliente como modelo.

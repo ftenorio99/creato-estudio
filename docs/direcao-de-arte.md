@@ -57,6 +57,12 @@ Regras de uso no estúdio:
 - Telemetria: antes do primeiro uso da skill, rodar uma vez `npx impeccable telemetry off`. O detector do estúdio já roda com `DO_NOT_TRACK=1`. Mesmo desligada, a skill ainda busca um catálogo de direções visuais no site dela quando começa um design novo; por isso, no estúdio, a direção de arte vem deste documento e do `brief.md`, e o Impeccable entra só para criticar e ajustar.
 - Não usar `/impeccable live` nem a extensão de navegador em cenas: são feitos para páginas da web em execução.
 
+## Desfoque de movimento
+O HyperFrames já faz o desfoque no render; não há ferramenta nossa para isso. Ligar com `data-motion-blur="on"` no `#root` do filme, só quando algo atravessa a tela depressa. `data-motion-blur="off"` num elemento tira ele do efeito (por exemplo, texto que precisa ficar nítido).
+- Testado em 18/12/2026 no "Areia que escapa": a coluna que se recolhe aos 12 s ganhou rastro, e o mascote, que se move devagar, não mudou. O render levou 44 s contra 39 s sem o efeito.
+- Giros e zooms ficam só mais macios, sem rastro. Conferir com `quadros --cortes` antes de entregar.
+- Não usar em todo filme: movimento lento com desfoque parece imagem fora de foco.
+
 ## Biblioteca de estilos (Lemo-Opuscar)
 Quando um filme pede uma linguagem que o estúdio ainda não tem (aquarela, giz, risografia, mapa de metrô, keynote escuro, interface voando sobre a mesa…), consultar o Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar): 99 estilos, cada um com um filme de demonstração e as regras do estilo. Galeria: lemomo-ai.github.io/lemo-opuscar.
 
