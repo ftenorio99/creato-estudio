@@ -21,4 +21,4 @@ O formato aprovado com o kairo e o skopia (18/12/2026), repetido no opsonia:
 | --- | --- | --- |
 | `projetos/kairo/filmes/kairo-um-dia` | kairo | Um dia em 15 s: relógio das 07:00 às 22:00, captura em linguagem natural, lembrete, tarefas concluídas, ampulheta. |
 | `projetos/skopia/filmes/skopia-painel` | skopia | O celular na mesa passa pelos painéis Hoje, Clima, Tarefas, Foco e Música, entra no modo noturno e fecha no símbolo. |
-| `projetos/opsonia/filmes/opsonia-da-nota-a-lista` | opsonia | Da nota à lista: a nota é importada e conferida, o painel soma o mês, o café sobe 18%, o histórico mostra a loja mais barata e o café entra na lista com o preço de referência. |
+| `projetos/opsonia/filmes/opsonia-da-nota-a-lista` | opsonia | Da nota à lista: a nota é importada e conferida, o painel soma o mês, o café sobe 18%, o histórico do café mostra o preço em cada loja e o café entra na lista com o preço de referência. |
