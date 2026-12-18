@@ -20,7 +20,9 @@ export function duracaoDe(caminho, rodar = executar) {
 }
 
 // Monta os argumentos do FFmpeg. Função pura, para poder ser testada sem rodar nada.
-export function argumentos({ video, narracao, musica, duracao, volumeMusica = 0.2, atraso = 0.4, destino }) {
+// Sem `ganho`, monta a passada de medição (ebur128, sem gravar arquivo). Com `ganho`, a passada final: ganho fixo + limitador.
+// Ganho fixo em vez de loudnorm de uma passada, que "bombeia" o volume de músicas com picos e silêncios.
+export function argumentos({ video, narracao, musica, duracao, volumeMusica = narracao ? 0.2 : 1, atraso = 0.4, destino, ganho }) {
   const args = ['-v', 'error', '-i', video], filtros = [], mix = [];
   let n = 1;
   if (narracao) {
@@ -32,13 +34,29 @@ export function argumentos({ video, narracao, musica, duracao, volumeMusica = 0.
     args.push('-stream_loop', '-1', '-i', musica);
     filtros.push(`[${n}:a]volume=${volumeMusica},afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, duracao - 1).toFixed(2)}:d=1[trilha]`); mix.push('[trilha]'); n++;
   }
-  // loudnorm deixa o volume no padrão das redes (-16 LUFS); atrim corta o áudio no fim do vídeo.
-  filtros.push(`${mix.join('')}${mix.length > 1 ? `amix=inputs=${mix.length}:duration=longest:normalize=0,` : ''}atrim=0:${duracao.toFixed(3)},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[som]`);
+  // atrim corta o áudio no fim do vídeo; o volume final fica no padrão das redes (-16 LUFS).
+  const base = `${mix.join('')}${mix.length > 1 ? `amix=inputs=${mix.length}:duration=longest:normalize=0,` : ''}atrim=0:${duracao.toFixed(3)}`;
+  if (ganho == null) {
+    filtros.push(`${base},ebur128[som]`);
+    args[1] = 'info'; // o resumo do ebur128 sai no nível info
+    args.push('-nostats', '-filter_complex', filtros.join(';'), '-map', '[som]', '-f', 'null', '-');
+    return args;
+  }
+  filtros.push(`${base},volume=${ganho.toFixed(2)}dB,alimiter=limit=0.84:level=disabled,aresample=48000[som]`);
   args.push('-filter_complex', filtros.join(';'), '-map', '0:v:0', '-map', '[som]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', duracao.toFixed(3), '-movflags', '+faststart', '-n', destino);
   return args;
 }
 
-export function finalizar({ projeto, video, narracao, musica, volumeMusica = 0.2, atraso = 0.4, raiz = RAIZ, rodar = executar }) {
+export const ALVO_LUFS = -16;
+
+// Lê o volume integrado (LUFS) do resumo do ebur128.
+export function lerLufs(texto) {
+  const m = /Integrated loudness:[\s\S]*?I:\s+(-?[\d.]+) LUFS/.exec(texto ?? '');
+  if (!m) throw new Error('Não consegui medir o volume do som');
+  return Number(m[1]);
+}
+
+export function finalizar({ projeto, video, narracao, musica, volumeMusica = narracao ? 0.2 : 1, atraso = 0.4, raiz = RAIZ, rodar = executar }) {
   if (!narracao && !musica) throw new Error('Informe --narracao, --musica ou as duas');
   if (!(volumeMusica > 0 && volumeMusica <= 1)) throw new Error('--volume-musica deve ficar entre 0 e 1');
   if (!(atraso >= 0 && atraso <= 5)) throw new Error('--atraso deve ficar entre 0 e 5 segundos');
@@ -49,7 +67,11 @@ export function finalizar({ projeto, video, narracao, musica, volumeMusica = 0.2
   const duracao = duracaoDe(origem.caminho, rodar);
   const aviso = voz && duracaoDe(voz.caminho, rodar) + atraso > duracao ? 'A narração é mais longa que o vídeo e foi cortada no fim: aumente --segundos no vídeo ou encurte o texto.' : null;
   const base = `${baseDe(origem.nome)}-final`, v = proximaVersao(saida, base), arquivo = `${base}-v${v}.mp4`, destino = join(saida, arquivo);
-  const r = rodar('ffmpeg', argumentos({ video: origem.caminho, narracao: voz?.caminho, musica: trilha?.caminho, duracao, volumeMusica, atraso, destino }));
+  const entrada = { video: origem.caminho, narracao: voz?.caminho, musica: trilha?.caminho, duracao, volumeMusica, atraso, destino };
+  const medida = rodar('ffmpeg', argumentos(entrada));
+  if (medida.status !== 0) throw new Error(`O FFmpeg falhou ao medir o volume: ${(medida.stderr ?? '').trim().slice(-800)}`);
+  const ganho = Math.max(-20, Math.min(20, ALVO_LUFS - lerLufs(medida.stderr)));
+  const r = rodar('ffmpeg', argumentos({ ...entrada, ganho }));
   if (r.status !== 0 || !existsSync(destino)) throw new Error(`O FFmpeg falhou: ${(r.stderr ?? '').trim().slice(-800)}`);
   writeFileSync(join(saida, `${base}-v${v}.json`), JSON.stringify({ arquivo, versao: v, pai: origem.nome, operacao: 'finalizar', narracao: voz?.nome ?? null, musica: trilha?.nome ?? null, volumeMusica, atraso, duracao, custo: 0, quando: new Date().toISOString() }, null, 2) + '\n', { flag: 'wx' });
   return { arquivo, duracao, aviso };

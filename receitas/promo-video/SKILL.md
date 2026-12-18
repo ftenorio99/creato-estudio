@@ -15,7 +15,12 @@ Objetivo: transformar de 1 a 6 imagens ou clipes aprovados num vídeo de 8 a 25 
 
    **Partindo de um anúncio pronto:** antes de tudo, passe a imagem pelo `imagem-editar` pedindo para apagar todo texto, preço, selo e logo e completar o fundo. Texto embutido deforma no vídeo; o texto volta nítido pelas frases e pelo `--preco`.
 6. **Crítica.** `node ferramentas/quadros.mjs <projeto> <video.mp4>` gera uma folha de quadros em `saida/`. Olhar a folha e responder à lista de crítica de `docs/direcao-de-arte.md`: texto legível, produto inteiro, nada cortado, nada sobrando. Se algo estiver errado, corrigir e renderizar de novo (sai uma versão nova). Rodar também `node ferramentas/detectar.mjs <projeto>` e, com a skill instalada, `/impeccable critique` na cena (ver "Impeccable na crítica" no mesmo documento).
-7. **Som.** `node ferramentas/finalizar.mjs <projeto> <video.mp4> [--narracao narracao-v1.wav] [--musica trilha-v1.mp3]`. A música precisa estar em `pecas/` e ser de uso livre; o volume final sai em -16 LUFS.
+7. **Som.** Trilha sincronizada com os cortes:
+   - `node ferramentas/trilha.mjs pedido <projeto> <video.mp4> [--estilo "..."]` monta o pedido de música com os segundos de cada corte e um andamento em que cada cena dura compassos inteiros. Grátis.
+   - Gerar a música num provedor de música (testado: ElevenLabs Music v2.5, 27 s por cerca de 4 créditos do Higgsfield, em 18/12/2026). **É pago: dizer o custo e pedir ok antes.** Salvar em `pecas/` (ex.: `trilha-v1.mp3`).
+   - `node ferramentas/trilha.mjs conferir <projeto> <video.mp4> trilha-v1.mp3` mostra em quais cortes a música bate. No teste, 3 de 6 cortes caíram exatos (8 s, 16 s e o cartão final); os outros vieram até 1,35 s fora. Se o cartão final e metade dos cortes baterem, já serve; senão, gerar outra ou ajustar o `--estilo`.
+   - `node ferramentas/finalizar.mjs <projeto> <video.mp4> [--narracao narracao-v1.wav] [--musica trilha-v1.mp3]` junta tudo. Sem narração, a música entra em volume cheio; com narração, fica baixa. O volume final sai em -16 LUFS (medido e ajustado com ganho fixo, sem bombear).
+   - Antes de publicar, conferir se o provedor dá direito de uso comercial da música.
 8. **Outros formatos.** Repetir os passos 5 a 7 com `--formato 1:1` e `16:9` só depois de o primeiro ser aprovado.
 9. **Entrega.** Informar os arquivos em `saida/` e que o gasto foi zero.
 
