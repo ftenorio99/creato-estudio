@@ -18,7 +18,7 @@ test('trilha: andamento com cenas em compassos inteiros', () => {
   assert.equal(escolherBpm(4), 120);
   assert.equal(escolherBpm(3.5), 137.14);
   const p = montarPedido({ ...cortesDoMeta(META), frases: META.frases });
-  assert.match(p.texto, /27 seconds, 120 BPM/);
+  assert.match(p.texto, /exactly 27 seconds total, 120 BPM/);
   assert.match(p.texto, /exactly 2 bars/);
   assert.match(p.texto, /24\.0–27\.0 s: final hit/);
   assert.match(p.texto, /0\.0–4\.0 s: intro.*"Um"/);

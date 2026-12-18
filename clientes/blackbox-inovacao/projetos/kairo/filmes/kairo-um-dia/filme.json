@@ -1,0 +1,22 @@
+{
+  "app": "kairo",
+  "titulo": "Um dia em 15 segundos",
+  "formato": "16:9",
+  "duracao": 15,
+  "fontes": [
+    "Archivo.ttf",
+    "JetBrainsMono-Medium.ttf",
+    "JetBrainsMono-Bold.ttf"
+  ],
+  "arquivos": {
+    "kairo-simbolo.svg": "marca/simbolo.svg",
+    "kairo-icone.svg": "marca/icone.svg"
+  },
+  "cortes": [
+    3.9,
+    7.7,
+    10.0
+  ],
+  "fim": 12.05,
+  "trilha": "ElevenLabs Music v2.5, 15 s: pulso eletrônico de 120 BPM com marimba; bateu nas viradas sem edição."
+}

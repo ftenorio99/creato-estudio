@@ -4,20 +4,28 @@
 // Uso:
 //   node ferramentas/trilha.mjs pedido <projeto> <video-em-saida> [--estilo "..."] [--bpm 120]
 //   node ferramentas/trilha.mjs conferir <projeto> <video-em-saida> <musica-em-pecas>
+//   node ferramentas/trilha.mjs editar <projeto> <musica-em-pecas> --trechos "0-10,10-12:noite,18-21"  (monta a música por trechos)
 // Depois: node ferramentas/finalizar.mjs <projeto> <video> --musica <musica> (sem narração, a música entra em volume cheio).
 import { spawnSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RAIZ, validarNome, pastaPecas, acharPeca, lerArgs, ehPrincipal } from './lib/pecas.mjs';
+import { RAIZ, validarNome, pastaPecas, acharPeca, proximaVersao, baseDe, lerArgs, ehPrincipal } from './lib/pecas.mjs';
 
 const FIM = 3, FIM_COM_PRECO = 4.5; // iguais aos do video-promo
-const ESTILO = 'modern minimal product ad, warm felt piano, soft pads, muted bass, brushed percussion, premium and calm';
+// Percussão marcada: nos testes, estilos só de pads ignoraram os tempos pedidos (18/12/2026).
+const ESTILO = 'modern minimal product ad, tight punchy kick, crisp claps, muted synth bass, clean glassy plucks, confident, starts at full energy with no fade-in';
 const r1 = (n) => Math.round(n * 100) / 100;
 
 // Tempos de corte de um vídeo a partir do .json que o video-promo grava ao lado dele.
 export function cortesDoMeta(meta) {
   const duracao = Number(meta?.duracao);
   if (!(duracao > 0)) throw new Error('Metadados sem duração: use um vídeo gerado pelo video-promo');
+  if (Array.isArray(meta.cortes)) { // filmes guardam os tempos das viradas e do final
+    const cortes = meta.cortes.map(Number), fim = meta.fim == null ? null : Number(meta.fim);
+    const passos = [0, ...cortes].slice(1).map((t, i) => t - [0, ...cortes][i]);
+    const iguais = passos.length && passos.every((d) => Math.abs(d - passos[0]) < 0.01);
+    return { duracao, cortes, fim, segundos: iguais ? r1(passos[0]) : null };
+  }
   const cenas = meta.fotos?.length ?? 0;
   if (meta.operacao !== 'video-promo' || !cenas) return { duracao, cortes: [], fim: null, segundos: null };
   const fim = meta.preco ? FIM_COM_PRECO : FIM, segundos = r1((duracao - fim) / cenas);
@@ -55,8 +63,8 @@ export function montarPedido({ duracao, cortes, fim, segundos, frases = [], esti
     partes.push(`${ini.toFixed(1)}–${ate.toFixed(1)} s: ${papel}${cena}.`);
   });
   const texto = [
-    `Instrumental music, ${r1(duracao)} seconds, ${andamento} BPM, 4/4. Style: ${estilo}. No vocals.`,
-    compassos ? `Every section is exactly ${compassos} bars long; each section change must land on a downbeat at the exact second given.` : 'Each section change must land on a downbeat at the exact second given.',
+    `Instrumental music, exactly ${r1(duracao)} seconds total, ${andamento} BPM, 4/4. Style: ${estilo}. No vocals.`,
+    compassos ? `Every section is exactly ${compassos} ${compassos === 1 ? 'bar' : 'bars'} long; each section change must land on a downbeat at the exact second given.` : 'Each section change must land on a downbeat at the exact second given.',
     'Structure:', ...partes,
   ].join('\n');
   return { texto, bpm: andamento, duracao: r1(duracao) };
@@ -94,6 +102,26 @@ export function compararCortes(marcos, batidas, tolerancia = 0.15) {
   });
 }
 
+// Trechos "ini-fim[:efeito]" da música, colados em sequência. Efeito "noite": abafado e baixo (queda).
+const EFEITOS = { noite: 'lowpass=f=500,volume=-9dB,afade=t=in:d=0.08' };
+export function lerTrechos(texto) {
+  const trechos = String(texto ?? '').split(',').map((t) => t.trim()).filter(Boolean).map((t) => {
+    const m = /^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)(?::([a-z]+))?$/.exec(t);
+    if (!m || Number(m[2]) <= Number(m[1])) throw new Error(`Trecho inválido: "${t}" (use ini-fim, ex.: 0-10 ou 10-12:noite)`);
+    if (m[3] && !EFEITOS[m[3]]) throw new Error(`Efeito desconhecido: ${m[3]} (disponível: ${Object.keys(EFEITOS).join(', ')})`);
+    return { ini: Number(m[1]), fim: Number(m[2]), efeito: m[3] ?? null };
+  });
+  if (!trechos.length) throw new Error('Informe --trechos, ex.: "0-10,10-12:noite,18-21"');
+  return trechos;
+}
+
+export function argumentosEditar({ entrada, trechos, destino }) {
+  const partes = trechos.map((t, i) => `[0:a]atrim=${t.ini}:${t.fim},asetpts=PTS-STARTPTS${t.efeito ? ',' + EFEITOS[t.efeito] : ''}[t${i}]`);
+  const total = trechos.reduce((s, t) => s + t.fim - t.ini, 0);
+  const juntar = `${trechos.map((_, i) => `[t${i}]`).join('')}concat=n=${trechos.length}:v=0:a=1,afade=t=out:st=${Math.max(0, total - 1).toFixed(2)}:d=1[s]`;
+  return ['-v', 'error', '-i', entrada, '-filter_complex', [...partes, juntar].join(';'), '-map', '[s]', '-ar', '44100', '-n', destino];
+}
+
 function executar(bin, args) {
   const r = spawnSync(bin, args, { maxBuffer: 64 * 1024 * 1024 });
   if (r.error?.code === 'ENOENT') throw new Error(`${bin} não instalado: instale o FFmpeg (sudo apt install ffmpeg)`);
@@ -111,6 +139,15 @@ function lerVideo(raiz, projeto, video) {
 export function pedido({ projeto, video, estilo, bpm, raiz = RAIZ }) {
   const meta = lerVideo(raiz, projeto, video);
   return { ...montarPedido({ ...cortesDoMeta(meta), frases: meta.frases ?? [], estilo, bpm }), ...cortesDoMeta(meta) };
+}
+
+export function editar({ projeto, musica, trechos, raiz = RAIZ, rodar = executar }) {
+  const pecas = pastaPecas(raiz, projeto), arq = acharPeca(pecas, musica), lista = lerTrechos(trechos);
+  const base = `${baseDe(arq.nome)}-editada`, v = proximaVersao(pecas, base), nome = `${base}-v${v}.wav`;
+  const r = rodar('ffmpeg', argumentosEditar({ entrada: arq.caminho, trechos: lista, destino: join(pecas, nome) }));
+  if (r.status !== 0 || !existsSync(join(pecas, nome))) throw new Error(`O FFmpeg falhou ao editar: ${String(r.stderr ?? '').trim().slice(-400)}`);
+  writeFileSync(join(pecas, `${base}-v${v}.json`), JSON.stringify({ arquivo: nome, versao: v, pai: arq.nome, operacao: 'trilha-editar', trechos: lista, custo: 0, quando: new Date().toISOString() }, null, 2) + '\n', { flag: 'wx' });
+  return { arquivo: nome, duracao: r1(lista.reduce((s, t) => s + t.fim - t.ini, 0)) };
 }
 
 export function conferir({ projeto, video, musica, raiz = RAIZ, rodar = executar }) {
@@ -137,6 +174,9 @@ if (ehPrincipal(import.meta)) {
       for (const c of comparacao) console.log(`Corte em ${c.corte} s: ${c.ok ? 'na batida' : c.diferenca == null ? 'sem batida por perto' : `batida ${c.diferenca > 0 ? 'atrasada' : 'adiantada'} ${Math.abs(c.diferenca)} s`}`);
       const certos = comparacao.filter((c) => c.ok).length;
       console.log(`${certos} de ${comparacao.length} cortes na batida.`);
-    } else throw new Error('Use: trilha.mjs pedido|conferir <projeto> <video> [musica]');
+    } else if (acao === 'editar') {
+      const r = editar({ projeto, musica: video, trechos: op.trechos });
+      console.log(`Gerado: projetos/${projeto}/pecas/${r.arquivo} (${r.duracao} s)`);
+    } else throw new Error('Use: trilha.mjs pedido|conferir <projeto> <video> [musica] ou trilha.mjs editar <projeto> <musica> --trechos "..."');
   } catch (e) { console.error('Erro: ' + e.message); process.exitCode = 1; }
 }

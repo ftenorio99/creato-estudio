@@ -1,0 +1,14 @@
+{
+  "nome": "kairo",
+  "o_que_e": "Agenda e tarefas num lugar só (PWA, um usuário).",
+  "repositorio": "ftenorio99/kairo",
+  "design": "docs/design.md (folha de dados técnica: branco, #121212, fios de 1 px)",
+  "cores": {
+    "suave": "#fbdde2",
+    "media": "#f08a9f",
+    "marca": "#9f1239"
+  },
+  "tema": "claro",
+  "simbolo": "ampulheta",
+  "pasta_de_trabalho": "projetos/blackbox-kairo"
+}
