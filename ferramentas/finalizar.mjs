@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Finaliza um vídeo de saida/: junta narração e música (das peças), acerta o volume e grava uma versão nova. Usa o FFmpeg do PC, sem custo.
+// Com narração e música juntas, a música abaixa sozinha enquanto a voz fala (sidechain).
 // Uso: node ferramentas/finalizar.mjs <projeto> <video-em-saida> [--narracao narracao-v1.wav] [--musica trilha-v1.mp3] [--volume-musica 0.2] [--atraso 0.4]
 import { spawnSync } from 'node:child_process';
 import { existsSync, writeFileSync } from 'node:fs';
@@ -27,12 +28,14 @@ export function argumentos({ video, narracao, musica, duracao, volumeMusica = na
   let n = 1;
   if (narracao) {
     args.push('-i', narracao);
-    filtros.push(`[${n}:a]adelay=${Math.round(atraso * 1000)}:all=1,apad[voz]`); mix.push('[voz]'); n++;
+    // Com música, a voz também vira "chave" do abafador: a trilha baixa só enquanto alguém fala.
+    filtros.push(`[${n}:a]adelay=${Math.round(atraso * 1000)}:all=1,apad${musica ? ',asplit=2[voz][chave]' : '[voz]'}`); mix.push('[voz]'); n++;
   }
   if (musica) {
     // A música repete até cobrir o vídeo, fica baixa e some no último segundo.
     args.push('-stream_loop', '-1', '-i', musica);
-    filtros.push(`[${n}:a]volume=${volumeMusica},afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, duracao - 1).toFixed(2)}:d=1[trilha]`); mix.push('[trilha]'); n++;
+    filtros.push(`[${n}:a]volume=${volumeMusica},afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, duracao - 1).toFixed(2)}:d=1[${narracao ? 'cheia' : 'trilha'}]`); mix.push('[trilha]'); n++;
+    if (narracao) filtros.push('[cheia][chave]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[trilha]');
   }
   // atrim corta o áudio no fim do vídeo; o volume final fica no padrão das redes (-16 LUFS).
   const base = `${mix.join('')}${mix.length > 1 ? `amix=inputs=${mix.length}:duration=longest:normalize=0,` : ''}atrim=0:${duracao.toFixed(3)}`;
@@ -59,12 +62,13 @@ export function lerLufs(texto) {
 export function finalizar({ projeto, video, narracao, musica, volumeMusica = narracao ? 0.2 : 1, atraso = 0.4, raiz = RAIZ, rodar = executar }) {
   if (!narracao && !musica) throw new Error('Informe --narracao, --musica ou as duas');
   if (!(volumeMusica > 0 && volumeMusica <= 1)) throw new Error('--volume-musica deve ficar entre 0 e 1');
-  if (!(atraso >= 0 && atraso <= 5)) throw new Error('--atraso deve ficar entre 0 e 5 segundos');
+  if (!(atraso >= 0)) throw new Error('--atraso deve ser 0 ou mais segundos');
   const pecas = pastaPecas(raiz, projeto);
   const saida = join(raiz, 'projetos', validarNome(projeto, 'Nome de projeto'), 'saida');
   const origem = acharPeca(saida, video?.replace(/^saida\//, ''));
   const voz = narracao ? acharPeca(pecas, narracao) : null, trilha = musica ? acharPeca(pecas, musica) : null;
   const duracao = duracaoDe(origem.caminho, rodar);
+  if (atraso >= duracao) throw new Error(`--atraso (${atraso} s) passa do fim do vídeo (${duracao.toFixed(1)} s)`);
   const aviso = voz && duracaoDe(voz.caminho, rodar) + atraso > duracao ? 'A narração é mais longa que o vídeo e foi cortada no fim: aumente --segundos no vídeo ou encurte o texto.' : null;
   const base = `${baseDe(origem.nome)}-final`, v = proximaVersao(saida, base), arquivo = `${base}-v${v}.mp4`, destino = join(saida, arquivo);
   const entrada = { video: origem.caminho, narracao: voz?.caminho, musica: trilha?.caminho, duracao, volumeMusica, atraso, destino };

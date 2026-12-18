@@ -9,7 +9,7 @@ Resumo para quem continua o trabalho, no Claude Code do PC ou na nuvem. O histó
 | Imagem | `imagem-gerar` (Seedream), `imagem-editar` (Nano Banana 2.1), `angulos`, `recortar-fundo`, `formatos`, `titulo` | gerar e editar com chave real no PC; ângulos só pelo Higgsfield (ver abaixo) |
 | Clipe pago | `video-clipe` (Wan 3.0), `efeitos` (108 efeitos em `config/efeitos.json`) | rascunho 480P com chave real no PC (40 créditos Kie por 5 s) |
 | Vídeo por código | `video-promo` (com `--preco`, `--animatic --movimentos`), `video-explicativo`, `video-produto3d`, `filme` | promo, explicativo e 3D no PC; `filme` no PC (opsonia, 18/12) e na nuvem |
-| Som | `narrar` (Piper), `trilha` (pedido, conferir, analisar, editar), `finalizar` (-16 LUFS) | só na nuvem |
+| Som | `narrar` (Piper), `trilha` (pedido, conferir, analisar, editar), `finalizar` (-16 LUFS; música abaixa sob a voz) | só na nuvem |
 | Crítica | `quadros`, `detectar` (Impeccable) | na nuvem |
 | Clientes | `clientes/<cliente>/projetos/<projeto>/` com linha editorial rígida | Blackbox Inovação: kairo, skopia e opsonia |
 
@@ -32,7 +32,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - **GSAP na checagem**: o HyperFrames barra `transform` no CSS de um elemento que o GSAP anima; ponha o estado inicial com `tl.set` no tempo 0. Um `fromTo` que começa depois do 0 aplica o estado inicial já no quadro 0: use `immediateRender: false`.
 
 ## Pendências
-- Rodar no PC: `trilha`, `finalizar` e `narrar` (o Piper rodou lá em 18/12 com a voz pt_BR-faber-medium). `filme` e `quadros` já rodaram no PC.
+- Rodar no PC: `trilha`, `finalizar` e `narrar` (o Piper rodou lá em 18/12 com a voz pt_BR-faber-medium, mas não soou natural; voz padrão agora é a Helena do ElevenLabs, ver docs/narracao.md). `filme` e `quadros` já rodaram no PC.
 - Opsonia: o Fernando revisar a linha editorial (slogan "Da nota fiscal ao preço certo.") e o filme; depois, trilha (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
 - Escolher o provedor depois do Higgsfield.
