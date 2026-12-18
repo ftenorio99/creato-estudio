@@ -26,7 +26,7 @@ export function opcaoDaTarefa(config, tarefa, nome) {
   const cfg = config.tarefas[tarefa];
   if (nome === 'kie') return { modelo: cfg?.ids?.kie, entrada: cfg?.entrada ?? {}, preco: cfg?.preco_estimado };
   const b = cfg?.[nome], usd = config.provedores?.[nome]?.usd_por_credito;
-  return { modelo: b?.id, entrada: b?.entrada ?? {}, preco: b && usd ? b.creditos_estimados * usd : undefined };
+  return { modelo: b?.id, entrada: b?.entrada ?? {}, preco: b && usd ? b.creditos_estimados * usd : undefined, minimo: b?.minimo_unidades ?? 0, bloco: b };
 }
 
 // Traduz o pedido das ferramentas para os nomes de parâmetro de cada provedor.
@@ -39,6 +39,9 @@ export function entradaPara(nome, tipo, p) {
       ? { prompt: p.prompt, start_image: p.inicio, ...(p.fim ? { end_image: p.fim } : {}), aspect_ratio: p.formato === 'adaptive' ? 'auto' : p.formato, duration: p.segundos }
       : { prompt: p.prompt, first_frame_url: p.inicio, ...(p.fim ? { last_frame_url: p.fim } : {}), aspect_ratio: p.formato, duration: p.segundos };
   }
+  // Fala e música só existem no Higgsfield; no Kie a tarefa já é recusada antes, por não ter modelo.
+  if (tipo === 'fala') return { prompt: p.texto, voice_id: p.voz };
+  if (tipo === 'musica') return { prompt: p.prompt, duration: p.segundos };
   throw new Error(`Tipo de pedido desconhecido: ${tipo}`);
 }
 
@@ -46,7 +49,8 @@ export function entradaPara(nome, tipo, p) {
 export function prepararPago({ raiz, tarefa, n, confirmado, agora, unidades = 1, provedor = nomeDoProvedor(raiz) }) {
   if (!(Number.isInteger(n) && n >= 1 && n <= 8)) throw new Error('--n deve ser um número de 1 a 8');
   const config = lerConfig(raiz);
-  const { modelo, entrada, preco } = opcaoDaTarefa(config, tarefa, provedor);
+  const { modelo, entrada, preco, minimo = 0 } = opcaoDaTarefa(config, tarefa, provedor);
+  unidades = Math.max(unidades, minimo);
   if (!modelo || typeof preco !== 'number') throw new Error(`A tarefa "${tarefa}" não tem modelo do ${rotulo(provedor)} confirmado em config/modelos.json`);
   // Regra do estúdio: checar o gasto antes de toda chamada paga.
   const estimativa = dolar(preco * unidades * n);

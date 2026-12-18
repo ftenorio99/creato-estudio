@@ -162,6 +162,39 @@
         "creditos_estimados": 1.5,
         "obs": "Seedream 5.5 em 2k (1,5 crédito, estimativa da CLI em 18/12/2026). O Seedream 4.5 da CLI (seedream_v4_5) não informa a resolução de saída."
       }
+    },
+    "narracao": {
+      "modelo": "ElevenLabs (Text to Speech V2)",
+      "unidade": "caractere",
+      "higgsfield": {
+        "id": "text2speech_v2",
+        "entrada": {
+          "variant": "elevenlabs",
+          "voice_type": "preset"
+        },
+        "creditos_estimados": 0.003,
+        "minimo_unidades": 50,
+        "vozes": {
+          "helena": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd",
+          "livia": "984ddbed-83d3-5388-84ce-02fe6c24befa",
+          "andre": "f1e8226e-2248-4d5f-b43c-0a79e9949dbf"
+        },
+        "obs": "Estimativa da CLI em 18/12/2026: 0,003 crédito por caractere, mínimo de 0,15 (até 50 caracteres). Até 5000 caracteres. Helena escolhida pelo Fernando em 18/12/2026; a lista completa sai de higgsfield voices list."
+      },
+      "obs": "Só no Higgsfield. A narração grátis e local continua no Piper (narrar sem --voz de catálogo)."
+    },
+    "trilha": {
+      "modelo": "ElevenLabs Music v2.5",
+      "unidade": "segundo",
+      "higgsfield": {
+        "id": "elevenlabs_music_v2_5",
+        "entrada": {
+          "force_instrumental": true
+        },
+        "creditos_estimados": 0.1454,
+        "obs": "Por segundo de música: estimativa da CLI em 18/12/2026 (10 s = 1,46; 15 s = 2,18; 60 s = 8,72). Uma trilha real de 22 s custou 3,2 créditos."
+      },
+      "obs": "Só no Higgsfield. Instrumental; o pedido sai do trilha pedido, preso aos cortes do vídeo."
     }
   }
 }
