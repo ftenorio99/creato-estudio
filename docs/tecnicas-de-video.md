@@ -75,6 +75,12 @@ Primeiro lote real, em 17/12/2026 (pelo Higgsfield, foto do tênis na praia):
 - **Giro:** girou, mas o tênis saiu do chão e flutuou. O prompt agora manda a sola ficar no chão.
 - **Faixa de luz:** não apareceu faixa nenhuma; o modelo escureceu a cena e aproximou a câmera. Esse efeito precisa de foto com fundo escuro ou de estúdio.
 
+Segundo lote, com os prompts corrigidos:
+
+- **Close** e **contrapicado:** agora mudam de verdade o enquadramento. Pedir mudança grande resolveu.
+- **Giro:** a sola ficou no chão, mas no meio da volta apareceu um "fantasma" translúcido por um instante. Conferir os quadros antes de usar.
+- **Transição com dois quadros** (foto original até o ângulo três quartos): chegou exatamente no último quadro, com movimento suave. É o jeito mais confiável de controlar onde o clipe termina: gerar o ângulo antes (barato) e passar em `--ate`.
+
 ## 9. Efeitos que saem melhor em código
 
 Alguns efeitos populares não precisam de IA: colagem com vários quadros, cópias do sujeito recortado deslizando em camadas, janelas de interface, linhas de rastreio, partículas e fragmentos. Saem de graça no HyperFrames com o recorte do `recortar-fundo`, e sem defeitos de geração. São candidatos a novos modelos de cena.
