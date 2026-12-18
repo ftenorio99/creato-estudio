@@ -1,0 +1,11 @@
+{
+  "app": "skopia",
+  "titulo": "O painel de mesa",
+  "formato": "16:9",
+  "duracao": 15,
+  "fontes": ["Archivo.ttf", "AHNext.ttf", "AHMono.ttf"],
+  "arquivos": {},
+  "cortes": [2, 4, 6, 8, 10],
+  "fim": 12,
+  "trilha": "ElevenLabs Music v2.5 com bateria marcada; editada com: trilha editar ... --trechos \"0-10,10-12:noite,18-21\"."
+}

@@ -1,0 +1,15 @@
+{
+  "nome": "Blackbox Inovação",
+  "slug": "blackbox-inovacao",
+  "sobre": "Família de apps (kairo, skopia e outros). Cada app da família é um projeto: nome grego em caixa baixa, um símbolo e uma cor por app.",
+  "marcas": "github.com/ftenorio99/marcas (fonte da verdade; aqui ficam só as cópias que os filmes usam)",
+  "fontes": {
+    "texto": "Archivo",
+    "mono": "JetBrains Mono",
+    "observacao": "O skopia usa Atkinson Hyperlegible Next e Mono dentro do app; a marca dele continua em Archivo."
+  },
+  "projetos": [
+    "kairo",
+    "skopia"
+  ]
+}

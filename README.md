@@ -10,6 +10,7 @@ Fases 0 a 4: controle de custos, ferramentas de imagem (gerar, editar, recortar 
 - Plano: [docs/plano.md](docs/plano.md)
 - Regras do agente: [AGENTS.md](AGENTS.md)
 - Identidade visual: [marca/](marca/) e [docs/linha-editorial.md](docs/linha-editorial.md)
+- Clientes e projetos (identidade, linha editorial e filmes aprovados): [clientes/](clientes/LEIAME.md)
 
 ## Primeiros passos
 ```bash

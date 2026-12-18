@@ -1,0 +1,14 @@
+{
+  "nome": "skopia",
+  "o_que_e": "Painel de mesa num celular deitado em paisagem: informação de relance (σκοπιά, mirante).",
+  "repositorio": "ftenorio99/skopia",
+  "design": "docs/design.md (Cabine: escuro por padrão, destaque verde #00c66d só em estado ativo)",
+  "cores": {
+    "suave": "#cfeff1",
+    "media": "#5cc6cf",
+    "marca": "#0f5f6b"
+  },
+  "tema": "escuro",
+  "simbolo": "painel com gráfico",
+  "pasta_de_trabalho": "projetos/blackbox-skopia"
+}

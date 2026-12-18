@@ -1,0 +1,264 @@
+<!doctype html>
+<!-- skopia: um dia no painel de mesa, em 15 s. Visual "Cabine" do skopia (docs/design.md), tema escuro. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "AH Next"; src: url("assets/fonts/AHNext.ttf") format("truetype"); font-weight: 200 800; }
+      @font-face { font-family: "Archivo"; src: url("assets/fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; }
+      @font-face { font-family: "AH Mono"; src: url("assets/fonts/AHMono.ttf") format("truetype"); font-weight: 200 800; }
+      :root { --bg: #010101; --fg: #eeeeee; --card: #070707; --muted: #161616; --muted-fg: #868686; --accent: #00c66d; --border: #2e2e2e;
+        --sans: "AH Next", sans-serif; --mono: "AH Mono", monospace; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1920px; height: 1080px; background: radial-gradient(ellipse 70% 60% at 65% 55%, #0d0f0e 0%, #010101 70%); color: var(--fg); font-family: var(--sans); }
+
+      #esq { position: absolute; left: 130px; top: 300px; width: 500px; }
+      #indice { font-family: var(--mono); font-size: 28px; color: var(--muted-fg); letter-spacing: 0.06em; height: 40px; position: relative; }
+      .idx { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; }
+      .idx b { color: var(--fg); font-weight: 700; }
+      #fio-esq { height: 2px; background: var(--border); margin-top: 26px; transform-origin: left center; }
+      #legendas { position: relative; height: 240px; margin-top: 36px; }
+      .legenda { position: absolute; left: 0; top: 0; font-size: 70px; font-weight: 700; line-height: 1.06; letter-spacing: -0.015em; opacity: 0; }
+
+      #aparelho { position: absolute; left: 680px; top: 215px; width: 1140px; height: 659px; border-radius: 58px; background: #1b1b1b; padding: 20px; box-shadow: 0 0 0 2px #2a2a2a inset; }
+      #tela { position: relative; width: 1100px; height: 619px; border-radius: 40px; overflow: hidden; background: var(--bg); }
+      #faixa { position: absolute; left: 0; top: 0; width: 5500px; height: 619px; display: flex; }
+      .painel { width: 1100px; height: 619px; flex: none; position: relative; padding: 52px 60px; }
+      .rot { font-family: var(--mono); font-size: 24px; color: var(--muted-fg); letter-spacing: 0.08em; }
+      #pontos { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; gap: 14px; z-index: 3; }
+      .ponto { width: 12px; height: 12px; border-radius: 6px; background: var(--border); }
+      #ativo { position: absolute; left: -6px; top: 0; width: 24px; height: 12px; border-radius: 6px; background: var(--accent); }
+
+      /* Hoje */
+      #p1 .hora { font-family: var(--mono); font-weight: 700; font-size: 168px; line-height: 1; letter-spacing: -0.03em; margin-top: 90px; }
+      #p1 .dia { font-family: var(--mono); font-size: 30px; color: var(--muted-fg); margin-top: 22px; letter-spacing: 0.06em; }
+      #p1 .lado { position: absolute; left: 670px; top: 70px; width: 390px; }
+      #p1 .bloco { padding: 20px 0; border-bottom: 1px solid var(--border); }
+      #p1 .bloco:last-child { border-bottom: 0; }
+      #p1 .v { font-size: 40px; font-weight: 700; margin-top: 8px; }
+      #p1 .s { font-family: var(--mono); font-size: 24px; color: var(--muted-fg); margin-top: 6px; }
+
+      /* Clima */
+      #p2 .temp { font-family: var(--mono); font-size: 230px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin-top: 40px; }
+      #p2 .cond { font-size: 42px; font-weight: 700; margin-top: 10px; }
+      #p2 .mm { font-family: var(--mono); font-size: 28px; color: var(--muted-fg); margin-top: 10px; }
+      #p2 svg.icone { position: absolute; right: 90px; top: 70px; width: 300px; height: 240px; }
+      #p2 .horas { position: absolute; left: 560px; right: 60px; bottom: 80px; display: flex; justify-content: space-between; }
+      #p2 .h { text-align: center; font-family: var(--mono); font-size: 26px; color: var(--muted-fg); }
+      #p2 .h b { display: block; color: var(--fg); font-size: 34px; margin-top: 8px; }
+
+      /* Tarefas */
+      #p3 h3 { font-size: 50px; font-weight: 700; }
+      #p3 .filtros { position: absolute; right: 60px; top: 56px; display: flex; gap: 12px; }
+      #p3 .f { font-family: var(--mono); font-size: 24px; padding: 10px 20px; border: 1px solid var(--border); border-radius: 14px; color: var(--muted-fg); }
+      #p3 .f.on { border-color: var(--accent); color: var(--fg); }
+      #p3 .lista { margin-top: 40px; }
+      .tar { height: 112px; display: flex; align-items: center; gap: 30px; border-top: 1px solid var(--border); position: relative; }
+      .caixa { width: 52px; height: 52px; border-radius: 26px; border: 3px solid var(--muted-fg); position: relative; flex: none; }
+      .caixa .cheio { position: absolute; inset: -3px; border-radius: 26px; background: var(--accent); }
+      .caixa svg { position: absolute; inset: 9px; width: 28px; height: 28px; }
+      .caixa svg path { stroke-dasharray: 34; stroke-dashoffset: 34; }
+      .onda { position: absolute; left: 26px; top: 56px; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 80px; background: var(--accent); opacity: 0; }
+      .tar .t { font-size: 40px; font-weight: 650; position: relative; display: inline-block; }
+      .tar .risco { position: absolute; left: -4px; right: -4px; top: 54%; height: 3px; background: var(--muted-fg); transform-origin: left center; }
+      .tar .m { font-family: var(--mono); font-size: 24px; color: var(--muted-fg); margin-top: 4px; }
+      .tar .fonte { margin-left: auto; font-family: var(--mono); font-size: 22px; color: var(--muted-fg); }
+
+      /* Foco */
+      #p4 svg.anel { position: absolute; left: 70px; top: 60px; width: 460px; height: 460px; }
+      #p4 .tempo { position: absolute; left: 70px; top: 60px; width: 460px; height: 460px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #p4 .tempo .n { font-family: var(--mono); font-size: 110px; font-weight: 700; letter-spacing: -0.03em; }
+      #p4 .lado { position: absolute; left: 620px; top: 140px; }
+      #p4 .lado .v { font-size: 54px; font-weight: 700; margin-top: 12px; }
+      #p4 .lado .s { font-family: var(--mono); font-size: 26px; color: var(--muted-fg); margin-top: 10px; }
+      #p4 .botoes { display: flex; gap: 16px; margin-top: 44px; }
+      #p4 .b { font-size: 30px; font-weight: 700; padding: 18px 34px; border-radius: 14px; background: var(--muted); }
+      #p4 .b.pri { background: var(--fg); color: var(--bg); }
+
+      /* Música */
+      #p5 .capa { position: absolute; left: 60px; top: 60px; width: 440px; height: 440px; border-radius: 14px; overflow: hidden; background: linear-gradient(140deg, #0f5a35 0%, #06231a 55%, #010101 100%); }
+      #p5 .capa i { position: absolute; border-radius: 50%; border: 2px solid rgba(0, 198, 109, 0.55); }
+      #p5 .info { position: absolute; left: 570px; top: 96px; right: 60px; }
+      #p5 .titulo { font-size: 58px; font-weight: 700; margin-top: 14px; }
+      #p5 .artista { font-size: 34px; color: var(--muted-fg); margin-top: 8px; }
+      #p5 .barra { height: 8px; background: var(--muted); border-radius: 4px; margin-top: 56px; position: relative; overflow: hidden; }
+      #p5 .barra span { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--accent); transform-origin: left center; }
+      #p5 .tempos { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 24px; color: var(--muted-fg); margin-top: 12px; }
+      #p5 .ctrl { display: flex; gap: 60px; align-items: center; margin-top: 30px; }
+
+      /* Noturno */
+      #noite { position: absolute; inset: 0; background: #010101; z-index: 5; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #noite .hora { font-family: var(--mono); font-size: 240px; font-weight: 600; color: #6e6e6e; letter-spacing: -0.03em; line-height: 1; }
+      #noite .s { font-family: var(--mono); font-size: 28px; color: #646464; margin-top: 26px; }
+
+      #final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #simbolo { width: 250px; height: 250px; overflow: visible; }
+      #marca { font-family: "Archivo", sans-serif; font-stretch: 100%; font-size: 170px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-top: 10px; opacity: 0; color: #f2f2ee; }
+      #grego { font-family: var(--mono); font-size: 30px; color: var(--muted-fg); margin-top: 20px; letter-spacing: 0.06em; opacity: 0; }
+      #fio-fim { width: 560px; height: 2px; background: var(--border); margin-top: 28px; }
+      #slogan { font-size: 40px; font-weight: 600; margin-top: 28px; opacity: 0; }
+      #slogan em { font-style: normal; color: #5cc6cf; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+      <div id="esq">
+        <div id="indice">
+          <span class="idx" id="i1"><b>01</b> / 05 · HOJE</span>
+          <span class="idx" id="i2"><b>02</b> / 05 · CLIMA</span>
+          <span class="idx" id="i3"><b>03</b> / 05 · TAREFAS</span>
+          <span class="idx" id="i4"><b>04</b> / 05 · FOCO</span>
+          <span class="idx" id="i5"><b>05</b> / 05 · MÚSICA</span>
+          <span class="idx" id="i6">MODO NOTURNO</span>
+        </div>
+        <div id="fio-esq"></div>
+        <div id="legendas">
+          <div class="legenda" id="c1">Seu dia,<br />de relance.</div>
+          <div class="legenda" id="c2">O tempo<br />lá fora.</div>
+          <div class="legenda" id="c3">Um toque<br />e está feito.</div>
+          <div class="legenda" id="c4">Foco, sem<br />distração.</div>
+          <div class="legenda" id="c5">A trilha<br />do trabalho.</div>
+          <div class="legenda" id="c6">À noite,<br />só a hora.</div>
+        </div>
+      </div>
+
+      <div id="aparelho">
+        <div id="tela">
+          <div id="faixa">
+            <div class="painel" id="p1">
+              <div class="hora">07:12</div>
+              <div class="dia">QUINTA · 18 DEZ</div>
+              <div class="lado">
+                <div class="bloco"><div class="rot">CLIMA</div><div class="v">18° · Nublado</div></div>
+                <div class="bloco"><div class="rot">PRÓXIMO</div><div class="v">09:30 Reunião</div><div class="s">em 2 h 18 · kairo</div></div>
+                <div class="bloco"><div class="rot">TAREFAS</div><div class="v">3 para hoje</div></div>
+              </div>
+            </div>
+            <div class="painel" id="p2">
+              <div class="rot">CLIMA · AGORA</div>
+              <div class="temp">18°</div>
+              <div class="cond">Parcialmente nublado</div>
+              <div class="mm">MÁX 24° · MÍN 15°</div>
+              <svg class="icone" viewBox="0 0 300 240"><circle id="sol" cx="190" cy="90" r="56" fill="none" stroke="#eeeeee" stroke-width="10"/><path id="nuvem" d="M70 200 Q30 200 30 165 Q30 130 70 128 Q80 88 125 88 Q165 88 178 125 Q222 122 230 160 Q236 200 195 200 Z" fill="#010101" stroke="#eeeeee" stroke-width="10" stroke-linejoin="round"/></svg>
+              <div class="horas">
+                <div class="h">09h<b>19°</b></div><div class="h">12h<b>23°</b></div><div class="h">15h<b>24°</b></div><div class="h">18h<b>21°</b></div><div class="h">21h<b>17°</b></div>
+              </div>
+            </div>
+            <div class="painel" id="p3">
+              <h3>Tarefas</h3>
+              <div class="filtros"><span class="f on">Próximas</span><span class="f">Sem data</span><span class="f">Feitas</span></div>
+              <div class="lista">
+                <div class="tar" id="t1"><span class="onda"></span><span class="caixa"><span class="cheio"></span><svg viewBox="0 0 28 28"><path d="M5 14.5l6 6L23 8" fill="none" stroke="#010101" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><span class="t">Treino de pernas<span class="risco"></span></span><div class="m">HOJE · 08:00</div></div><span class="fonte">kairo</span></div>
+                <div class="tar"><span class="caixa"></span><div><span class="t">Enviar relatório</span><div class="m">HOJE · 17:00 · ALTA</div></div><span class="fonte">kairo</span></div>
+                <div class="tar"><span class="caixa"></span><div><span class="t">Ler 20 páginas</span><div class="m">HOJE · 21:00</div></div><span class="fonte">kairo</span></div>
+              </div>
+            </div>
+            <div class="painel" id="p4">
+              <svg class="anel" viewBox="0 0 460 460"><circle cx="230" cy="230" r="200" fill="none" stroke="#161616" stroke-width="22"/><circle id="arco" cx="230" cy="230" r="200" fill="none" stroke="#00c66d" stroke-width="22" stroke-linecap="round" stroke-dasharray="1256.6" stroke-dashoffset="0" transform="rotate(-90 230 230)"/></svg>
+              <div class="tempo"><div class="rot">FOCO</div><div class="n" id="pomo">25:00</div></div>
+              <div class="lado">
+                <div class="rot">POMODORO · 1 DE 4</div>
+                <div class="v">Relatório trimestral</div>
+                <div class="s">Pausa curta depois · 5 min</div>
+                <div class="botoes"><span class="b pri">Pausar</span><span class="b">Pular</span></div>
+              </div>
+            </div>
+            <div class="painel" id="p5">
+              <div class="capa"><i style="left:120px;top:120px;width:200px;height:200px"></i><i style="left:70px;top:70px;width:300px;height:300px;opacity:.6"></i><i style="left:20px;top:20px;width:400px;height:400px;opacity:.3"></i></div>
+              <div class="info">
+                <div class="rot">TOCANDO AGORA</div>
+                <div class="titulo">Horizonte Calmo</div>
+                <div class="artista">Trio Mirante</div>
+                <div class="barra"><span id="prog"></span></div>
+                <div class="tempos"><span id="t-ini">1:12</span><span>3:48</span></div>
+                <div class="ctrl">
+                  <svg width="48" height="48" viewBox="0 0 48 48"><path d="M40 8 L16 24 L40 40 Z M10 8 V40" fill="#eeeeee" stroke="#eeeeee" stroke-width="5" stroke-linejoin="round"/></svg>
+                  <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#eeeeee"/><rect x="33" y="30" width="10" height="36" rx="3" fill="#010101"/><rect x="53" y="30" width="10" height="36" rx="3" fill="#010101"/></svg>
+                  <svg width="48" height="48" viewBox="0 0 48 48"><path d="M8 8 L32 24 L8 40 Z M38 8 V40" fill="#eeeeee" stroke="#eeeeee" stroke-width="5" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="pontos"><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span id="ativo"></span></div>
+          <div id="noite"><div class="hora">23:40</div><div class="s">17° · AMANHÃ 08:00 TREINO</div></div>
+        </div>
+      </div>
+
+      <div id="final">
+        <svg id="simbolo" viewBox="0 0 24 24"><rect id="s-moldura" x="2" y="5" width="20" height="14" rx="2.4" fill="#5CC6CF" opacity=".5"/><rect class="s-bloco" x="4" y="7" width="9" height="10" rx="1.6" fill="#5CC6CF"/><rect class="s-bloco" x="14.5" y="7" width="5.5" height="4.2" rx="1.4" fill="#5CC6CF"/><rect class="s-bloco" x="14.5" y="12.8" width="5.5" height="4.2" rx="1.4" fill="#5CC6CF"/><path id="s-linha" d="M5.8 14.2 L7.8 11.6 L9.6 13 L11.4 9.8" fill="none" stroke="#CFEFF1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10" stroke-dashoffset="10"/></svg>
+        <div id="marca">skopia</div>
+        <div id="grego">σκοπιά · MIRANTE</div>
+        <div id="fio-fim"></div>
+        <div id="slogan">Seu painel de mesa. <em>Tudo de relance.</em></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const dois = (n) => String(n).padStart(2, "0");
+      const TROCAS = [2, 4, 6, 8]; // viradas de painel, no tempo forte da música
+
+      // estado inicial: o quadro 0 já mostra o painel Hoje
+      tl.set(["#i1", "#c1"], { opacity: 1 }, 0);
+      tl.fromTo("#fio-esq", { scaleX: 0.3 }, { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 0);
+      tl.fromTo("#aparelho", { scale: 0.96 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0);
+      tl.set(".cheio", { scale: 0 }, 0);
+      tl.set(".risco", { scaleX: 0 }, 0);
+      tl.set("#prog", { scaleX: 0.32 }, 0);
+
+      const trocar = (de, para, t) => {
+        tl.to([`#i${de}`, `#c${de}`], { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, t - 0.25);
+        tl.fromTo([`#i${para}`, `#c${para}`], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.05 }, t);
+      };
+      TROCAS.forEach((t, i) => {
+        tl.to("#faixa", { x: -1100 * (i + 1), duration: 0.55, ease: "power3.inOut" }, t - 0.3);
+        tl.to("#ativo", { x: 26 * (i + 1), duration: 0.4, ease: "power3.inOut" }, t - 0.2);
+        trocar(i + 1, i + 2, t);
+      });
+
+      // clima: a nuvem passa devagar
+      tl.fromTo("#nuvem", { x: -14 }, { x: 10, duration: 2, ease: "none" }, 2);
+
+      // tarefas: um toque conclui
+      tl.fromTo("#t1 .onda", { scale: 0.2, opacity: 0.45 }, { scale: 1, opacity: 0, duration: 0.55, ease: "power2.out" }, 5.0);
+      tl.to("#t1 .cheio", { scale: 1, duration: 0.22, ease: "back.out(2)" }, 5.0);
+      tl.to("#t1 svg path", { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, 5.1);
+      tl.to("#t1 .risco", { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 5.15);
+      tl.to("#t1 .t, #t1 .m", { color: "#868686", duration: 0.3 }, 5.15);
+
+      // foco: o anel corre
+      const pomo = { s: 25 * 60 };
+      tl.to(pomo, { s: 25 * 60 - 12, duration: 1.9, ease: "none", onUpdate: () => { const s = Math.round(pomo.s); $("#pomo").textContent = `${dois(Math.floor(s / 60))}:${dois(s % 60)}`; } }, 6.05);
+      tl.fromTo("#arco", { strokeDashoffset: 0 }, { strokeDashoffset: 1256.6 * 0.06, duration: 1.9, ease: "none" }, 6.05);
+
+      // música: a faixa avança
+      const mus = { s: 72 };
+      tl.to(mus, { s: 76, duration: 2, ease: "none", onUpdate: () => { const s = Math.round(mus.s); $("#t-ini").textContent = `${Math.floor(s / 60)}:${dois(s % 60)}`; } }, 8);
+      tl.to("#prog", { scaleX: 0.335, duration: 2, ease: "none" }, 8);
+
+      // modo noturno
+      tl.to("#noite", { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 9.75);
+      tl.to("#pontos", { opacity: 0, duration: 0.3 }, 9.75);
+      tl.set("#faixa", { opacity: 0 }, 10.4);
+      trocar(5, 6, 10);
+
+      // final
+      tl.to(["#esq", "#aparelho"], { opacity: 0, y: -24, duration: 0.4, ease: "power2.in", stagger: 0.05 }, 11.6);
+      tl.fromTo("#s-moldura", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 0.5, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 11.9);
+      tl.fromTo(".s-bloco", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.08 }, 12.0);
+      tl.to("#s-linha", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 12.3);
+      tl.fromTo("#marca", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 12.15);
+      tl.fromTo("#grego", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.4);
+      tl.fromTo("#fio-fim", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 12.45);
+      tl.fromTo("#slogan", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 12.6);
+      tl.to({}, { duration: 0.01 }, 14.99);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
