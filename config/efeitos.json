@@ -657,6 +657,13 @@
       "descricao": "Zoom contínuo por versões repetidas da mesma cena.",
       "segundos": 6,
       "prompt": "Infinite zoom: the camera zooms continuously into {{sujeito}}, finding inside it a smaller version of the same scene, again and again, seamless. No cuts. {{sujeito}} keeps its exact appearance, shape, colors and details throughout. No text, no logos, no watermarks, no extra people."
+    },
+    "acender": {
+      "descricao": "Produto que tem luz (abajur, luminária, vela, tela) liga sozinho: começa apagado, termina aceso. Testado com abajur em 17/12.",
+      "segundos": 5,
+      "fim": "Primeiro quadro = foto do produto apagado, feita com o imagem-editar a partir da foto acesa (mesmo enquadramento, só a luz desligada). Último quadro = a foto acesa.",
+      "prompt": "Static locked camera, almost no movement. {{sujeito}} stands switched off in a dim room. After one second it switches on: the light brightens smoothly from inside over about one second to a warm glow, and the light spreads across the nearby surfaces. Hold the lit scene for the last two seconds. The product keeps its exact shape, colors and position. No flicker, no camera shake, no people, no text, no logos, no extra objects.",
+      "categoria": "produto"
     }
   },
   "categorias": {

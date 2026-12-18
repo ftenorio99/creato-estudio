@@ -1,6 +1,6 @@
 {
   "_sobre": "Catálogo de ângulos para o imagem-editar: uma foto vira várias tomadas do mesmo momento. Prompt em cinco blocos (trava da referência, câmera, luz, acabamento, evitar), estrutura vista no guia '20 ângulos de câmera' da Human Academy; textos escritos por nós e pensados para produto. {{sujeito}} vem do --sujeito (curto, em inglês).",
-  "trava": "REFERENCE LOCK: Use the attached image as the exact base scene. Keep {{sujeito}} identical: same shape, proportions, materials, colors, textures, stitching, labels and every small detail. Keep the same surface, background elements, props, time of day, light direction and quality, and color grade. This is the same photo session at the same moment, photographed from a different camera position. Only the camera position, distance, lens and framing change, and the new framing must be clearly different from the base image.",
+  "trava": "REFERENCE LOCK: Use the attached image as the exact base scene. Keep {{sujeito}} identical: same shape, proportions, materials, colors, textures, labels and every small detail. Keep the same surface, background elements, props, time of day, light direction and quality, and color grade. This is the same photo session at the same moment, photographed from a different camera position. Only the camera position, distance, lens and framing change, and the new framing must be clearly different from the base image.",
   "luz": "LIGHT: Same key light direction, height and color temperature as the base image. Shadows fall in the same direction. Highlights and reflections on the product sit where the light logic of the base image puts them.",
   "acabamento": "POST: Same look as the base image: clean commercial product photography, natural contrast, real textures, no extra retouching.",
   "evitar": "AVOID: Any new text, letters, numbers, logos or watermarks. Changing the product design, color or proportions. Adding or removing objects. Inventing a different location. Wide-angle distortion unless asked, oversaturated colors, CGI look.",
@@ -11,7 +11,7 @@
     },
     "close": {
       "descricao": "Aproxima até o produto preencher o quadro, fundo bem desfocado.",
-      "camera": "CAMERA: Tight close-up, clearly closer than the base image. The camera moves in on the same axis until the front of {{sujeito}} fills about 90 percent of the frame width, cropping out most of the sky and sand. 100mm lens at f/2.8, background reduced to soft blur."
+      "camera": "CAMERA: Tight close-up, clearly closer than the base image. The camera moves in on the same axis until the front of {{sujeito}} fills about 70 to 90 percent of the frame, cropping out most of the surroundings. 100mm lens at f/2.8, background reduced to soft blur."
     },
     "macro": {
       "descricao": "Detalhe extremo de material e textura (costura, trama, acabamento).",
@@ -31,7 +31,7 @@
     },
     "contrapicado": {
       "descricao": "Câmera baixa olhando para cima: o produto parece imponente.",
-      "camera": "CAMERA: Low-angle hero shot, clearly lower than the base image. The camera sits on the ground right in front of {{sujeito}}, lens a few centimeters above the surface, tilted up about 20 degrees, so the sole edge looms large in the foreground and the horizon drops to the bottom third of the frame. 24mm lens at f/5.6. The product looks monumental against the sky."
+      "camera": "CAMERA: Low-angle hero shot, clearly lower than the base image. The camera sits on the surface right in front of {{sujeito}}, lens a few centimeters above the surface, tilted up about 20 degrees, so the base of the product looms large in the foreground and the background drops low in the frame. 24mm lens at f/5.6. The product looks monumental."
     },
     "picado": {
       "descricao": "Câmera alta a uns 45 graus olhando para baixo.",
