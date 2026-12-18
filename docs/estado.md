@@ -22,8 +22,8 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`, `mascote`
 
 ## Provedores: situação atual
 - **Kie** é o provedor das ferramentas (`config/modelos.json`). Funciona com chave real, mas em 17/12 o Fernando não conseguiu pôr mais créditos. Em 18/12 a consulta de saldo indicou chave expirada. Rodar `npm run saldo` antes de qualquer chamada paga.
-- **Higgsfield** (plano Starter do Fernando, ativo até 31/12/2026; os créditos se perdem depois) foi usado pelos conectores do Claude e do Codex. Nenhuma ferramenta do repositório chama o Higgsfield. Saldo em 18/12 após o estudo do mascote do kairo: 69,11 créditos. Gastar só com o ok do Fernando, lote por lote.
-- **Próximo provedor**: ainda não escolhido. Pesquisados: OpenRouter (preço oficial, cartão com taxa), WaveSpeed (cartão e PayPal, créditos não expiram), fal e Replicate (créditos valem 1 ano). Trocar é mexer em `config/modelos.json` e em `ferramentas/provedores/`.
+- **Higgsfield** é o provedor principal desde 18/12 (decisão do Fernando: melhor custo-benefício). Plano Starter mantido: US$ 19 por mês, 270 créditos que se renovam a cada mês e não acumulam, cerca de US$ 0,07 por crédito. Teto mensal do estúdio subiu para US$ 20 (`config/limites.json`). Usado pelos conectores do Claude e do Codex. Nenhuma ferramenta do repositório chama o Higgsfield. Saldo em 18/12 após o estudo do mascote do kairo: 69,11 créditos. Gastar só com o ok do Fernando, lote por lote.
+- **Alternativas** (se o Higgsfield deixar de valer): pesquisados OpenRouter (preço oficial, cartão com taxa), WaveSpeed (cartão e PayPal, créditos não expiram), fal e Replicate (créditos valem 1 ano). Trocar é mexer em `config/modelos.json` e em `ferramentas/provedores/`.
 
 ## O que os testes ensinaram
 - **Ângulos** (Nano Banana pelo Higgsfield): três-quartos, de cima, macro e contrapicado saem bons. O perfil pode inventar partes do produto (pernas da poltrona), e detalhes podem mudar entre ângulos (lingueta do tênis). Conferir sempre contra a foto original.
@@ -40,7 +40,6 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`, `mascote`
 - Rodar no PC: `narrar` e o `finalizar` com narração (o Piper rodou lá em 18/12 com a voz pt_BR-faber-medium, mas não soou natural; voz padrão agora é a Helena do ElevenLabs, ver docs/narracao.md). `filme`, `quadros`, `trilha` e `finalizar` só com música (opsonia, 18/12) já rodaram no PC.
 - Opsonia: o Fernando revisar a linha editorial (slogan "Lembre quanto custa sua lista.", trocado em 18/12) e os dois filmes ("Da nota à lista" e "Para onde foi o dinheiro?", este já com trilha); depois, trilha do "Da nota à lista" (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
-- Escolher o provedor depois do Higgsfield.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
 - Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1). Primeiro filme no fluxo novo feito em 18/12 ("Para onde foi o dinheiro?", opsonia). No sandbox do Claude Code a biblioteca não cabe em `~/lemo-opuscar` nem instala pacotes (o cache `~/.npm` é só leitura): usar `LEMO_OPUSCAR_HOME` numa pasta temporária; para tratamento e storyboard os pacotes não fazem falta (os quadros saem em HTML com os tokens da marca).
