@@ -57,12 +57,24 @@ Regras de uso no estúdio:
 - Telemetria: antes do primeiro uso da skill, rodar uma vez `npx impeccable telemetry off`. O detector do estúdio já roda com `DO_NOT_TRACK=1`. Mesmo desligada, a skill ainda busca um catálogo de direções visuais no site dela quando começa um design novo; por isso, no estúdio, a direção de arte vem deste documento e do `brief.md`, e o Impeccable entra só para criticar e ajustar.
 - Não usar `/impeccable live` nem a extensão de navegador em cenas: são feitos para páginas da web em execução.
 
+## Desfoque de movimento
+O HyperFrames já faz o desfoque no render; não há ferramenta nossa para isso. Ligar com `data-motion-blur="on"` no `#root` do filme, só quando algo atravessa a tela depressa. `data-motion-blur="off"` num elemento tira ele do efeito (por exemplo, texto que precisa ficar nítido).
+- Testado em 18/12/2026 no "Areia que escapa": a coluna que se recolhe aos 12 s ganhou rastro, e o mascote, que se move devagar, não mudou. O render levou 44 s contra 39 s sem o efeito.
+- Giros e zooms ficam só mais macios, sem rastro. Conferir com `quadros --cortes` antes de entregar.
+- Não usar em todo filme: movimento lento com desfoque parece imagem fora de foco.
+
 ## Biblioteca de estilos (Lemo-Opuscar)
 Quando um filme pede uma linguagem que o estúdio ainda não tem (aquarela, giz, risografia, mapa de metrô, keynote escuro, interface voando sobre a mesa…), consultar o Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar): 99 estilos, cada um com um filme de demonstração e as regras do estilo. Galeria: lemomo-ai.github.io/lemo-opuscar.
 
 - **Como usar**: pelo plugin do Claude Code no PC do Fernando (`claude plugin marketplace add lemomo-ai/lemo-opuscar` e `claude plugin install lemo-opuscar@lemolab`; a biblioteca vai para `~/lemo-opuscar`). Exige FFmpeg 7 ou mais novo (o do Ubuntu 24.04 é 6.1).
 - **Licença**: o código é MIT, mas os textos dos estilos (`STYLE.md`, guias, prompts) são CC BY-NC 4.0 com uma permissão extra para fazer filmes próprios e de cliente. Podemos ler, seguir e adaptar para um filme e entregar a versão adaptada junto dele; **não copiar esses textos para este repositório** nem redistribuí-los. Os filmes feitos com eles são nossos.
 - **No estúdio**: a `linha-editorial.md` do projeto pode nomear um estilo de referência (ex.: "Estilo de referência: Dark Tech Keynote, do Lemo-Opuscar") e dizer o que dele vale e o que a marca proíbe. A linha editorial continua mandando: cores, fontes e símbolo são do cliente.
+- **Divisão de papéis (decidido em 18/12/2026)**: o Lemo é o **diretor de estilo**; o creato é o **motor**. O Lemo escreve o tratamento, o storyboard e as regras do filme; o render é sempre no creato, com HyperFrames, para manter um motor só. O motor próprio do Lemo (`engine.js`, `film.js`, `build.sh`) não entra no estúdio. Motivo: o teste do opsonia ("Para onde foi o dinheiro?", 18/12) saiu ótimo, mas num motor paralelo, fora do repositório e preso a uma biblioteca que some num reboot.
+- **Fluxo**:
+  1. No PC, numa sessão do Claude Code com o plugin, pedir só a direção: *"Use o lemo-opuscar no estilo X para o filme Y do projeto Z. Siga `clientes/<cliente>/projetos/<projeto>/linha-editorial.md` (ela manda em cores, fontes, slogan e no que o app faz). Entregue TREATMENT.md (estruturas candidatas, logline, lista de planos e folha de batidas com tempos) e o storyboard em imagem. Pare aí: não escreva código do filme nem renderize."*
+  2. Guardar o `TREATMENT.md` adaptado e o `storyboard.jpg` na pasta do filme, `clientes/<cliente>/projetos/<projeto>/filmes/<filme>/`. É a versão adaptada para aquele filme, o que a licença permite entregar junto dele; o `STYLE.md` e os guias do Lemo continuam fora do repositório.
+  3. Seguir `receitas/filme-app` a partir da cena: a folha de batidas do tratamento vira os `cortes` do `filme.json` e a timeline GSAP. 60 fps quando pedido: `data-fps="60"` no `#root`.
+  4. Conferir com `quadros --cortes` e, nos textos, o tempo de leitura do tratamento (o quadro segura depois de cada revelação).
 - **Fica de fora**: o personagem Clawd e as narrações de seis demos (não licenciados), e os três estilos marcados com ✦, que pedem um gerador de imagem externo.
 
 ## Outras referências

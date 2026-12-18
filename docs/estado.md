@@ -9,7 +9,7 @@ Resumo para quem continua o trabalho, no Claude Code do PC ou na nuvem. O histó
 | Imagem | `imagem-gerar` (Seedream), `imagem-editar` (Nano Banana 2.1), `angulos`, `recortar-fundo`, `formatos`, `titulo` | gerar e editar com chave real no PC; ângulos só pelo Higgsfield (ver abaixo) |
 | Clipe pago | `video-clipe` (Wan 3.0), `efeitos` (108 efeitos em `config/efeitos.json`) | rascunho 480P com chave real no PC (40 créditos Kie por 5 s) |
 | Vídeo por código | `video-promo` (com `--preco`, `--animatic --movimentos`), `video-explicativo`, `video-produto3d`, `filme` | promo, explicativo e 3D no PC; `filme` no PC (opsonia, 18/12) e na nuvem |
-| Som | `narrar` (Piper), `trilha` (pedido, conferir, analisar, editar), `finalizar` (-16 LUFS) | `trilha` também no PC com o kairo. A V3 foi finalizada diretamente no FFmpeg. |
+| Som | `narrar` (Piper), `trilha` (pedido, conferir, analisar, editar), `finalizar` (-16 LUFS; música abaixa sob a voz) | `trilha` também no PC com o kairo. A V3 foi finalizada diretamente no FFmpeg. |
 | Crítica | `quadros`, `detectar` (Impeccable) | na nuvem |
 | Clientes | `clientes/<cliente>/projetos/<projeto>/` com linha editorial rígida | Blackbox Inovação: kairo, skopia e opsonia |
 
@@ -25,15 +25,15 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - **Clipes** (Wan 3.0, 720p, 5 s): órbita, aproximação e "acender" com dois quadros funcionam. O giro pode flutuar ou deixar um quadro fantasma. Detalhes em `docs/tecnicas-de-video.md`, seção 8.
 - **Partir de um anúncio pronto**: limpar texto e preço com `imagem-editar` antes de animar. O preço volta nítido pelo `--preco`.
 - **Animatic antes de pagar**: `video-promo --animatic` simula os movimentos de graça e mostra se a história funciona.
-- **Trilha**: o ElevenLabs Music v2.5 (pelo Higgsfield, cerca de 2 créditos por 15 s) acerta a grade de batidas quando o estilo tem percussão marcada. Estilos só com pads ignoram os tempos. Quedas e finais raramente caem no segundo certo: montar com `trilha editar`. Desde 18/12, `conferir` e `analisar` acham a grade de andamento inteira (método do pdoom-video) em vez de picos soltos de volume; nas trilhas do skopia e do kairo deram 120 BPM, e o filme do kairo tem dois cortes fora da grade (3,9 s e 7,7 s; a grade pede 4,0 s e 7,5 s).
+- **Trilha**: em 18/12, pedida com 22 s, a música veio com 102 s (o modelo nem sempre respeita a duração); as seções pedidas (parada, volta, impacto) apareceram em outros pontos e o `trilha editar` montou a ordem certa. O ElevenLabs Music v2.5 (pelo Higgsfield, cerca de 2 créditos por 15 s) acerta a grade de batidas quando o estilo tem percussão marcada. Estilos só com pads ignoram os tempos. Quedas e finais raramente caem no segundo certo: montar com `trilha editar`. Desde 18/12, `conferir` e `analisar` acham a grade de andamento inteira (método do pdoom-video) em vez de picos soltos de volume; nas trilhas do skopia e do kairo deram 120 BPM, e o filme do kairo tem dois cortes fora da grade (3,9 s e 7,7 s; a grade pede 4,0 s e 7,5 s).
 - **Som sintetizado** foi rejeitado pelo Fernando (não é comercial). Não reabrir o PR #13.
-- **Filme de app**: interface desenhada em código no visual do próprio app, uma virada a cada 2 s, final com símbolo em 12 s. Aprovado com o kairo e o skopia. O do opsonia ("Da nota à lista", celular em pé) está feito e sem trilha, esperando a revisão do Fernando.
+- **Filme de app**: interface desenhada em código no visual do próprio app, uma virada a cada 2 s, final com símbolo em 12 s. Aprovado com o kairo e o skopia. O do opsonia ("Da nota à lista", celular em pé) está feito e sem trilha, esperando a revisão do Fernando. O segundo do opsonia, "Para onde foi o dinheiro?" (20 s), é o primeiro no fluxo Lemo-Opuscar como diretor de estilo (Dark Tech Keynote): tratamento e storyboard aprovados em 18/12, render no creato, trilha do ElevenLabs Music v2.5 montada por trechos (9 de 9 cortes na batida).
 - **HyperFrames no sandbox do Claude Code (PC)**: dentro do sandbox o `/home` aparece como de outro usuário, e a CLI recusa o Chrome do cache e o cache gravável. Funciona apontando o navegador e um cache privado: `HYPERFRAMES_BROWSER_PATH=~/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.107/chrome-headless-shell-linux64/chrome-headless-shell HYPERFRAMES_CACHE_DIR=$TMPDIR/hfcache npm run filme -- ...`. Fora do sandbox não precisa.
 - **GSAP na checagem**: o HyperFrames barra `transform` no CSS de um elemento que o GSAP anima; ponha o estado inicial com `tl.set` no tempo 0. Um `fromTo` que começa depois do 0 aplica o estado inicial já no quadro 0: use `immediateRender: false`.
 
 ## Pendências
-- Rodar no PC: `finalizar` e `narrar` (o Piper rodou lá em 18/12 com a voz pt_BR-faber-medium). `filme` e `quadros` já rodaram no PC.
-- Opsonia: o Fernando revisar a linha editorial (slogan "Da nota fiscal ao preço certo.") e o filme; depois, trilha (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
+- Rodar no PC: `finalizar` e `narrar` (o Piper rodou lá em 18/12 com a voz pt_BR-faber-medium, mas não soou natural; voz padrão agora é a Helena do ElevenLabs, ver docs/narracao.md). `filme` e `quadros` já rodaram no PC.
+- Opsonia: o Fernando revisar a linha editorial (slogan "Lembre quanto custa sua lista.", trocado em 18/12) e os dois filmes ("Da nota à lista" e "Para onde foi o dinheiro?", este já com trilha); depois, trilha do "Da nota à lista" (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
 - Escolher o provedor depois do Higgsfield.
 - Mascote do kairo: folha de modelo e o filme "Areia que escapa" (15 s, com trilha que bateu 3 de 3 viradas) feitos e aprovados em 18/12; renderizados só na nuvem.
@@ -52,7 +52,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - [Simulação integral da areia do kairo](../projetos/blackbox-kairo/areia-3d/integral/LEIAME.md) em revisão. Blender V5 com 4.500 partículas persistentes, inclusive no interior de ambos os bulbos. Horizontal V6, vertical V4, detalhe V3 e comparação V2 em câmera lenta. Conferidas as trajetórias e a resposta nos dois saltos.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
-- Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1); falta um filme de teste num estilo dele (ver `docs/direcao-de-arte.md`).
+- Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1). Primeiro filme no fluxo novo feito em 18/12 ("Para onde foi o dinheiro?", opsonia). No sandbox do Claude Code a biblioteca não cabe em `~/lemo-opuscar` nem instala pacotes (o cache `~/.npm` é só leitura): usar `LEMO_OPUSCAR_HOME` numa pasta temporária; para tratamento e storyboard os pacotes não fazem falta (os quadros saem em HTML com os tokens da marca).
 
 ## Onde estão os vídeos de teste
 Os vídeos de teste feitos na nuvem estão na biblioteca do projeto Creato no Claude (o filme do opsonia, feito no PC, está em `projetos/blackbox-opsonia/saida/`) (pasta `creato-testes`: tênis, abajur, poltrona, kairo e skopia). As pastas `projetos/*/pecas` e `saida` não vão para o Git.

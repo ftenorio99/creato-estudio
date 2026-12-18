@@ -1,0 +1,12 @@
+{
+  "app": "opsonia",
+  "titulo": "Para onde foi o dinheiro?",
+  "estilo": "Dark Tech Keynote (Lemo-Opuscar), adaptado à linha editorial; ver TREATMENT.md",
+  "formato": "16:9",
+  "duracao": 20,
+  "fontes": ["Archivo.ttf", "JetBrainsMono-Medium.ttf", "JetBrainsMono-Bold.ttf"],
+  "arquivos": {},
+  "cortes": [2, 4, 6, 8, 10, 12, 13, 16],
+  "fim": 16,
+  "trilha": "ElevenLabs Music v2.5 (Higgsfield, 3,2 créditos), pedida com 22 s e entregue com 102 s, 120 BPM, marimba e percussão seca; editada com: trilha editar ... --trechos \"0-10,30-36,64-68\" (silêncio em 10 s, volta em 12 s, impacto em 16 s). 9 de 9 cortes na batida; final em -16 LUFS."
+}

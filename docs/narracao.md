@@ -1,3 +1,14 @@
+# Narração
+
+Duas vias. A escolhida para filmes de cliente é a do ElevenLabs; o Piper fica como rascunho grátis e offline.
+
+## ElevenLabs pelo Higgsfield (padrão, pago)
+Em 18/12/2026 o Fernando ouviu o slogan do kairo no Piper e achou que "não soa natural". Testamos três vozes prontas do ElevenLabs pelo Higgsfield e a **Helena** foi a escolhida.
+- Modelo `text2speech_v2`, `variant: "elevenlabs"`, `voice_type: "preset"`, voz Helena `3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd`. Também testadas: Livia `984ddbed-83d3-5388-84ce-02fe6c24befa` e Andre `f1e8226e-2248-4d5f-b43c-0a79e9949dbf`.
+- Custo: 0,15 crédito por frase curta. Só com ok do Fernando para cada lote; os créditos do Higgsfield valem até 31/12/2026.
+- Gerado pelo conector do Higgsfield (não há ferramenta no repositório). Salvar o MP3 em `projetos/<pasta>/pecas/narracao-<voz>-vN.mp3` e usar no `finalizar`.
+- Para a voz cair num momento do filme, use `--atraso <segundos>`. Ex.: o slogan do "Areia que escapa" aparece em 12,9 s, então a voz entra em 12,35 s.
+
 # Narração local com o Piper
 
 O Piper transforma texto em fala no próprio computador. Não tem custo, não pede conta e o texto não sai da máquina.
