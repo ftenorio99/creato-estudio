@@ -24,6 +24,7 @@
     "promo": "node ferramentas/video-promo.mjs",
     "narrar": "node ferramentas/narrar.mjs",
     "finalizar": "node ferramentas/finalizar.mjs",
+    "sonorizar": "node ferramentas/sonorizar.mjs",
     "test": "node --test",
     "skills": "hyperframes skills update"
   },

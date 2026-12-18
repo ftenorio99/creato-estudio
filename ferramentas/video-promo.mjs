@@ -142,7 +142,7 @@ export function montarPromo({ projeto, fotos, frases, chamada, assinatura, preco
   const nomes = achadas.map((p, i) => `foto${i + 1}${extname(p.nome).toLowerCase()}`);
   const { html, duracao } = montarHtml({ modelo: readFileSync(MODELO, 'utf8'), fotos: nomes, frases: frases ?? [], chamada, assinatura, preco: lerPreco(preco), movimentos: movimentos ?? [], animatic, largura, altura, cor, corSuave, segundos });
   return produzirCena({ raiz, projeto, base, html, duracao, soMontar, executar, copias: achadas.map((p, i) => ({ de: p.caminho, para: nomes[i] })),
-    meta: { operacao: 'video-promo', formato, largura, altura, fotos: achadas.map((p) => p.nome), frases, chamada, ...(preco ? { preco } : {}), ...(movimentos?.length ? { movimentos } : {}), ...(animatic ? { animatic: true } : {}) } });
+    meta: { operacao: 'video-promo', formato, largura, altura, fotos: achadas.map((p) => p.nome), frases, chamada, segundos: segundos ?? 3.5, ...(preco ? { preco } : {}), ...(movimentos?.length ? { movimentos } : {}), ...(animatic ? { animatic: true } : {}) } });
 }
 
 if (ehPrincipal(import.meta)) {
