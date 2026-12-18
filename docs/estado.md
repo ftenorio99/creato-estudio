@@ -36,7 +36,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - Opsonia: o Fernando revisar a linha editorial (slogan "Da nota fiscal ao preço certo.") e o filme; depois, trilha (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
 - Escolher o provedor depois do Higgsfield.
-- Mascote do kairo: folha de modelo e o filme "Areia que escapa" (15 s, sem trilha) feitos em 18/12 e renderizados só na nuvem; aguardam a revisão do Fernando e a trilha (paga, com ok).
+- Mascote do kairo: folha de modelo e o filme "Areia que escapa" (15 s, com trilha que bateu 3 de 3 viradas) feitos e aprovados em 18/12; renderizados só na nuvem.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
 - Biblioteca de estilos: instalar o plugin do Lemo-Opuscar no PC e testar um filme curto de app num estilo dele (ver `docs/direcao-de-arte.md`).
