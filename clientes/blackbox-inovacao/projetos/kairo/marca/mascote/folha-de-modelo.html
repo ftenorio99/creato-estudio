@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>kairo · folha de modelo do mascote</title>
+<style>
+  @font-face { font-family: Archivo; src: url(../../../../fontes/Archivo.ttf); }
+  @font-face { font-family: Mono; src: url(../../../../fontes/JetBrainsMono-Medium.ttf); }
+  body { margin: 0; background: #fff; color: #121212; font-family: Archivo, sans-serif; width: 1600px; }
+  header { padding: 36px 48px 8px; border-bottom: 2px solid #121212; display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { font-size: 34px; font-weight: 800; margin: 0; }
+  .meta { font-family: Mono; font-size: 13px; text-transform: uppercase; color: #6a6a64; }
+  section { padding: 18px 48px 8px; border-bottom: 1px solid #c9c9c2; }
+  h2 { font-family: Mono; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #9f1239; margin: 0 0 6px; }
+  .linha { display: flex; gap: 8px; }
+  figure { margin: 0; width: 180px; text-align: center; }
+  figure div { width: 180px; height: 190px; background: #f4f4f1; border-radius: 4px; }
+  figcaption { font-family: Mono; font-size: 12px; text-transform: uppercase; margin-top: 6px; color: #6a6a64; }
+</style></head><body>
+<header><h1>kairo · mascote</h1><span class="meta">folha de modelo · v1 · 18/12/2026</span></header>
+<section><h2>Expressões</h2><div class="linha" id="expressoes"></div></section>
+<section><h2>Virar (o rosto desliza no bulbo)</h2><div class="linha" id="giros"></div></section>
+<section><h2>Braços, pulo e volume</h2><div class="linha" id="poses"></div></section>
+<script src="mascote.js"></script>
+<script>
+  let n = 0;
+  const quadro = (onde, legenda, pose) => {
+    const f = document.createElement('figure'), d = document.createElement('div'), c = document.createElement('figcaption');
+    c.textContent = legenda; f.append(d, c); document.getElementById(onde).append(f);
+    const m = Mascote.criar(d, { id: 'm' + n++ }); m.pose(pose);
+  };
+  for (const e of Object.keys(Mascote.EXPRESSOES)) quadro('expressoes', e, { expressao: e });
+  for (const g of [-1, -0.5, 0, 0.5, 1]) quadro('giros', `giro ${g}`, { expressao: 'neutro', giro: g });
+  quadro('giros', 'costas', { expressao: 'neutro', giro: 2 });
+  for (const b of Object.keys(Mascote.BRACOS)) quadro('poses', b, { expressao: b === 'tchau' ? 'contente' : b === 'apontar' ? 'curioso' : 'neutro', bracos: b });
+  quadro('poses', 'comprime', { expressao: 'contente', estica: -0.22 });
+  quadro('poses', 'estica', { expressao: 'surpreso', estica: 0.22, pulo: 20, bracos: 'alto' });
+</script></body></html>

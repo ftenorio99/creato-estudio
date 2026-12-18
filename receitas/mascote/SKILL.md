@@ -11,10 +11,10 @@ Base: o guia de animação de personagem do ClaudeAnimationBase (github.com/John
 ## Antes de começar
 1. Ler `clientes/<cliente>/identidade.md` e a `linha-editorial.md` do projeto. Ela manda: se pedir legenda ou slogan, entram, mesmo que esta receita prefira sem texto.
 2. **Folha de modelo do mascote** (uma vez por projeto, guardada em `clientes/<cliente>/projetos/<projeto>/marca/mascote/`):
-   - `mascote.svg`: o símbolo oficial, sem mudar a forma, separado em grupos com `id` (corpo, olhos, boca, braços ou alças, se houver). Olhos e boca são acréscimos pequenos, nas cores da marca; nada de contorno preto puro.
-   - As vistas desenhadas que o filme precisar (frente, três-quartos, perfil). Virar é trocar de vista com um quadro de passagem, nunca girar em 3D.
-   - 6 a 8 expressões (neutro, curioso, surpreso, contente, cansado, orgulhoso…) como posições de olhos e boca.
-   - Mostrar a folha (`quadros` de um render parado) ao Fernando e só seguir com o ok dele.
+   - `mascote.js`: desenha o símbolo oficial em SVG, sem mudar a forma, com olhos, boca e, se couber, braços e pés nas cores da marca (nada de preto puro). Expressões, braços, giro, pulo e comprimir/esticar são números que o GSAP anima; `Mascote.mudar` já faz a antecipação e o assentamento. Modelo pronto: `clientes/blackbox-inovacao/projetos/kairo/marca/mascote/mascote.js` (copiar e trocar o desenho).
+   - Virar: se o símbolo é igual de todos os lados (como a ampulheta), o rosto desliza; senão, desenhar as vistas (frente, três-quartos, perfil) e trocar com um quadro de passagem. Nunca girar em 3D.
+   - 6 a 8 expressões (neutro, curioso, surpreso, contente, cansado, orgulhoso…).
+   - `folha-de-modelo.html` mostra tudo parado; a foto dela (`folha-de-modelo.jpg`) vai ao Fernando, e só se segue com o ok dele.
 
 ## Passos
 1. **Três ideias.** Uma linha cada, no formato "o mascote quer ___, mas ___, então ___", ligadas ao que o app faz. O Fernando escolhe.
@@ -31,7 +31,7 @@ Base: o guia de animação de personagem do ClaudeAnimationBase (github.com/John
    ```
    As **leituras** são a folha de tempo: cada uma precisa de tempo para o olho achar, entender e registrar. Duas leituras importantes nunca ao mesmo tempo. Se não cabem no plano, alongar o plano ou cortar uma leitura.
 3. **Poses-chave primeiro.** Montar cada plano parado nas poses principais e conferir como fotos (`quadros --tempos`). Se a pose não se lê parada, o movimento não salva.
-4. **Movimento.** Só depois das poses, animar entre elas com GSAP, plano por plano, na ordem. O filme mora em `clientes/<cliente>/projetos/<projeto>/filmes/<filme>/` (`index.html`, `filme.json` com `"arquivos": {"mascote.svg": "marca/mascote/mascote.svg"}`, `STORYBOARD.md`) e renderiza com `npm run filme -- <cliente> <projeto> <filme>`, como o filme de app.
+4. **Movimento.** Só depois das poses, animar entre elas com GSAP, plano por plano, na ordem. O filme mora em `clientes/<cliente>/projetos/<projeto>/filmes/<filme>/` (`index.html`, `filme.json` com `"arquivos": {"mascote.js": "marca/mascote/mascote.js"}` e, no HTML, `<script src="assets/mascote.js">`, `STORYBOARD.md`) e renderiza com `npm run filme -- <cliente> <projeto> <filme>`, como o filme de app.
 5. **Conferir.** Folha do filme inteiro (`quadros`), e para cada momento-chave (virada, susto, pulo, passagem) uma folha com quadros a cada 0,04 s (`quadros --tempos`). Ler em ordem perguntando "para onde o espectador olha agora, e já entendeu?".
 6. **Trilha (paga, pedir ok)** e mixagem como no `filme-app`, com os tempos das ações na grade da música.
 
