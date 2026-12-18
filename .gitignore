@@ -8,3 +8,5 @@ vozes/
 projetos/*/cenas/*/assets/
 .hyperframes/
 projetos/*/cenas/*/lib/
+projetos/*/cenas/
+projetos/teste/
