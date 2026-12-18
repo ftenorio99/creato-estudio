@@ -36,6 +36,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - Opsonia: o Fernando revisar a linha editorial (slogan "Da nota fiscal ao preço certo.") e o filme; depois, trilha (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
 - Escolher o provedor depois do Higgsfield.
+- Receita `mascote` escrita em 18/12 e ainda sem filme: o primeiro teste faz a folha de modelo de um símbolo (ex.: a ampulheta do kairo) e um filme curto.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
 

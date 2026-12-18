@@ -18,7 +18,7 @@ Este repositório é um estúdio criativo operado pelo Claude Code, para o Ferna
 - `config/`: modelos, preços e limites.
 - `ferramentas/`: scripts pequenos, um por tarefa.
 - `clientes/<cliente>/`: identidade comum, fontes e os projetos do cliente; cada `projetos/<projeto>/` tem `linha-editorial.md` (rígida), `marca/` e `filmes/` aprovados. Ver `clientes/LEIAME.md`.
-- `receitas/`: skills do estúdio (anúncio em imagem, promo em vídeo, explicativo, filme de app).
+- `receitas/`: skills do estúdio (anúncio em imagem, promo em vídeo, explicativo, filme de app, mascote).
 - `modelos-de-cena/`: composições HyperFrames reutilizáveis.
 - `projetos/<nome>/`: pasta de trabalho (brief, peças, cenas, saída e `custos.jsonl`). Trabalho de cliente usa `<cliente-curto>-<projeto>`, ex.: `projetos/blackbox-kairo/`.
 - `marca/`: identidade do creato (ícones, logos, `tokens.css`).
