@@ -1,6 +1,8 @@
 # Plano: Estúdio Creato no Claude Code
 
-Status: **em andamento**. Fase 0 iniciada em 16/12/2026.
+Status: **fases 0 a 4 concluídas** (16 e 17/12/2026); fase 5 pendente. O estado atual, com o que mudou em relação a este plano, está em [estado.md](estado.md).
+
+> Mudanças depois do plano: o provedor escolhido foi o Kie (não o Replicate); o estúdio deixou de ser só pessoal e passou a atender clientes (`clientes/`, decidido em 18/12/2026); entraram animatic, trilha sincronizada e filme de app.
 
 ## O que é
 Um repositório no seu computador que o Claude Code usa como estúdio. Você pede, por exemplo, "faz um promo de 15 s desse tênis em 9:16". O Claude então:
@@ -9,7 +11,7 @@ Um repositório no seu computador que o Claude Code usa como estúdio. Você ped
 3. Finaliza com FFmpeg.
 4. Mostra o resultado e quanto gastou.
 
-Sem login, sem assinatura, sem servidor. Só para você.
+Sem login, sem assinatura, sem servidor. Começou só para você; desde 18/12/2026 também produz para clientes, cada um com a sua pasta em `clientes/`.
 
 ## Princípios (vão para o AGENTS.md do estúdio)
 Este é o método do vídeo do AdMuse, sem os fornecedores dele.
