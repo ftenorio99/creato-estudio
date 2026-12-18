@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { montarHtml, montarPromo, lerPreco, resolverMovimento, SIMULACOES } from './video-promo.mjs';
 import { narrar, duracaoWav, acharVoz } from './narrar.mjs';
-import { argumentos, finalizar } from './finalizar.mjs';
+import { argumentos, finalizar, lerLufs } from './finalizar.mjs';
 
 const MODELO = '<meta content="width={{LARGURA}}, height={{ALTURA}}"><div data-duration="{{DURACAO}}">\n{{CENAS}}\n</div><script>\n{{TEMPOS}}\n</script>{{COR}}{{COR_SUAVE}}{{UNIDADE}}';
 const base = { modelo: MODELO, fotos: ['foto1.jpg', 'foto2.jpg'], frases: ['Um', 'Dois & "três"'], chamada: 'Venha <ver>', largura: 1080, altura: 1920 };
@@ -122,15 +122,21 @@ test('narração: lê a duração do WAV e grava a peça com um Piper simulado',
 });
 
 test('finalizar: argumentos do FFmpeg com voz e música', () => {
-  const a = argumentos({ video: 'v.mp4', narracao: 'n.wav', musica: 'm.mp3', duracao: 13.5, destino: 'd.mp4' });
+  const a = argumentos({ video: 'v.mp4', narracao: 'n.wav', musica: 'm.mp3', duracao: 13.5, destino: 'd.mp4', ganho: 2.5 });
   const filtro = a[a.indexOf('-filter_complex') + 1];
   assert.match(filtro, /\[1:a\]adelay=400:all=1,apad\[voz\]/);
   assert.match(filtro, /\[2:a\]volume=0\.2,.*afade=t=out:st=12\.50:d=1\[trilha\]/);
-  assert.match(filtro, /amix=inputs=2.*atrim=0:13\.500,loudnorm=I=-16/);
+  assert.match(filtro, /amix=inputs=2.*atrim=0:13\.500,volume=2\.50dB,alimiter/);
+  assert.doesNotMatch(filtro, /loudnorm/); // loudnorm de uma passada bombeia o volume
+  const medir = argumentos({ video: 'v.mp4', narracao: 'n.wav', duracao: 13.5, destino: 'd.mp4' });
+  assert.match(medir[medir.indexOf('-filter_complex') + 1], /ebur128\[som\]$/);
+  assert.deepEqual(medir.slice(-3), ['-f', 'null', '-']);
   assert.ok(a.includes('-n') && !a.includes('-y')); // nunca sobrescreve
   assert.deepEqual(a.slice(a.indexOf('-c:v'), a.indexOf('-c:v') + 2), ['-c:v', 'copy']);
-  const so = argumentos({ video: 'v.mp4', musica: 'm.mp3', duracao: 5, destino: 'd.mp4' });
+  const so = argumentos({ video: 'v.mp4', musica: 'm.mp3', duracao: 5, destino: 'd.mp4', ganho: 0 });
   assert.doesNotMatch(so[so.indexOf('-filter_complex') + 1], /amix|voz/);
+  assert.match(so[so.indexOf('-filter_complex') + 1], /\[1:a\]volume=1,/); // sem narração, música cheia
+  assert.equal(lerLufs('Integrated loudness:\n    I:         -17.6 LUFS\n'), -17.6);
 });
 
 test('finalizar: versiona a saída e avisa quando a narração não cabe', () => {
@@ -138,6 +144,7 @@ test('finalizar: versiona a saída e avisa quando a narração não cabe', () =>
   mkdirSync(join(raiz, 'projetos/p/saida')); writeFileSync(join(raiz, 'projetos/p/saida/promo-9x16-v1.mp4'), 'x');
   const rodar = (bin, args) => {
     if (bin === 'ffprobe') return { status: 0, stdout: args.at(-1).endsWith('.wav') ? '12.0\n' : '10.0\n' };
+    if (args.at(-1) === '-') return { status: 0, stderr: 'Integrated loudness:\n    I:   -20.0 LUFS\n' };
     writeFileSync(args.at(-1), 'mp4'); return { status: 0, stderr: '' };
   };
   const r = finalizar({ projeto: 'p', video: 'promo-9x16-v1.mp4', narracao: 'narracao-v1.wav', raiz, rodar });
