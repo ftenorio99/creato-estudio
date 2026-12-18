@@ -9,7 +9,7 @@ Resumo para quem continua o trabalho, no Claude Code do PC ou na nuvem. O histó
 | Imagem | `imagem-gerar` (Seedream), `imagem-editar` (Nano Banana 2.1), `angulos`, `recortar-fundo`, `formatos`, `titulo` | gerar e editar com chave real no PC; ângulos só pelo Higgsfield (ver abaixo) |
 | Clipe pago | `video-clipe` (Wan 3.0), `efeitos` (108 efeitos em `config/efeitos.json`) | rascunho 480P com chave real no PC (40 créditos Kie por 5 s) |
 | Vídeo por código | `video-promo` (com `--preco`, `--animatic --movimentos`), `video-explicativo`, `video-produto3d`, `filme` | promo, explicativo e 3D no PC; `filme` no PC (opsonia, 18/12) e na nuvem |
-| Som | `narrar` (Piper), `trilha` (pedido, conferir, editar), `finalizar` (-16 LUFS) | só na nuvem |
+| Som | `narrar` (Piper), `trilha` (pedido, conferir, analisar, editar), `finalizar` (-16 LUFS) | só na nuvem |
 | Crítica | `quadros`, `detectar` (Impeccable) | na nuvem |
 | Clientes | `clientes/<cliente>/projetos/<projeto>/` com linha editorial rígida | Blackbox Inovação: kairo, skopia e opsonia |
 
@@ -25,7 +25,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - **Clipes** (Wan 3.0, 720p, 5 s): órbita, aproximação e "acender" com dois quadros funcionam. O giro pode flutuar ou deixar um quadro fantasma. Detalhes em `docs/tecnicas-de-video.md`, seção 8.
 - **Partir de um anúncio pronto**: limpar texto e preço com `imagem-editar` antes de animar. O preço volta nítido pelo `--preco`.
 - **Animatic antes de pagar**: `video-promo --animatic` simula os movimentos de graça e mostra se a história funciona.
-- **Trilha**: o ElevenLabs Music v2.5 (pelo Higgsfield, cerca de 2 créditos por 15 s) acerta a grade de batidas quando o estilo tem percussão marcada. Estilos só com pads ignoram os tempos. Quedas e finais raramente caem no segundo certo: montar com `trilha editar`.
+- **Trilha**: o ElevenLabs Music v2.5 (pelo Higgsfield, cerca de 2 créditos por 15 s) acerta a grade de batidas quando o estilo tem percussão marcada. Estilos só com pads ignoram os tempos. Quedas e finais raramente caem no segundo certo: montar com `trilha editar`. Desde 18/12, `conferir` e `analisar` acham a grade de andamento inteira (método do pdoom-video) em vez de picos soltos de volume; nas trilhas do skopia e do kairo deram 120 BPM, e o filme do kairo tem dois cortes fora da grade (3,9 s e 7,7 s; a grade pede 4,0 s e 7,5 s).
 - **Som sintetizado** foi rejeitado pelo Fernando (não é comercial). Não reabrir o PR #13.
 - **Filme de app**: interface desenhada em código no visual do próprio app, uma virada a cada 2 s, final com símbolo em 12 s. Aprovado com o kairo e o skopia. O do opsonia ("Da nota à lista", celular em pé) está feito e sem trilha, esperando a revisão do Fernando.
 - **HyperFrames no sandbox do Claude Code (PC)**: dentro do sandbox o `/home` aparece como de outro usuário, e a CLI recusa o Chrome do cache e o cache gravável. Funciona apontando o navegador e um cache privado: `HYPERFRAMES_BROWSER_PATH=~/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.107/chrome-headless-shell-linux64/chrome-headless-shell HYPERFRAMES_CACHE_DIR=$TMPDIR/hfcache npm run filme -- ...`. Fora do sandbox não precisa.
