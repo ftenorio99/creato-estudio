@@ -1,6 +1,6 @@
 # Estúdio creato: regras para o agente
 
-Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Code. A IA gera imagens e clipes por API paga por uso; o código (HyperFrames + FFmpeg) monta o vídeo. Sem login, sem assinatura, sem servidor.
+Este repositório é um estúdio criativo operado pelo Claude Code, para o Fernando e para os clientes dele (`clientes/`). A IA gera imagens e clipes por API paga por uso; o código (HyperFrames + FFmpeg) monta o vídeo. Sem login, sem assinatura, sem servidor.
 
 ## Invariantes
 1. **Nada é sobrescrito.** Cada geração ou edição vira um arquivo novo, com versão (v1, v2...) e o "pai" registrado.
@@ -58,4 +58,13 @@ Este repositório é um estúdio criativo de uso pessoal, operado pelo Claude Co
 - Comandos permitidos da CLI: `init`, `check`, `snapshot`, `preview`, `render`, `doctor`, `skills update`, `telemetry disable`.
 
 ## Estado
-Fases 0 a 4 escritas. Testado com chave real: `imagem-gerar` (Seedream 4.5), `imagem-editar` (Nano Banana 2.1), `video-clipe` em rascunho (Wan 3.0, 5 s em 640×640 por exatos 40 créditos, em 17/12/2026) e `saldo`. Testado sem custo: `formatos`, `titulo`, `recortar-fundo`, `video-promo` (no PC do Fernando em 9:16; na nuvem também em 1:1, 16:9 e com clipe), `video-explicativo` (no PC do Fernando em 16:9; na nuvem também em 9:16), `narrar` (só na nuvem, Piper 1.9.2 com voz antiga) e `finalizar` (só na nuvem). Ainda sem teste real: `video-clipe --final` (720P) e o Seedream 5.5 como padrão de rascunho. Observado no clipe: o modelo pode inventar detalhes (areia sobre o tênis); pedir no prompt que o produto permaneça idêntico. Acrescentados depois: `video-produto3d` e `quadros` (testados só na nuvem, em 9:16 e 16:9) e as etapas de direção de arte e crítica nas receitas. O Three.js fica preso na versão 0.159.0: é a última com o pacote clássico que a checagem do HyperFrames aceita; versões novas, só em módulo, são barradas pela regra `requestanimationframe_in_composition`. O Impeccable 4.13.16 entra na crítica: `detectar` (testado na nuvem nas três cenas modelo) e `/impeccable critique` pela skill do Fernando (não testado por mim). Próxima: fase 5 (painel visual; avaliar o Open Design antes de adaptar a interface do OpenStudio). Ver `docs/plano.md`.
+Fases 0 a 4 prontas, mais animatic, trilha, clientes e filme de app. O resumo completo (o que foi testado, onde e o que os testes ensinaram) está em `docs/estado.md`: ler antes de começar uma tarefa nova. Pontos que mudam o trabalho:
+- O Kie é o provedor das ferramentas, mas está com saldo baixo: rodar `npm run saldo` antes de qualquer chamada paga.
+- O Higgsfield foi usado só pelo conector do Claude, fora das ferramentas, e só com ok do Fernando por lote.
+- Three.js preso na 0.159.0 (a checagem do HyperFrames barra as versões só em módulo).
+- Ao terminar algo que muda o estado, atualizar `docs/estado.md` no mesmo PR.
+
+## Como trabalhar
+- Uma branch e um PR por tarefa; o Fernando revisa e mescla. Rodar `npm test` antes de abrir o PR.
+- Antes de gastar: dizer o custo e esperar o ok. Mostrar o resultado com a folha de `quadros`.
+- Arquivos de rascunho fora do repositório; peças e vídeos só em `projetos/*/pecas` e `saida` (fora do Git).
