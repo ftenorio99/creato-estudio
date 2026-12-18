@@ -1,0 +1,11 @@
+{
+  "app": "opsonia",
+  "titulo": "Da nota à lista",
+  "formato": "16:9",
+  "duracao": 15,
+  "fontes": ["Archivo.ttf", "JetBrainsMono-Medium.ttf", "JetBrainsMono-Bold.ttf"],
+  "arquivos": {},
+  "cortes": [2, 4, 6, 8, 10],
+  "fim": 12,
+  "trilha": "Ainda sem trilha."
+}

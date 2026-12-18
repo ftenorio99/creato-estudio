@@ -1,0 +1,412 @@
+<!doctype html>
+<!-- opsonia: "Da nota à lista", em 15 s. Visual do próprio app (docs/design.md do opsonia: caderno de contas escuro, azul de ação), com a marca v3 no final. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Archivo"; src: url("assets/fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; }
+      :root {
+        --page: #0a0c0e; --bg: #0f1215; --card: #171b1f; --pop: #1b2025; --field: #20252a; --fg: #f3f5f8; --muted-fg: #989fa7; --border: #292e34;
+        --acao: #4dacf6; --acao-fg: #0d1013; --alta: #f14445; --eco: #54bf5c;
+        --brand-soft: #d6e6fb; --brand-mid: #7da7ee;
+        --sans: "Archivo", sans-serif; --mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--page); }
+      #root { font-stretch: 100%; position: relative; width: 1920px; height: 1080px; font-family: var(--sans); color: var(--fg); background: var(--page); }
+      .mono { font-family: var(--mono); }
+
+      /* coluna esquerda */
+      #esq { position: absolute; left: 150px; top: 330px; width: 760px; }
+      #indice { font-family: var(--mono); font-size: 28px; font-weight: 500; color: var(--muted-fg); letter-spacing: 0.06em; height: 40px; position: relative; }
+      .idx { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; }
+      .idx b { color: var(--fg); font-weight: 700; }
+      #fio-esq { height: 2px; background: var(--border); margin-top: 26px; transform-origin: left center; }
+      #legendas { position: relative; height: 200px; margin-top: 38px; }
+      .legenda { position: absolute; left: 0; top: 0; font-size: 80px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; opacity: 0; white-space: nowrap; }
+      .legenda em { font-style: normal; color: var(--acao); }
+
+      /* aparelho em pé */
+      #aparelho { position: absolute; left: 1100px; top: 40px; width: 520px; height: 1000px; border-radius: 66px; background: #1c2126; padding: 14px; box-shadow: 0 0 0 2px #2b3138 inset; }
+      #tela { position: relative; width: 492px; height: 972px; border-radius: 52px; overflow: hidden; background: var(--bg); }
+      #status { position: absolute; left: 0; right: 0; top: 0; height: 48px; padding: 16px 38px 0; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 17px; font-weight: 700; z-index: 6; }
+      .area { position: absolute; left: 0; right: 0; top: 48px; bottom: 96px; overflow: hidden; }
+      .rot { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted-fg); }
+      .cartao { background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+      .valor { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+      .selo { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 17px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+      .selo.alta { color: var(--alta); background: rgba(241, 68, 69, 0.12); }
+      .selo.eco { color: var(--eco); background: rgba(84, 191, 92, 0.12); }
+      .selo svg { width: 16px; height: 16px; }
+
+      /* Início (painel com rolagem) */
+      #rolo { position: absolute; left: 0; top: 0; width: 492px; height: 1500px; }
+      #rolo > * { position: absolute; left: 26px; right: 26px; }
+      #cab { top: 18px; height: 92px; border-bottom: 1px solid var(--border); }
+      #cab h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+      #cab p { font-size: 20px; color: var(--muted-fg); margin-top: 10px; }
+      #importar { top: 132px; height: 214px; border: 2px dashed var(--border); border-radius: 8px; background: rgba(23, 27, 31, 0.5); overflow: hidden; }
+      .est { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+      .circ { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; background: rgba(77, 172, 246, 0.12); }
+      .circ svg { width: 30px; height: 30px; }
+      .est .t { font-size: 25px; font-weight: 600; }
+      .est .s { font-size: 18px; color: var(--muted-fg); }
+      #toque { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 110px; background: var(--acao); opacity: 0; }
+      #giro { width: 44px; height: 44px; border-radius: 22px; border: 4px solid rgba(77, 172, 246, 0.25); border-top-color: var(--acao); }
+      #est-ok .circ { background: rgba(84, 191, 92, 0.16); }
+      #est-ok .t { color: var(--eco); }
+
+      #mes { top: 372px; height: 150px; padding: 20px 22px; }
+      #mes .valor { font-size: 50px; letter-spacing: -0.02em; margin-top: 10px; }
+      #mes .sub { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 18px; color: var(--muted-fg); }
+      #mini { top: 536px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      #mini .cartao { height: 96px; padding: 16px 18px; }
+      #mini .valor { font-size: 30px; margin-top: 8px; }
+      #grafico { top: 760px; height: 300px; padding: 20px 22px; }
+      #grafico h3, #altas h3 { font-size: 24px; font-weight: 700; }
+      #grafico svg { position: absolute; left: 22px; top: 70px; width: 394px; height: 210px; overflow: visible; }
+      #altas { top: 1084px; height: 340px; padding: 20px 22px; }
+      .alta-l { display: flex; align-items: center; height: 88px; border-top: 1px solid var(--border); gap: 12px; }
+      .alta-l:first-of-type { margin-top: 14px; }
+      .alta-l .n { font-size: 21px; font-weight: 600; }
+      .alta-l .p { font-family: var(--mono); font-size: 17px; color: var(--muted-fg); margin-top: 6px; }
+      .alta-l .selo { margin-left: auto; }
+
+      /* prévia da nota (folha que sobe) */
+      #veu { position: absolute; inset: 0; background: rgba(5, 6, 8, 0.7); opacity: 0; z-index: 7; }
+      #previa { position: absolute; left: 0; right: 0; bottom: 0; height: 830px; background: var(--card); border-top: 1px solid var(--border); border-radius: 24px 24px 0 0; padding: 30px 28px 0; z-index: 8; }
+      #previa h2 { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; }
+      #previa h2 svg { width: 28px; height: 28px; }
+      #previa .aviso { font-size: 18px; color: var(--muted-fg); margin-top: 8px; }
+      #loja { margin-top: 22px; padding: 16px 18px; background: var(--pop); border: 1px solid var(--border); border-radius: 8px; }
+      #loja .n { font-size: 23px; font-weight: 700; }
+      #loja .d { font-family: var(--mono); font-size: 16px; color: var(--muted-fg); margin-top: 8px; }
+      #itens { margin-top: 16px; }
+      .item { display: flex; align-items: baseline; height: 58px; padding-top: 16px; border-bottom: 1px solid var(--border); gap: 10px; opacity: 0; }
+      .item .n { font-size: 20px; font-weight: 600; }
+      .item .q { font-family: var(--mono); font-size: 15px; color: var(--muted-fg); }
+      .item .v { margin-left: auto; font-family: var(--mono); font-size: 20px; font-weight: 700; }
+      #prev-total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 20px; opacity: 0; }
+      #prev-total .valor { font-size: 36px; }
+      #salvar { margin-top: 22px; height: 60px; border-radius: 6px; background: var(--acao); color: var(--acao-fg); font-family: var(--mono); font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; opacity: 0; position: relative; overflow: hidden; }
+
+      /* Preços (detalhe do produto) */
+      #precos, #lista { opacity: 0; }
+      .topo { position: absolute; left: 26px; right: 26px; top: 18px; }
+      .voltar { font-family: var(--mono); font-size: 17px; color: var(--muted-fg); }
+      .topo h2 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin-top: 12px; }
+      .topo .cat { font-family: var(--mono); font-size: 16px; color: var(--muted-fg); letter-spacing: 0.08em; margin-top: 8px; }
+      #estat { position: absolute; left: 26px; right: 26px; top: 160px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+      #estat .cartao { padding: 14px 14px; height: 92px; }
+      #estat .valor { font-size: 24px; margin-top: 8px; }
+      #linha-preco { position: absolute; left: 26px; right: 26px; top: 270px; height: 220px; padding: 18px 20px; }
+      #linha-preco svg { position: absolute; left: 20px; top: 54px; width: 398px; height: 140px; overflow: visible; }
+      #lojas { position: absolute; left: 26px; right: 26px; top: 514px; }
+      .loja-l { position: relative; display: flex; align-items: center; height: 84px; padding: 0 18px; border-top: 1px solid var(--border); }
+      .loja-l .n { font-size: 21px; font-weight: 600; }
+      .loja-l .d { font-family: var(--mono); font-size: 15px; color: var(--muted-fg); margin-top: 6px; }
+      .loja-l .valor { margin-left: auto; font-size: 24px; }
+      #melhor { position: absolute; inset: 0; border: 2px solid var(--eco); border-radius: 8px; opacity: 0; }
+
+      /* Lista */
+      #lista .topo h2 { margin-top: 0; }
+      #lista .topo .cat { margin-top: 10px; }
+      #corredores { position: absolute; left: 26px; right: 26px; top: 120px; }
+      .corredor { display: flex; align-items: center; gap: 12px; margin: 22px 0 8px; }
+      .corredor span { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: 0.12em; color: rgba(152, 159, 167, 0.7); }
+      .corredor i { flex: 1; height: 1px; background: rgba(41, 46, 52, 0.9); }
+      .li { display: flex; align-items: center; gap: 16px; height: 92px; padding: 0 16px; margin-bottom: 8px; }
+      .marca-cx { width: 36px; height: 36px; border-radius: 6px; border: 2px solid var(--muted-fg); position: relative; flex: none; }
+      .marca-cx .cheio { position: absolute; inset: -2px; border-radius: 6px; background: var(--acao); }
+      .marca-cx svg { position: absolute; inset: 6px; width: 20px; height: 20px; }
+      .marca-cx svg path { stroke-dasharray: 26; stroke-dashoffset: 26; }
+      .li .n { position: relative; display: inline-block; font-size: 21px; font-weight: 600; }
+      .li .risco { position: absolute; left: -2px; right: -2px; top: 54%; height: 2px; background: var(--muted-fg); transform-origin: left center; }
+      .li .r { font-family: var(--mono); font-size: 15px; color: var(--muted-fg); margin-top: 6px; }
+      .li .valor { margin-left: auto; font-size: 22px; }
+      #rodape { position: absolute; left: 20px; right: 20px; bottom: 14px; height: 150px; padding: 18px 20px; border-radius: 12px; }
+      #rodape .linha { display: flex; justify-content: space-between; align-items: baseline; }
+      #rodape .valor { font-size: 34px; }
+      #rodape .botao { margin-top: 14px; height: 54px; border-radius: 6px; background: var(--acao); color: var(--acao-fg); font-family: var(--mono); font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+      /* navegação inferior */
+      #nav { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: var(--bg); border-top: 1px solid var(--border); display: flex; padding: 14px 10px 0; z-index: 5; }
+      .aba { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted-fg); }
+      .aba svg { width: 26px; height: 26px; }
+      .aba .on { display: none; }
+      #aba-ativa { position: absolute; top: 0; left: 10px; width: 94px; height: 3px; background: var(--acao); border-radius: 2px; }
+
+      /* final */
+      #final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #simbolo { width: 260px; height: 260px; overflow: visible; }
+      #marca { font-size: 170px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-top: 6px; opacity: 0; color: #f2f2ee; }
+      #grego { font-family: var(--mono); font-size: 30px; color: var(--muted-fg); margin-top: 20px; letter-spacing: 0.06em; opacity: 0; }
+      #fio-fim { width: 560px; height: 2px; background: var(--border); margin-top: 28px; }
+      #slogan { font-size: 44px; font-weight: 600; margin-top: 28px; opacity: 0; }
+      #slogan em { font-style: normal; color: var(--brand-mid); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+      <div id="esq">
+        <div id="indice">
+          <span class="idx" id="i1"><b>01</b> / 06 · IMPORTAR</span>
+          <span class="idx" id="i2"><b>02</b> / 06 · CONFERIR</span>
+          <span class="idx" id="i3"><b>03</b> / 06 · O MÊS</span>
+          <span class="idx" id="i4"><b>04</b> / 06 · ALTAS</span>
+          <span class="idx" id="i5"><b>05</b> / 06 · PREÇOS</span>
+          <span class="idx" id="i6"><b>06</b> / 06 · LISTA</span>
+        </div>
+        <div id="fio-esq"></div>
+        <div id="legendas">
+          <div class="legenda" id="c1">Fotografe<br />a nota.</div>
+          <div class="legenda" id="c2">Cada item,<br />conferido.</div>
+          <div class="legenda" id="c3">Seu mês,<br />somado.</div>
+          <div class="legenda" id="c4">O <em>café</em><br />subiu.</div>
+          <div class="legenda" id="c5">Onde sai<br />mais barato.</div>
+          <div class="legenda" id="c6">Compre sabendo<br />o preço.</div>
+        </div>
+      </div>
+
+      <div id="aparelho">
+        <div id="tela">
+          <div id="status"><span>09:41</span><span>5G ▮▮▮</span></div>
+
+          <!-- Início -->
+          <div class="area" id="inicio">
+            <div id="rolo">
+              <div id="cab"><h1>opsonia</h1><p>Análise de notas fiscais</p></div>
+              <div id="importar">
+                <div class="est" id="est-ini">
+                  <div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="#4dacf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg></div>
+                  <div class="t">Importar nota fiscal</div>
+                  <div class="s">Toque para escolher PDF ou foto até 10 MB.</div>
+                </div>
+                <div class="est" id="est-lendo" style="opacity: 0"><div id="giro"></div><div class="t">Lendo a nota...</div><div class="s mono">nota-mercado.jpg</div></div>
+                <div class="est" id="est-ok" style="opacity: 0">
+                  <div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="#54bf5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+                  <div class="t">Nota salva</div>
+                  <div class="s">12 itens · R$ 186,40</div>
+                </div>
+                <div id="toque"></div>
+              </div>
+              <div id="mes" class="cartao">
+                <div class="rot">GASTO DO MÊS · DEZEMBRO</div>
+                <div class="valor" id="gasto">R$ 1.098,20</div>
+                <div class="sub"><span class="selo eco"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 2-2 4 4M13 7v4H9" /></svg>4,2%</span>menor que novembro</div>
+              </div>
+              <div id="mini">
+                <div class="cartao"><div class="rot">INFLAÇÃO</div><div class="valor">3,1%</div></div>
+                <div class="cartao"><div class="rot">NOTAS</div><div class="valor" id="n-notas">8</div></div>
+                <div class="cartao"><div class="rot">PRODUTOS</div><div class="valor">142</div></div>
+                <div class="cartao"><div class="rot">ECONOMIA</div><div class="valor">R$ 56,20</div></div>
+              </div>
+              <div id="grafico" class="cartao">
+                <h3>Evolução de gastos</h3>
+                <svg viewBox="0 0 394 210">
+                  <g stroke="#292e34" stroke-width="1"><line x1="0" y1="20" x2="394" y2="20" /><line x1="0" y1="85" x2="394" y2="85" /><line x1="0" y1="150" x2="394" y2="150" /></g>
+                  <path id="g-linha" d="M10 128 L84 96 L158 112 L232 70 L306 54 L380 76" fill="none" stroke="#4dacf6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="420" stroke-dashoffset="420" />
+                  <g fill="#4dacf6" class="g-pt"><circle cx="10" cy="128" r="6" /><circle cx="84" cy="96" r="6" /><circle cx="158" cy="112" r="6" /><circle cx="232" cy="70" r="6" /><circle cx="306" cy="54" r="6" /><circle cx="380" cy="76" r="7" /></g>
+                  <g font-family="JetBrains Mono" font-size="15" fill="#989fa7" text-anchor="middle"><text x="10" y="196">JUL</text><text x="84" y="196">AGO</text><text x="158" y="196">SET</text><text x="232" y="196">OUT</text><text x="306" y="196">NOV</text><text x="380" y="196" fill="#f3f5f8">DEZ</text></g>
+                </svg>
+              </div>
+              <div id="altas" class="cartao">
+                <h3>Alertas de alta de preço</h3>
+                <div class="alta-l" id="alta-cafe"><div><div class="n">Café torrado 500 g</div><div class="p">R$ 18,50 → R$ 21,90</div></div><span class="selo alta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-4 2 2 4-4M13 9V5H9" /></svg>18%</span></div>
+                <div class="alta-l"><div><div class="n">Azeite 500 ml</div><div class="p">R$ 38,90 → R$ 42,40</div></div><span class="selo alta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-4 2 2 4-4M13 9V5H9" /></svg>9%</span></div>
+                <div class="alta-l"><div><div class="n">Leite integral 1 L</div><div class="p">R$ 5,18 → R$ 5,49</div></div><span class="selo alta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-4 2 2 4-4M13 9V5H9" /></svg>6%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preços: detalhe do café -->
+          <div class="area" id="precos">
+            <div class="topo"><div class="voltar">‹ Produtos</div><h2>Café torrado 500 g</h2><div class="cat">MERCEARIA · 9 COMPRAS</div></div>
+            <div id="estat">
+              <div class="cartao"><div class="rot">MENOR</div><div class="valor" style="color: #54bf5c">17,80</div></div>
+              <div class="cartao"><div class="rot">MÉDIA</div><div class="valor">19,40</div></div>
+              <div class="cartao"><div class="rot">MAIOR</div><div class="valor">21,90</div></div>
+            </div>
+            <div id="linha-preco" class="cartao">
+              <div class="rot">PREÇO · 6 MESES</div>
+              <svg viewBox="0 0 398 140">
+                <line x1="0" y1="120" x2="398" y2="120" stroke="#292e34" />
+                <path id="p-linha" d="M6 104 L84 96 L162 88 L240 70 L318 52 L392 22" fill="none" stroke="#4dacf6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="420" stroke-dashoffset="420" />
+                <circle cx="392" cy="22" r="7" fill="#4dacf6" class="p-pt" />
+              </svg>
+            </div>
+            <div id="lojas">
+              <div class="rot" style="margin-bottom: 12px">PREÇO POR LOJA</div>
+              <div class="loja-l"><div id="melhor"></div><div><div class="n">Atacadão Sul</div><div class="d">03/12 · MENOR PREÇO</div></div><span class="valor" style="color: #54bf5c">R$ 17,80</span></div>
+              <div class="loja-l"><div><div class="n">Sacolão da Vila</div><div class="d">27/11</div></div><span class="valor">R$ 19,90</span></div>
+              <div class="loja-l"><div><div class="n">Mercado Bom Preço</div><div class="d">13/12</div></div><span class="valor">R$ 21,90</span></div>
+            </div>
+          </div>
+
+          <!-- Lista de compras -->
+          <div class="area" id="lista">
+            <div class="topo"><h2>Compras da semana</h2><div class="cat">4 ITENS · 1 MARCADO</div></div>
+            <div id="corredores">
+              <div class="corredor"><span>MERCEARIA</span><i></i></div>
+              <div class="li cartao" id="li-cafe"><span class="marca-cx"><span class="cheio"></span><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#0d1013" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span><div><span class="n">Café torrado 500 g<span class="risco"></span></span><div class="r">REF. R$ 17,80 · ATACADÃO</div></div><span class="valor">R$ 17,80</span></div>
+              <div class="li cartao"><span class="marca-cx"></span><div><span class="n">Arroz 5 kg</span><div class="r">REF. R$ 5,58/KG</div></div><span class="valor">R$ 27,90</span></div>
+              <div class="corredor"><span>LATICÍNIOS</span><i></i></div>
+              <div class="li cartao"><span class="marca-cx"></span><div><span class="n">Leite integral 1 L ×6</span><div class="r">REF. R$ 5,49/L</div></div><span class="valor">R$ 32,94</span></div>
+              <div class="corredor"><span>HORTIFRÚTI</span><i></i></div>
+              <div class="li cartao"><span class="marca-cx"></span><div><span class="n">Banana prata 1 kg</span><div class="r">REF. R$ 6,98/KG</div></div><span class="valor">R$ 6,98</span></div>
+            </div>
+            <div id="rodape" class="cartao">
+              <div class="linha"><span class="rot">TOTAL ESTIMADO</span><span class="valor">R$ 85,62</span></div>
+              <div class="botao">Finalizar compras</div>
+            </div>
+          </div>
+
+          <!-- folha da prévia -->
+          <div id="veu"></div>
+          <div id="previa">
+            <h2><svg viewBox="0 0 24 24" fill="none" stroke="#4dacf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6" /></svg>Confirmar dados</h2>
+            <div class="aviso">Confira os dados antes de salvar.</div>
+            <div id="loja"><div class="n">Mercado Bom Preço</div><div class="d">13/12/2026 · NOTA 048213</div></div>
+            <div id="itens">
+              <div class="item"><span class="n">Café torrado 500 g</span><span class="v">21,90</span></div>
+              <div class="item"><span class="n">Arroz 5 kg</span><span class="v">27,90</span></div>
+              <div class="item"><span class="n">Leite integral 1 L</span><span class="q">×6</span><span class="v">32,94</span></div>
+              <div class="item"><span class="n">Banana prata</span><span class="q">1,2 kg</span><span class="v">8,38</span></div>
+              <div class="item"><span class="n">Azeite 500 ml</span><span class="v">42,40</span></div>
+              <div class="item"><span class="n">Pão de forma</span><span class="v">9,49</span></div>
+            </div>
+            <div id="prev-total"><span class="rot">12 ITENS · TOTAL</span><span class="valor">R$ 186,40</span></div>
+            <div id="salvar">Salvar nota</div>
+          </div>
+
+          <div id="nav">
+            <div id="aba-ativa"></div>
+            <div class="aba" id="a-ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>Início</div>
+            <div class="aba" id="a-lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2M9 20a1 1 0 1 0 0 .1M18 20a1 1 0 1 0 0 .1" /></svg>Lista</div>
+            <div class="aba" id="a-precos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></svg>Preços</div>
+            <div class="aba" id="a-alertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" /></svg>Alertas</div>
+            <div class="aba" id="a-ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></svg>Ajustes</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="final">
+        <svg id="simbolo" viewBox="0 0 24 24">
+          <path id="s-alca" d="M5.5 11 A6.5 6.5 0 0 1 18.5 11" fill="none" stroke="#D6E6FB" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="21" stroke-dashoffset="21" />
+          <rect id="s-borda" x="2.8" y="10.4" width="18.4" height="2.6" rx="1.3" fill="#D6E6FB" />
+          <path class="s-ripa" d="M4.6 14.2 H8.4 L8.8 20.4 H6.2 Q5.4 20.4 5.3 19.6 Z" fill="#7DA7EE" />
+          <path class="s-ripa" d="M10 14.2 H14 L13.8 20.4 H10.2 Z" fill="#7DA7EE" />
+          <path class="s-ripa" d="M15.6 14.2 H19.4 L18.7 19.6 Q18.6 20.4 17.8 20.4 H15.2 Z" fill="#7DA7EE" />
+        </svg>
+        <div id="marca">opsonia</div>
+        <div id="grego">ὀψωνία · AS COMPRAS</div>
+        <div id="fio-fim"></div>
+        <div id="slogan">Da nota fiscal <em>ao preço certo.</em></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const real = (v) => "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const ABA_X = { ini: 10, lista: 104.4, precos: 198.8, alertas: 293.2, ajustes: 387.6 };
+      const aba = (nome, t) => {
+        tl.to("#aba-ativa", { x: ABA_X[nome] - 10, duration: 0.3, ease: "power3.inOut" }, t);
+        tl.to(".aba", { color: "#989fa7", duration: 0.2 }, t);
+        tl.to(`#a-${nome}`, { color: "#4dacf6", duration: 0.2 }, t);
+      };
+      const tela = (de, para, t) => {
+        tl.to(de, { opacity: 0, duration: 0.2, ease: "power1.in" }, t - 0.2);
+        tl.fromTo(para, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, t);
+      };
+      const virar = (de, para, t) => {
+        tl.to([`#i${de}`, `#c${de}`], { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, t - 0.25);
+        tl.fromTo([`#i${para}`, `#c${para}`], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.05 }, t);
+      };
+
+      // quadro 0: o painel já está na tela, aba Início ativa
+      tl.set(["#i1", "#c1"], { opacity: 1 }, 0);
+      tl.set("#a-ini", { color: "#4dacf6" }, 0);
+      tl.set("#previa", { yPercent: 100 }, 0);
+      tl.set("#li-cafe .cheio", { scale: 0 }, 0);
+      tl.set("#li-cafe .risco", { scaleX: 0 }, 0);
+      tl.set("#fio-fim", { scaleX: 0 }, 0);
+      tl.fromTo("#fio-esq", { scaleX: 0.3 }, { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 0);
+      tl.fromTo("#aparelho", { y: 18 }, { y: 0, duration: 1.2, ease: "power2.out" }, 0);
+
+      // 01 importar: toque no cartão, a nota começa a ser lida
+      tl.fromTo("#toque", { scale: 0.15, opacity: 0.35 }, { scale: 1.2, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, 0.9);
+      tl.to("#importar", { borderColor: "#4dacf6", backgroundColor: "rgba(77,172,246,0.10)", duration: 0.2 }, 0.9);
+      tl.to("#est-ini", { opacity: 0, duration: 0.2 }, 1.15);
+      tl.to("#est-lendo", { opacity: 1, duration: 0.25 }, 1.3);
+      tl.to("#giro", { rotation: 540, duration: 0.9, ease: "none" }, 1.1);
+
+      // 02 conferir: a prévia sobe e as linhas aparecem uma a uma
+      tl.to("#veu", { opacity: 1, duration: 0.35 }, 1.75);
+      tl.to("#previa", { yPercent: 0, duration: 0.5, ease: "power3.out" }, 1.75);
+      tl.set("#rolo", { autoAlpha: 0 }, 2.3);
+      tl.to(".item", { opacity: 1, duration: 0.2, stagger: 0.14 }, 2.15);
+      tl.from(".item", { x: 14, duration: 0.3, ease: "power2.out", stagger: 0.14 }, 2.15);
+      tl.to("#prev-total", { opacity: 1, duration: 0.3 }, 3.0);
+      tl.to("#salvar", { opacity: 1, duration: 0.3 }, 3.1);
+      tl.to("#salvar", { scale: 0.96, duration: 0.08, yoyo: true, repeat: 1 }, 3.5);
+      tl.set("#rolo", { autoAlpha: 1 }, 3.6);
+      tl.to("#previa", { yPercent: 100, duration: 0.4, ease: "power3.in" }, 3.65);
+      tl.to("#veu", { opacity: 0, duration: 0.3 }, 3.75);
+      tl.set("#est-lendo", { opacity: 0 }, 3.7);
+      tl.to("#importar", { borderColor: "#292e34", backgroundColor: "rgba(23,27,31,0.5)", duration: 0.2 }, 3.7);
+      tl.to("#est-ok", { opacity: 1, duration: 0.25 }, 3.75);
+
+      // 03 o mês: rola até o resumo; o gasto soma a nota nova e o gráfico se desenha
+      tl.to("#rolo", { y: -330, duration: 0.6, ease: "power3.inOut" }, 3.75);
+      const g = { v: 1098.2 };
+      tl.to(g, { v: 1284.6, duration: 0.9, ease: "power2.out", onUpdate: () => { $("#gasto").textContent = real(g.v); } }, 4.2);
+      tl.set("#n-notas", { textContent: "9" }, 4.3);
+      tl.fromTo("#n-notas", { color: "#4dacf6" }, { color: "#f3f5f8", duration: 0.8, immediateRender: false }, 4.3);
+      tl.set(".g-pt circle", { opacity: 0 }, 0);
+      tl.to("#g-linha", { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, 4.5);
+      tl.to(".g-pt circle", { opacity: 1, duration: 0.15, stagger: 0.17 }, 4.5);
+
+      // 04 altas: rola até os alertas; o café se destaca
+      tl.to("#rolo", { y: -748, duration: 0.6, ease: "power3.inOut" }, 5.7);
+      tl.fromTo("#alta-cafe .selo", { scale: 1 }, { scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 6.5);
+
+      // 05 preços: toque no café abre o histórico
+      tela("#inicio", "#precos", 8);
+      aba("precos", 7.85);
+      tl.set(".p-pt", { opacity: 0 }, 0);
+      tl.to("#p-linha", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 8.25);
+      tl.to(".p-pt", { opacity: 1, duration: 0.2 }, 9.1);
+      tl.to("#melhor", { opacity: 1, duration: 0.3 }, 8.9);
+
+      // 06 lista: o café entra com o preço de referência e é marcado
+      tela("#precos", "#lista", 10);
+      aba("lista", 9.85);
+      tl.to("#li-cafe .cheio", { scale: 1, duration: 0.22, ease: "back.out(2)" }, 10.75);
+      tl.to("#li-cafe svg path", { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, 10.85);
+      tl.to("#li-cafe .risco", { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 10.9);
+      tl.to("#li-cafe .n, #li-cafe .valor", { color: "#989fa7", duration: 0.3 }, 10.9);
+
+      const TROCAS = [2, 4, 6, 8, 10]; // viradas na batida (120 BPM)
+      TROCAS.forEach((t, i) => virar(i + 1, i + 2, t));
+
+      // final: a cesta se monta, depois o nome e o slogan
+      tl.to(["#esq", "#aparelho"], { opacity: 0, y: -24, duration: 0.4, ease: "power2.in", stagger: 0.05 }, 11.55);
+      tl.to("#s-alca", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 11.95);
+      tl.fromTo("#s-borda", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 12.0);
+      tl.fromTo(".s-ripa", { opacity: 0, y: -5 }, { opacity: 1, y: 0, duration: 0.3, ease: "bounce.out", stagger: 0.09 }, 12.15);
+      tl.fromTo("#marca", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 12.2);
+      tl.fromTo("#grego", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.45);
+      tl.to("#fio-fim", { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 12.5);
+      tl.fromTo("#slogan", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 12.65);
+      tl.to({}, { duration: 0.01 }, 14.99);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
