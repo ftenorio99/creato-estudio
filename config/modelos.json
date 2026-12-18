@@ -1,11 +1,25 @@
 {
-  "_nota": "Conferido na documentação e na página de preços do Kie em 16/12/2026 (vídeo: kie.ai/wan3.0-video em 17/12/2026). Preços em USD; 'a partir de' = opção mais barata do modelo. O custo registrado é sempre o real (créditos consumidos × valor do crédito). 'id' nulo = não confirmado.",
+  "_nota": "Higgsfield (padrão desde 18/12/2026): modelos e créditos conferidos com a CLI oficial (higgsfield model get e generate cost) em 18/12/2026; 1 crédito ≈ US$ 0,0704 no plano Starter. Kie: conferido na documentação e na página de preços em 16/12/2026 (vídeo: kie.ai/wan3.0-video em 17/12/2026). Preços em USD; 'a partir de' = opção mais barata do modelo. O custo registrado é sempre o real (créditos consumidos × valor do crédito). 'id' nulo = não confirmado.",
   "ordem_de_provedores": [
+    "higgsfield",
     "kie",
     "openrouter",
     "replicate"
   ],
   "provedores": {
+    "higgsfield": {
+      "via": "CLI oficial @higgsfield/cli (comando higgsfield), com a conta e os créditos do plano; a API paga à parte não é usada",
+      "instalar": "npm install -g @higgsfield/cli · higgsfield auth login · higgsfield workspace set <id> (higgsfield workspace list mostra o id)",
+      "gerar": "higgsfield generate create <modelo> --param valor ... --json → tarefa; generate wait <id>; generate get <id> → status, result_url",
+      "estimar": "higgsfield generate cost <modelo> ... --json → { credits } (não cria tarefa)",
+      "saldo": "higgsfield account status --json → credits",
+      "custo_real": "higgsfield account transactions --json: o gasto com o horário mais próximo da criação da tarefa",
+      "entrada": "arquivo local: a CLI envia sozinha (--image-references, --start-image, --end-image)",
+      "rede": "fnf-api-gw.higgsfield.ai (CLI) e *.cloudfront.net (arquivos gerados)",
+      "usd_por_credito": 0.0704,
+      "obs_credito": "Plano Starter: US$ 19 por mês, 270 créditos que se renovam a cada mês e não acumulam (US$ 19 / 270 ≈ 0,0704).",
+      "docs": "https://github.com/higgsfield-ai/cli"
+    },
     "kie": {
       "base": "https://api.kie.ai",
       "criar": "POST /api/v1/jobs/createTask",
@@ -50,7 +64,15 @@
         "size": "1K",
         "output_format": "jpeg"
       },
-      "obs": "A partir de 1,44 crédito (US$ 0,0072); o tamanho muda o preço (1K, 1.5K, 2K, 3K). Presumo que 1K seja a opção mais barata: conferir os créditos do primeiro uso. Formatos: 1:1, 4:3, 3:4, 16:9, 9:16, 2:3, 3:2, 21:9. Ainda não testado com chave real."
+      "obs": "A partir de 1,44 crédito (US$ 0,0072); o tamanho muda o preço (1K, 1.5K, 2K, 3K). Presumo que 1K seja a opção mais barata: conferir os créditos do primeiro uso. Formatos: 1:1, 4:3, 3:4, 16:9, 9:16, 2:3, 3:2, 21:9. Ainda não testado com chave real.",
+      "higgsfield": {
+        "id": "seedream_5_5",
+        "entrada": {
+          "resolution": "1k"
+        },
+        "creditos_estimados": 1,
+        "obs": "Estimativa da CLI em 18/12/2026: 1 crédito em 1k (1,5 em 2k). Formatos: auto, 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9."
+      }
     },
     "imagem_edicao": {
       "modelo": "Nano Banana 2.1",
@@ -64,7 +86,15 @@
         "resolution": "1K",
         "output_format": "jpg"
       },
-      "obs": "A partir de 4 créditos (US$ 0,02). Imagens de entrada em image_input: até 10 URLs públicas (JPEG, PNG, WebP, 30 MB cada). Ainda não testado com chave real."
+      "obs": "A partir de 4 créditos (US$ 0,02). Imagens de entrada em image_input: até 10 URLs públicas (JPEG, PNG, WebP, 30 MB cada). Ainda não testado com chave real.",
+      "higgsfield": {
+        "id": "nano_banana_2_1",
+        "entrada": {
+          "resolution": "1k"
+        },
+        "creditos_estimados": 1.5,
+        "obs": "Estimativa da CLI em 18/12/2026: 1,5 crédito em 1k (2 em 2k). Até 14 imagens de entrada em image_references."
+      }
     },
     "video_rascunho": {
       "modelo": "Wan 3.0 em 480P",
@@ -77,7 +107,16 @@
         "resolution": "480P",
         "audio": false
       },
-      "obs": "8 créditos por segundo em 480P (US$ 0,04). No Kie o LTX 2.5 Fast custa mais (US$ 0,054/s), então o rascunho usa o próprio Wan em 480P, sem áudio. Ainda não testado com chave real."
+      "obs": "8 créditos por segundo em 480P (US$ 0,04). No Kie o LTX 2.5 Fast custa mais (US$ 0,054/s), então o rascunho usa o próprio Wan em 480P, sem áudio. Ainda não testado com chave real.",
+      "higgsfield": {
+        "id": "wan3_0",
+        "entrada": {
+          "resolution": "480p",
+          "generate_audio": false
+        },
+        "creditos_estimados": 0.75,
+        "obs": "Por segundo: 0,75 crédito em 480p (estimativa da CLI em 18/12/2026; 5 s = 3,75). O áudio não muda o preço. Duração de 2 a 30 s."
+      }
     },
     "video_final": {
       "modelo": "Wan 3.0",
@@ -91,7 +130,16 @@
         "resolution": "720P",
         "audio": true
       },
-      "obs": "16 créditos por segundo em 720P (US$ 0,08); 1080P custa 32 créditos por segundo (US$ 0,16) e é o padrão da API, por isso a resolução vai sempre explícita. Duração de 2 a 30 s. Imagem inicial em first_frame_url (JPEG, PNG sem transparência, BMP ou WEBP; lados de 240 a 8000 px; até 20 MB). Ainda não testado com chave real."
+      "obs": "16 créditos por segundo em 720P (US$ 0,08); 1080P custa 32 créditos por segundo (US$ 0,16) e é o padrão da API, por isso a resolução vai sempre explícita. Duração de 2 a 30 s. Imagem inicial em first_frame_url (JPEG, PNG sem transparência, BMP ou WEBP; lados de 240 a 8000 px; até 20 MB). Ainda não testado com chave real.",
+      "higgsfield": {
+        "id": "wan3_0",
+        "entrada": {
+          "resolution": "720p",
+          "generate_audio": true
+        },
+        "creditos_estimados": 1.5,
+        "obs": "Por segundo: 1,5 crédito em 720p, com ou sem áudio (estimativa da CLI em 18/12/2026; 5 s = 7,5)."
+      }
     },
     "imagem_final": {
       "modelo": "Seedream 4.5",
@@ -104,7 +152,15 @@
       "entrada": {
         "quality": "basic"
       },
-      "obs": "Testado com chave real em 16/12/2026: 6,5 créditos por imagem 2048x2048."
+      "obs": "Testado com chave real em 16/12/2026: 6,5 créditos por imagem 2048x2048.",
+      "higgsfield": {
+        "id": "seedream_5_5",
+        "entrada": {
+          "resolution": "2k"
+        },
+        "creditos_estimados": 1.5,
+        "obs": "Seedream 5.5 em 2k (1,5 crédito, estimativa da CLI em 18/12/2026). O Seedream 4.5 da CLI (seedream_v4_5) não informa a resolução de saída."
+      }
     }
   }
 }

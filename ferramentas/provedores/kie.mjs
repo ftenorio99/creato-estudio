@@ -71,5 +71,5 @@ export function criarKie({ chave = process.env.KIE_API_KEY, fetch: f = globalThi
     return corpo.data;
   }
 
-  return { criarTarefa, consultar, esperar, baixar, enviar, saldo };
+  return { nome: 'kie', criarTarefa, consultar, esperar, baixar, enviar, saldo };
 }
