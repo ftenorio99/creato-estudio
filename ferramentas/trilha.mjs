@@ -216,9 +216,10 @@ export async function gerarTrilha({ projeto, video, prompt, segundos, estilo, bp
   if (!(segundos >= 3 && segundos <= 300)) throw new Error('A música deve ter de 3 a 300 segundos (--segundos)');
   const nomeProv = nomeDoProvedor(raiz, provedor);
   const plano = prepararPago({ raiz, tarefa: 'trilha', n: 1, unidades: segundos, confirmado, agora, provedor: nomeProv });
-  return executarPago({ raiz, projeto, nome: nome ?? (video ? `trilha-${baseDe(meta.video)}` : 'trilha'), tarefa: 'trilha', n: 1, plano, agora,
+  const r = await executarPago({ raiz, projeto, nome: nome ?? (video ? `trilha-${baseDe(meta.video)}` : 'trilha'), tarefa: 'trilha', n: 1, plano, agora,
     prov: obterProvedor(nomeProv, provedor), input: entradaPara(nomeProv, 'musica', { prompt: prompt.trim(), segundos }),
     meta: { operacao: 'trilha-gerar', prompt: prompt.trim(), segundos, ...meta }, espera: { limiteMs: 600000 } });
+  return { ...r, bpm: meta.bpm };
 }
 
 export function editar({ projeto, musica, trechos, raiz = RAIZ, rodar = executar }) {
@@ -264,8 +265,9 @@ if (ehPrincipal(import.meta)) {
         nome: op.nome, provedor: op.provedor, confirmado: !!op.confirmado });
       relatar(projeto, r);
       if (video && r.feitos[0]) {
-        const g = conferir({ projeto, video, musica: r.feitos[0], bpm: op.bpm ? Number(op.bpm) : undefined });
-        console.log(`Conferência: ${g.bpm} BPM, ${g.comparacao.filter((c) => c.ok).length} de ${g.comparacao.length} cortes na batida.${avisoPulso(g)}`);
+        // Confere no andamento pedido: sozinha, a detecção pode cair numa fração dele (91 BPM em vez de 137 na prova de 18/12).
+        const g = conferir({ projeto, video, musica: r.feitos[0], bpm: r.bpm });
+        console.log(`Conferência no andamento pedido: ${g.bpm} BPM (contraste ${g.contraste}), ${g.comparacao.filter((c) => c.ok).length} de ${g.comparacao.length} cortes na batida.${avisoPulso(g)}`);
       }
     } else if (acao === 'pedido') {
       const p = pedido({ projeto, video, estilo: op.estilo, bpm: op.bpm ? Number(op.bpm) : undefined });

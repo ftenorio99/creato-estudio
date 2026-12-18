@@ -191,6 +191,7 @@ test('trilha gerar: pedido preso aos cortes do vídeo, duração do vídeo e pre
   assert.equal(input.force_instrumental, true); assert.equal(input.duration, 15);
   assert.match(input.prompt, /exactly 15 seconds total/);
   assert.deepEqual(out.feitos, ['trilha-promo-v1.png']);
+  assert.ok(out.bpm > 0); // o andamento do pedido volta para a conferência
   assert.equal(out.estimativa, Math.round(15 * 0.1454 * USD * 1e6) / 1e6);
   const meta = JSON.parse(readFileSync(join(r, 'projetos/p/pecas/trilha-promo-v1.json'), 'utf8'));
   assert.equal(meta.video, 'promo-v1.mp4'); assert.equal(meta.operacao, 'trilha-gerar'); assert.equal(meta.segundos, 15);
