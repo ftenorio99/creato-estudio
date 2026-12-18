@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- kairo: "Areia que escapa", filme do mascote (receitas/mascote). Storyboard: STORYBOARD.md nesta pasta. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Archivo"; src: url("assets/fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fbdde2; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Archivo", sans-serif; color: #121212; background: #fbdde2; }
+      #camera { position: absolute; inset: 0; }
+      #chao { position: absolute; left: 0; top: 706px; width: 1920px; height: 2px; background: #121212; }
+      #piso { position: absolute; left: 0; top: 708px; width: 1920px; height: 372px; background: #ffffff; }
+      #kairo { position: absolute; left: 720px; top: 250px; width: 480px; height: 500px; z-index: 5; }
+      .cartao { position: absolute; left: 0; top: 0; width: 460px; height: 84px; background: #ffffff; border: 2px solid #121212; border-radius: 4px; display: flex; align-items: center; padding: 0 22px; gap: 20px; z-index: 3; }
+      .cartao .hora { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; width: 92px; font-variant-numeric: tabular-nums; }
+      .cartao .marcador { width: 26px; height: 26px; flex: none; position: relative; }
+      .tarefa .marcador { border: 2px solid #121212; border-radius: 4px; }
+      .evento .marcador::before { content: ""; position: absolute; left: 10px; top: -12px; bottom: -12px; width: 6px; background: #f08a9f; border-radius: 3px; }
+      .cartao .barras { flex: 1; }
+      .cartao .barra { height: 12px; background: #c9c9c2; border-radius: 4px; }
+      .cartao .barra + .barra { margin-top: 10px; height: 8px; background: #e6e6e1; }
+      #coluna { position: absolute; left: 1250px; top: 168px; width: 520px; height: 540px; border: 2px solid #121212; border-radius: 4px; background: #ffffff; z-index: 2; opacity: 0; }
+      #coluna-cab { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-bottom: 1px solid #121212; }
+      #coluna-cab span { position: absolute; left: 30px; top: 15px; width: 120px; height: 10px; background: #9f1239; border-radius: 4px; }
+      #final { position: absolute; left: 1010px; top: 330px; width: 820px; z-index: 6; }
+      #marca { font-size: 170px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; opacity: 0; }
+      #fio-fim { width: 600px; height: 2px; background: #121212; margin-top: 30px; }
+      #slogan { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 34px; color: #6a6a64; margin-top: 28px; opacity: 0; }
+      #iris { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 20; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+      <div id="camera">
+        <div id="piso"></div>
+        <div id="chao"></div>
+        <div id="coluna"><div id="coluna-cab"><span></span></div></div>
+        <div class="cartao evento" id="c1"><span class="hora">09:30</span><span class="marcador"></span><div class="barras"><div class="barra" style="width:78%"></div><div class="barra" style="width:44%"></div></div></div>
+        <div class="cartao tarefa" id="c2"><span class="hora">11:00</span><span class="marcador"></span><div class="barras"><div class="barra" style="width:62%"></div><div class="barra" style="width:36%"></div></div></div>
+        <div class="cartao evento" id="c3"><span class="hora">12:30</span><span class="marcador"></span><div class="barras"><div class="barra" style="width:70%"></div><div class="barra" style="width:52%"></div></div></div>
+        <div class="cartao tarefa" id="c4"><span class="hora">15:00</span><span class="marcador"></span><div class="barras"><div class="barra" style="width:56%"></div><div class="barra" style="width:30%"></div></div></div>
+        <div class="cartao evento" id="c5"><span class="hora">18:00</span><span class="marcador"></span><div class="barras"><div class="barra" style="width:84%"></div><div class="barra" style="width:40%"></div></div></div>
+        <div id="kairo"></div>
+        <div id="final">
+          <div id="marca">kairo</div>
+          <div id="fio-fim"></div>
+          <div id="slogan">Agenda e tarefas num lugar só.</div>
+        </div>
+      </div>
+      <svg id="iris" viewBox="0 0 1920 1080"><path id="iris-p" fill="#121212" fill-rule="evenodd" d="" /></svg>
+    </div>
+
+    <script src="assets/mascote.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const m = Mascote.criar(document.getElementById("kairo"));
+      const A = () => m.aplicar();
+      const anima = (vals, t, dur, ease = "power2.inOut") => tl.to(m.v, { ...vals, duration: dur, ease, onUpdate: A }, t);
+
+      // Estado no quadro 0: contente, areia calma, pilha baixa.
+      m.pose({ expressao: "contente", bracos: "baixo", fluxo: 1, pilha: 0.45 });
+      Mascote.vivo(tl, m, 0, 15, { piscadas: [2.0, 5.6, 9.2, 11.6, 14.2] });
+      tl.set("#camera", { scale: 1, x: 0, y: 0, transformOrigin: "960px 516px" }, 0);
+      tl.set("#final", { opacity: 1 }, 0);
+      tl.set("#fio-fim", { scaleX: 0, transformOrigin: "left center" }, 0);
+
+      // Íris a partir do fio de areia (960, 516).
+      const iris = { r: 330 };
+      const desenharIris = () => {
+        const r = iris.r;
+        document.getElementById("iris-p").setAttribute("d", `M0 0H1920V1080H0Z M${960 - r} 516a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`);
+      };
+      desenharIris();
+      tl.to(iris, { r: 1250, duration: 0.6, ease: "power2.in", onUpdate: desenharIris }, 0.05);
+
+      // A · 0–4: espreguiça, areia calma, depois engrossa e o susto.
+      tl.set("#kairo", { x: 0, y: 0 }, 0);
+      Mascote.mudar(tl, m, 0.35, { bracos: "alto", dur: 0.6 });
+      anima({ estica: 0.1 }, 0.45, 0.5, "power2.out");
+      anima({ estica: 0 }, 1.0, 0.4);
+      Mascote.mudar(tl, m, 1.2, { bracos: "baixo", expressao: "contente", dur: 0.5 });
+      tl.to("#camera", { scale: 1.28, duration: 1.0, ease: "power2.inOut" }, 1.5);
+      anima({ fluxo: 4.2 }, 2.5, 0.18, "power2.out");
+      anima({ pilha: 1 }, 2.5, 5.5, "none");
+      Mascote.mudar(tl, m, 3.0, { expressao: "surpreso", dur: 0.4 });
+      anima({ olharY: 5 }, 3.15, 0.25, "power2.out");
+      anima({ estica: 0.12, pulo: 18 }, 3.2, 0.15, "power2.out");
+      anima({ estica: 0, pulo: 0 }, 3.35, 0.3, "power2.in");
+
+      // B · 4–8: cartões caem bagunçados; pânico; a ideia.
+      tl.set("#camera", { scale: 1 }, 4.0);
+      tl.to("#root", { backgroundColor: "#f6b9c5", duration: 0.6, ease: "power1.out" }, 4.0);
+      const caida = [
+        ["#c1", 60, 616, -4, 4.0], ["#c2", 250, 530, 9, 4.15], ["#c3", 40, 440, -11, 4.3],
+        ["#c4", 300, 620, 5, 4.45], ["#c5", 160, 352, 7, 4.6],
+      ];
+      for (const [id, x, y, rot, t] of caida) {
+        tl.set(id, { x, y: -160, rotation: rot * 2 }, 0);
+        tl.to(id, { y, duration: 0.42, ease: "power2.in" }, t);
+        tl.to(id, { rotation: rot, duration: 0.5, ease: "back.out(2)" }, t + 0.3);
+        tl.to(id, { y: y - 14, duration: 0.12, ease: "power1.out", yoyo: true, repeat: 1 }, t + 0.42);
+      }
+      Mascote.mudar(tl, m, 5.0, { expressao: "preocupado", giro: -0.55, dur: 0.4 });
+      anima({ fluxo: 5.5 }, 5.0, 0.3, "power2.out");
+      anima({ giro: 0.55 }, 5.6, 0.35, "back.out(1.6)");
+      anima({ giro: -0.3 }, 6.1, 0.3, "back.out(1.6)");
+      anima({ sup: 0.65, sob: 12 }, 6.5, 0.3, "power2.in");
+      Mascote.mudar(tl, m, 7.0, { expressao: "curioso", giro: 0.35, bracos: "apontar", dur: 0.5 });
+      anima({ estica: 0.08 }, 7.0, 0.2, "power2.out");
+      anima({ estica: 0 }, 7.2, 0.35);
+
+      // C · 8–12: a coluna Hoje; um cartão por batida; a areia acalma.
+      tl.fromTo("#coluna", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, 7.7);
+      const vagas = [["#c1", 8.0, 4.2], ["#c2", 9.5, 3.3], ["#c3", 10.0, 2.5], ["#c4", 10.5, 1.7], ["#c5", 11.0, 1.0]];
+      vagas.forEach(([id, t, fluxo], i) => {
+        tl.set(id, { zIndex: 7 }, t - 0.42);
+        tl.to(id, { x: 1280, duration: 0.42, ease: "power1.inOut" }, t - 0.42);
+        tl.to(id, { y: 120 + i * 60, duration: 0.21, ease: "power2.out" }, t - 0.42);
+        tl.to(id, { y: 228 + i * 94, duration: 0.21, ease: "power2.in" }, t - 0.21);
+        tl.to(id, { rotation: 0, duration: 0.42, ease: "power2.out" }, t - 0.42);
+        tl.set(id, { zIndex: 4 }, t);
+        anima({ fluxo }, t, 0.3, "power2.out");
+      });
+      Mascote.mudar(tl, m, 8.4, { expressao: "contente", giro: 0.25, bracos: "baixo", dur: 0.45 });
+      tl.to("#root", { backgroundColor: "#fbdde2", duration: 1.0, ease: "power1.inOut" }, 9.5);
+      tl.to("#root", { backgroundColor: "#ffffff", duration: 1.0, ease: "power1.inOut" }, 10.6);
+      Mascote.mudar(tl, m, 11.0, { expressao: "orgulhoso", giro: 0, bracos: "cintura", dur: 0.5 });
+      anima({ estica: -0.05 }, 11.4, 0.3, "sine.inOut");
+      anima({ estica: 0.03 }, 11.7, 0.25, "sine.inOut");
+
+      // D · 12–15: a coluna se recolhe; pulo, giro e assentamento; nome e slogan.
+      tl.to("#c5, #c4, #c3, #c2, #c1, #coluna", { x: 600, y: 360, scale: 0.15, opacity: 0, duration: 0.4, ease: "power2.in", stagger: 0.03 }, 11.8);
+      tl.to("#kairo", { x: -340, duration: 0.7, ease: "power2.inOut" }, 12.0);
+      anima({ estica: -0.16 }, 12.0, 0.12, "power2.in");
+      anima({ estica: 0.12, pulo: 70 }, 12.12, 0.32, "power2.out");
+      anima({ giro: 2 }, 12.12, 0.3, "power1.in");
+      tl.set(m.v, { giro: -2, onComplete: A }, 12.42);
+      anima({ giro: 0 }, 12.42, 0.32, "power2.out");
+      anima({ pulo: 0, estica: 0 }, 12.44, 0.3, "power2.in");
+      anima({ estica: -0.14 }, 12.74, 0.1, "power2.out");
+      anima({ estica: 0 }, 12.84, 0.3, "back.out(2.5)");
+      Mascote.mudar(tl, m, 12.75, { expressao: "contente", bracos: "baixo", dur: 0.4 });
+      tl.fromTo("#marca", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 12.6);
+      tl.to("#fio-fim", { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 12.75);
+      tl.fromTo("#slogan", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, 12.9);
+      Mascote.mudar(tl, m, 13.6, { bracos: "tchau", dur: 0.4 });
+      anima({ dbd: -40 }, 14.0, 0.25, "sine.inOut");
+      anima({ dbd: -75 }, 14.25, 0.25, "sine.inOut");
+      anima({ dbd: -40 }, 14.5, 0.25, "sine.inOut");
+      tl.to({}, { duration: 0.01 }, 14.99);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

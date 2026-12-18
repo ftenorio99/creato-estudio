@@ -1,5 +1,6 @@
 // Mascote do kairo: a ampulheta do símbolo oficial (marca/simbolo.svg, ampliado 10x) com rosto, braços e pés.
 // Desenho plano em SVG. Virar é deslizar o rosto pelo bulbo (a ampulheta é igual de todos os lados), nunca 3D.
+// Também: `fluxo` (grossura do fio de areia) e `pilha` (areia embaixo, 0 a 1) para o tempo correr na história.
 // Uso numa cena: <div id="kairo"></div> + <script src="mascote.js"></script>; depois
 //   const m = Mascote.criar(document.getElementById('kairo'));
 //   m.pose({ expressao: 'contente', giro: 0, bracos: 'baixo' });           // estado parado (quadro 0)
@@ -78,7 +79,7 @@
 
     const estado = { expressao: 'neutro', giro: 0, bracos: 'baixo', piscar: 0 };
     // Valores numéricos que o GSAP anima; `aplicar` desenha a partir deles (um quadro é função só desses números).
-    const v = { ...EXPRESSOES.neutro, giro: 0, piscar: 0, ...pesosBraco(BRACOS.baixo), pulo: 0, estica: 0 };
+    const v = { ...EXPRESSOES.neutro, giro: 0, piscar: 0, ...pesosBraco(BRACOS.baixo), pulo: 0, estica: 0, fluxo: 1, pilha: 1 };
     function pesosBraco(b) { return { be: b.e, bd: b.d, dbe: b.de, dbd: b.dd }; }
     function aplicar() {
       const g = Math.max(-2, Math.min(2, v.giro)), a = Math.min(1, Math.abs(g)); // além de 1: de costas
@@ -102,13 +103,16 @@
       bD.g.setAttribute('transform', `translate(${166 + 10 * Math.max(-1, Math.min(1, g))} 100) rotate(${v.bd})`);
       bE.ante.setAttribute('transform', `translate(26 0) rotate(${-v.dbe})`);
       bD.ante.setAttribute('transform', `translate(26 0) rotate(${v.dbd})`);
+      // Areia: `fluxo` engrossa o fio (1 = calmo), `pilha` é o tanto de areia embaixo (0 a 1).
+      fio.setAttribute('width', (3 * v.fluxo).toFixed(2)); fio.setAttribute('x', (120 - 1.5 * v.fluxo).toFixed(2));
+      areia.setAttribute('transform', `translate(120 178) scale(${(0.55 + 0.45 * v.pilha).toFixed(3)} ${Math.max(0.01, v.pilha).toFixed(3)}) translate(-120 -178)`);
       // Pulo e comprime/estica mantendo o volume, com a origem nos pés.
       const sy = 1 + v.estica, sx = 1 / Math.sqrt(sy);
       corpo.setAttribute('transform', `translate(120 ${228 - v.pulo}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-120 -228)`);
     }
     const m = {
       svg, v, aplicar,
-      pose(p) { Object.assign(estado, p); if (p.expressao) Object.assign(v, EXPRESSOES[p.expressao]); if (p.bracos) Object.assign(v, pesosBraco(BRACOS[p.bracos])); for (const k of ['giro', 'pulo', 'estica', 'piscar']) if (p[k] != null) v[k] = p[k]; aplicar(); },
+      pose(p) { Object.assign(estado, p); if (p.expressao) Object.assign(v, EXPRESSOES[p.expressao]); if (p.bracos) Object.assign(v, pesosBraco(BRACOS[p.bracos])); for (const k of ['giro', 'pulo', 'estica', 'piscar', 'fluxo', 'pilha']) if (p[k] != null) v[k] = p[k]; aplicar(); },
     };
     m.pose({});
     return m;

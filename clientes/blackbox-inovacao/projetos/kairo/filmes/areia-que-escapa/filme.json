@@ -1,0 +1,12 @@
+{
+  "app": "kairo",
+  "titulo": "Areia que escapa",
+  "tipo": "mascote",
+  "formato": "16:9",
+  "duracao": 15,
+  "fontes": ["Archivo.ttf", "JetBrainsMono-Medium.ttf", "JetBrainsMono-Bold.ttf"],
+  "arquivos": { "mascote.js": "marca/mascote/mascote.js" },
+  "cortes": [4, 8, 12],
+  "fim": 12,
+  "trilha": "Ainda sem trilha."
+}
