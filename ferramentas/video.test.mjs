@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { montarHtml, montarPromo, lerPreco } from './video-promo.mjs';
+import { montarHtml, montarPromo, lerPreco, resolverMovimento, SIMULACOES } from './video-promo.mjs';
 import { narrar, duracaoWav, acharVoz } from './narrar.mjs';
 import { argumentos, finalizar } from './finalizar.mjs';
 
@@ -49,6 +49,27 @@ test('promo: cartão final com preço', () => {
   assert.match(html, /<p class="antigo">De R\$ 10<\/p>/);
   assert.match(html, /tl\.fromTo\("#fim \.atual"/);
   assert.doesNotMatch(html, /\{\{/);
+});
+
+test('promo: movimentos simulados e animatic', () => {
+  assert.deepEqual(resolverMovimento('-'), { nome: '', simulacao: 'zoom-lento' });
+  assert.deepEqual(resolverMovimento('orbita'), { nome: 'orbita', simulacao: 'panoramica' });
+  assert.deepEqual(resolverMovimento('subir'), { nome: 'subir', simulacao: 'subir' });
+  assert.equal(resolverMovimento('efeito-sem-mapa').simulacao, 'aproximar');
+  for (const s of Object.values(SIMULACOES)) assert.equal(s.foto.length, 2);
+  const { html } = montarHtml({ ...base, movimentos: ['acender', 'orbita'], animatic: true });
+  assert.match(html, /<div class="luz"><\/div>/);
+  assert.match(html, /tl\.fromTo\("#cena1 \.luz"/);
+  assert.match(html, /"xPercent":6/);
+  assert.match(html, /Animatic · clipe: acender/);
+  assert.match(html, /Animatic · clipe: orbita/);
+  const normal = montarHtml(base).html;
+  assert.doesNotMatch(normal, /etiqueta|class="luz"/);
+  assert.throws(() => montarHtml({ ...base, movimentos: ['orbita'] }), /um por foto/);
+  const raiz = raizComPecas();
+  const op = { projeto: 'p', fotos: ['a-v1.jpg', 'b-v1.jpg'], frases: ['Um', 'Dois'], chamada: 'Fim', soMontar: true, raiz };
+  assert.equal(montarPromo({ ...op, animatic: true, movimentos: ['aproximar', '-'] }).cena, 'projetos/p/cenas/animatic-9x16-v1.cena');
+  assert.throws(() => montarPromo({ ...op, movimentos: ['voar-alto', '-'] }), /Movimento desconhecido/);
 });
 
 test('promo: recusa entradas erradas', () => {

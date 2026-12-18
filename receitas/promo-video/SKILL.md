@@ -29,6 +29,15 @@ Para um plano de abertura com profundidade: o produto recortado flutua num cená
 ## Mais tomadas da mesma foto (barato)
 Antes de pensar em clipe: `npm run angulos -- <projeto> <foto> --angulos tres-quartos,close,de-cima --sujeito "..."` gera outros ângulos da foto aprovada (cerca de US$ 0,02 cada, dizer o total antes). As fotos novas entram em `--fotos` do `video-promo`.
 
+## Animatic antes de pagar (grátis, obrigatório quando houver clipe pago)
+Antes de gerar qualquer clipe, montar o vídeo inteiro só com fotos e o movimento planejado de cada cena:
+`node ferramentas/video-promo.mjs <projeto> --animatic --fotos a.jpg,b.jpg,c.jpg --movimentos "acender,-,orbita" --frases "..." --chamada "..."`
+- `--movimentos` leva um item por foto: o nome do efeito do catálogo que será pago depois (`orbita`, `aproximacao`, `flutuar`...) ou uma simulação (`aproximar`, `afastar`, `panoramica`, `subir`, `descer`, `girar`, `acender`). `-` deixa o zoom lento padrão. O efeito vira a simulação mais parecida (órbita vira panorâmica, flutuar vira subir).
+- Cada cena leva a etiqueta "Animatic · clipe: <efeito>", e o arquivo sai como `animatic-<formato>-vN.mp4`.
+- Para `acender`, use a foto **acesa**: a simulação começa escura e clareia.
+- Mostrar o animatic ao Fernando com o custo total dos clipes planejados. Só com o ok dele gerar os clipes e trocar cada foto pelo `.mp4` no mesmo comando, sem `--animatic`.
+- `--movimentos` também serve no vídeo final, para dar movimento a fotos que não vão virar clipe.
+
 ## Clipe generativo (opcional, pago)
 Usar só quando o movimento fizer diferença e **só em imagem já aprovada**: é a chamada mais cara do estúdio.
 1. Dizer o custo antes: rascunho custa US$ 0,04 por segundo (5 s = US$ 0,20) e final custa US$ 0,08 por segundo (5 s = US$ 0,40). Conferir `npm run saldo` e esperar o ok.
