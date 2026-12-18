@@ -1,0 +1,12 @@
+{
+  "app": "opsonia",
+  "titulo": "Para onde foi o dinheiro?",
+  "estilo": "Dark Tech Keynote (Lemo-Opuscar), adaptado à linha editorial; ver TREATMENT.md",
+  "formato": "16:9",
+  "duracao": 20,
+  "fontes": ["Archivo.ttf", "JetBrainsMono-Medium.ttf", "JetBrainsMono-Bold.ttf"],
+  "arquivos": {},
+  "cortes": [2, 4, 6, 8, 10, 12, 13, 16],
+  "fim": 16,
+  "trilha": "Ainda sem trilha."
+}
