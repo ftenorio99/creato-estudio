@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { montarHtml, montarProduto3d } from './video-produto3d.mjs';
-import { espalhar, tirarQuadros } from './quadros.mjs';
+import { espalhar, tirarQuadros, momentosDosCortes } from './quadros.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const MODELO = readFileSync(join(AQUI, '..', 'modelos-de-cena', 'produto-3d', 'modelo.html'), 'utf8');
@@ -54,6 +54,12 @@ test('produto 3D: exige recorte transparente, apara a sobra e leva o Three.js ju
 test('quadros: momentos no meio de cada trecho', () => {
   assert.deepEqual(espalhar(12, 4), [1.5, 4.5, 7.5, 10.5]);
   assert.deepEqual(espalhar(9, 3), [1.5, 4.5, 7.5]);
+});
+
+test('quadros: antes e depois de cada corte', () => {
+  assert.deepEqual(momentosDosCortes({ duracao: 15, cortes: [4, 8], fim: 12 }, 15), [3.95, 4.05, 7.95, 8.05, 11.95, 12.05]);
+  assert.equal(momentosDosCortes({ duracao: 20, cortes: [1, 2, 3, 4, 5, 6, 7, 8] }, 20).length, 12);
+  assert.throws(() => momentosDosCortes({ duracao: 10, cortes: [] }, 10), /cortes/);
 });
 
 test('quadros: monta a folha versionada sem sobrescrever', async () => {

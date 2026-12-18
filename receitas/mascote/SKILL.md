@@ -32,7 +32,7 @@ Base: o guia de animação de personagem do ClaudeAnimationBase (github.com/John
    As **leituras** são a folha de tempo: cada uma precisa de tempo para o olho achar, entender e registrar. Duas leituras importantes nunca ao mesmo tempo. Se não cabem no plano, alongar o plano ou cortar uma leitura.
 3. **Poses-chave primeiro.** Montar cada plano parado nas poses principais e conferir como fotos (`quadros --tempos`). Se a pose não se lê parada, o movimento não salva.
 4. **Movimento.** Só depois das poses, animar entre elas com GSAP, plano por plano, na ordem. O filme mora em `clientes/<cliente>/projetos/<projeto>/filmes/<filme>/` (`index.html`, `filme.json` com `"arquivos": {"mascote.js": "marca/mascote/mascote.js"}` e, no HTML, `<script src="assets/mascote.js">`, `STORYBOARD.md`) e renderiza com `npm run filme -- <cliente> <projeto> <filme>`, como o filme de app.
-5. **Conferir.** Folha do filme inteiro (`quadros`), e para cada momento-chave (virada, susto, pulo, passagem) uma folha com quadros a cada 0,04 s (`quadros --tempos`). Ler em ordem perguntando "para onde o espectador olha agora, e já entendeu?".
+5. **Conferir.** Folha do filme inteiro (`quadros`), folha das passagens (`quadros --cortes`), e para cada momento-chave (virada, susto, pulo, passagem) uma folha com quadros a cada 0,04 s (`quadros --tempos`). Ler em ordem perguntando "para onde o espectador olha agora, e já entendeu?".
 6. **Trilha (paga, pedir ok)** e mixagem como no `filme-app`, com os tempos das ações na grade da música.
 
 ## Regras de animação
