@@ -37,7 +37,8 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
 - Escolher o provedor depois do Higgsfield.
 - Mascote do kairo: folha de modelo e o filme "Areia que escapa" (15 s, com trilha que bateu 3 de 3 viradas) feitos e aprovados em 18/12; renderizados só na nuvem.
-- [Mascote V2 do kairo](../projetos/blackbox-kairo/LEIAME-v2.md) em revisão. Oito expressões em SVG, conceito do Higgsfield e estudo do Tripo HD 2.5. Modelo reconstruído no Blender com areia e vidro separados, exportado em GLB e conferido localmente. A V1 segue no filme.
+- [Mascote V2 do kairo](../projetos/blackbox-kairo/LEIAME-v2.md) em revisão. Oito expressões em SVG, conceito do Higgsfield e estudo do Tripo HD 2.5. Modelo reconstruído no Blender com areia e vidro separados, exportado em GLB e conferido localmente. A V1 segue no filme original.
+- [Areia que escapa em 3D](../projetos/blackbox-kairo/areia-3d/LEIAME.md) em revisão. Armadura de 20 ossos, expressões por chaves de forma e atuação extraída da linha do tempo aprovada. GLB animado, Blender, visualizador e MP4 de 15 s a 30 fps gerados localmente. A cópia 3D está sem áudio. A trilha original não veio com a cena.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
 - Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1); falta um filme de teste num estilo dele (ver `docs/direcao-de-arte.md`).
