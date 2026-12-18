@@ -5,7 +5,7 @@ Resumo para quem continua o trabalho, no Claude Code do PC ou na nuvem. O histó
 ## O que existe
 | Área | Ferramentas | Testado |
 | --- | --- | --- |
-| Custos | `custos`, `saldo` (Kie) | PC, com chave real |
+| Custos | `custos`, `saldo` (Higgsfield ou Kie) | PC: Kie com chave real; Higgsfield pela CLI em 18/12 |
 | Imagem | `imagem-gerar` (Seedream), `imagem-editar` (Nano Banana 2.1), `angulos`, `recortar-fundo`, `formatos`, `titulo` | gerar e editar com chave real no PC; ângulos só pelo Higgsfield (ver abaixo) |
 | Clipe pago | `video-clipe` (Wan 3.0), `efeitos` (108 efeitos em `config/efeitos.json`) | rascunho 480P com chave real no PC (40 créditos Kie por 5 s) |
 | Vídeo por código | `video-promo` (com `--preco`, `--animatic --movimentos`), `video-explicativo`, `video-produto3d`, `filme` | promo, explicativo e 3D no PC; `filme` no PC (opsonia, 18/12) e na nuvem |
@@ -21,8 +21,8 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`, `mascote`
 - Os `.blend`, o cache da areia e os vídeos ficam só neste PC: `pecas/` e `saida/` não vão para o Git.
 
 ## Provedores: situação atual
-- **Kie** é o provedor das ferramentas (`config/modelos.json`). Funciona com chave real, mas em 17/12 o Fernando não conseguiu pôr mais créditos. Em 18/12 a consulta de saldo indicou chave expirada. Rodar `npm run saldo` antes de qualquer chamada paga.
-- **Higgsfield** é o provedor principal desde 18/12 (decisão do Fernando: melhor custo-benefício). Plano Starter mantido: US$ 19 por mês, 270 créditos que se renovam a cada mês e não acumulam, cerca de US$ 0,07 por crédito. Teto mensal do estúdio subiu para US$ 20 (`config/limites.json`). Usado pelos conectores do Claude e do Codex. Nenhuma ferramenta do repositório chama o Higgsfield. Saldo em 18/12 após o estudo do mascote do kairo: 69,11 créditos. Gastar só com o ok do Fernando, lote por lote.
+- **Higgsfield** é o provedor principal desde 18/12 (decisão do Fernando: melhor custo-benefício). Plano Starter mantido: US$ 19 por mês, 270 créditos que se renovam a cada mês e não acumulam, cerca de US$ 0,07 por crédito. Teto mensal do estúdio subiu para US$ 20 (`config/limites.json`). Desde 18/12 é o provedor padrão das ferramentas pagas (`imagem-gerar`, `imagem-editar`, `angulos`, `video-clipe`), pela CLI oficial `@higgsfield/cli`, que usa os créditos do plano. A API do Higgsfield foi descartada: cobra à parte, num saldo em dólar, e não tem Nano Banana nem áudio avulso. Narração e trilha seguem pelo conector do Claude. Saldo em 18/12 após o estudo do mascote do kairo: 69,11 créditos. Gastar só com o ok do Fernando, lote por lote.
+- **Kie** fica como alternativa (`--provedor kie`). Funcionou com chave real, mas em 17/12 o Fernando não conseguiu pôr mais créditos e em 18/12 a consulta de saldo indicou chave expirada.
 - **Alternativas** (se o Higgsfield deixar de valer): pesquisados OpenRouter (preço oficial, cartão com taxa), WaveSpeed (cartão e PayPal, créditos não expiram), fal e Replicate (créditos valem 1 ano). Trocar é mexer em `config/modelos.json` e em `ferramentas/provedores/`.
 
 ## O que os testes ensinaram

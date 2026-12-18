@@ -18,6 +18,8 @@ npm install          # instala a CLI do HyperFrames e o sharp
 pipx install "rembg[cpu,cli]"  # recorte de fundo local (opcional)
 npm run skills       # instala as skills do HyperFrames para o Claude Code
 cp .env.example .env # depois preencha as chaves
+npm install -g @higgsfield/cli && higgsfield auth login  # provedor padrão das ferramentas pagas
+higgsfield workspace list   # e depois: higgsfield workspace set <id>
 npm test             # confere as ferramentas
 npx impeccable telemetry off  # uma vez: desliga a telemetria do Impeccable
 npm run filme        # lista clientes, projetos e filmes guardados
