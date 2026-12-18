@@ -39,6 +39,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - Receita `mascote` escrita em 18/12 e ainda sem filme: o primeiro teste faz a folha de modelo de um símbolo (ex.: a ampulheta do kairo) e um filme curto.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
+- Biblioteca de estilos: instalar o plugin do Lemo-Opuscar no PC e testar um filme curto de app num estilo dele (ver `docs/direcao-de-arte.md`).
 
 ## Onde estão os vídeos de teste
 Os vídeos de teste feitos na nuvem estão na biblioteca do projeto Creato no Claude (o filme do opsonia, feito no PC, está em `projetos/blackbox-opsonia/saida/`) (pasta `creato-testes`: tênis, abajur, poltrona, kairo e skopia). As pastas `projetos/*/pecas` e `saida` não vão para o Git.
