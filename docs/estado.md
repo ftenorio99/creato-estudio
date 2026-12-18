@@ -32,14 +32,14 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 - **GSAP na checagem**: o HyperFrames barra `transform` no CSS de um elemento que o GSAP anima; ponha o estado inicial com `tl.set` no tempo 0. Um `fromTo` que começa depois do 0 aplica o estado inicial já no quadro 0: use `immediateRender: false`.
 
 ## Pendências
-- Rodar no PC: `trilha`, `finalizar` e `narrar` (o Piper ainda não está instalado lá). `filme` e `quadros` já rodaram no PC.
+- Rodar no PC: `trilha`, `finalizar` e `narrar` (o Piper rodou lá em 18/12 com a voz pt_BR-faber-medium). `filme` e `quadros` já rodaram no PC.
 - Opsonia: o Fernando revisar a linha editorial (slogan "Da nota fiscal ao preço certo.") e o filme; depois, trilha (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
 - Escolher o provedor depois do Higgsfield.
 - Mascote do kairo: folha de modelo e o filme "Areia que escapa" (15 s, com trilha que bateu 3 de 3 viradas) feitos e aprovados em 18/12; renderizados só na nuvem.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
-- Biblioteca de estilos: instalar o plugin do Lemo-Opuscar no PC e testar um filme curto de app num estilo dele (ver `docs/direcao-de-arte.md`).
+- Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1); falta um filme de teste num estilo dele (ver `docs/direcao-de-arte.md`).
 
 ## Onde estão os vídeos de teste
 Os vídeos de teste feitos na nuvem estão na biblioteca do projeto Creato no Claude (o filme do opsonia, feito no PC, está em `projetos/blackbox-opsonia/saida/`) (pasta `creato-testes`: tênis, abajur, poltrona, kairo e skopia). As pastas `projetos/*/pecas` e `saida` não vão para o Git.
