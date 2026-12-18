@@ -71,9 +71,10 @@
       .li .valor { margin-left: auto; font-size: 24px; }
       #l-total { top: auto; bottom: 116px; left: 20px; right: 20px; height: 84px; padding: 0 22px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
       #l-total .valor { font-size: 36px; }
-      #nav { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: var(--bg); border-top: 1px solid var(--border); display: flex; padding: 16px 10px 0; z-index: 3; }
-      .aba { flex: 1; text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
-      .aba i { display: block; width: 26px; height: 26px; border: 2px solid currentColor; border-radius: 6px; margin: 0 auto 6px; }
+      #nav { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: var(--bg); border-top: 1px solid var(--border); display: flex; padding: 14px 10px 0; z-index: 3; }
+      .aba { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+      .aba svg { width: 26px; height: 26px; }
+      #aba-ativa { position: absolute; top: 0; left: 10px; width: 94px; height: 3px; background: var(--acao); border-radius: 2px; }
 
       /* 3–4. as notas no palco */
       .nota { position: absolute; left: 1000px; width: 700px; height: 96px; display: flex; align-items: center; padding: 0 28px; }
@@ -145,11 +146,11 @@
             </div>
             <div class="cartao" id="p-notas">
               <h3>Notas recentes</h3>
-              <div class="p-n"><span>16/12 · Atacado do Largo</span><span>398,70</span></div>
-              <div class="p-n"><span>13/12 · Mercado São Jorge</span><span>186,40</span></div>
+              <div class="p-n"><span>16/12 · Atacadão Sul</span><span>398,70</span></div>
+              <div class="p-n"><span>13/12 · Mercado Bom Preço</span><span>186,40</span></div>
               <div class="p-n"><span>10/12 · Padaria Aurora</span><span>23,50</span></div>
               <div class="p-n"><span>07/12 · Sacolão da Vila</span><span>64,90</span></div>
-              <div class="p-n"><span>03/12 · Atacado do Largo</span><span>424,70</span></div>
+              <div class="p-n"><span>03/12 · Atacadão Sul</span><span>424,70</span></div>
             </div>
           </div>
           <div class="pagina" id="lista">
@@ -161,7 +162,14 @@
             <div class="li" id="li3" style="top: 458px"><span class="cx"></span><div><div class="n">Azeite 500 ml</div><div class="r">REF. R$ 37,90</div></div><span class="valor">37,90</span></div>
             <div class="cartao" id="l-total"><span class="rot">TOTAL ESTIMADO</span><span class="valor" id="l-total-v">R$ 0,00</span></div>
           </div>
-          <div id="nav"><div class="aba" id="a-ini"><i></i>Início</div><div class="aba"><i></i>Preços</div><div class="aba" id="a-lis"><i></i>Listas</div><div class="aba"><i></i>Alertas</div></div>
+          <div id="nav">
+            <div id="aba-ativa"></div>
+            <div class="aba" id="a-ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>Início</div>
+            <div class="aba" id="a-lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2M9 20a1 1 0 1 0 0 .1M18 20a1 1 0 1 0 0 .1" /></svg>Lista</div>
+            <div class="aba" id="a-precos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></svg>Preços</div>
+            <div class="aba" id="a-alertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" /></svg>Alertas</div>
+            <div class="aba" id="a-ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></svg>Ajustes</div>
+          </div>
         </div>
       </div>
 
@@ -170,11 +178,11 @@
       <div id="num"><span id="num-v" class="valor">R$ 1.098,20</span></div>
 
       <!-- notas no palco -->
-      <div class="nota cartao" id="n0" style="top: 150px"><div><div class="n">Atacado do Largo</div><div class="d">16/12/2026</div></div><div class="valor">R$ 398,70</div></div>
-      <div class="nota cartao" id="n1" style="top: 262px"><div><div class="n">Mercado São Jorge</div><div class="d">13/12/2026 · 12 ITENS</div></div><div class="valor">R$ 186,40</div></div>
+      <div class="nota cartao" id="n0" style="top: 150px"><div><div class="n">Atacadão Sul</div><div class="d">16/12/2026</div></div><div class="valor">R$ 398,70</div></div>
+      <div class="nota cartao" id="n1" style="top: 262px"><div><div class="n">Mercado Bom Preço</div><div class="d">13/12/2026 · 12 ITENS</div></div><div class="valor">R$ 186,40</div></div>
       <div class="nota cartao" id="n2" style="top: 374px"><div><div class="n">Padaria Aurora</div><div class="d">10/12/2026</div></div><div class="valor">R$ 23,50</div></div>
       <div class="nota cartao" id="n3" style="top: 486px"><div><div class="n">Sacolão da Vila</div><div class="d">07/12/2026</div></div><div class="valor">R$ 64,90</div></div>
-      <div class="nota cartao" id="n4" style="top: 598px"><div><div class="n">Atacado do Largo</div><div class="d">03/12/2026</div></div><div class="valor">R$ 424,70</div></div>
+      <div class="nota cartao" id="n4" style="top: 598px"><div><div class="n">Atacadão Sul</div><div class="d">03/12/2026</div></div><div class="valor">R$ 424,70</div></div>
       <div id="foco"></div>
       <div id="s-total"><span class="rot">DEZEMBRO · 5 NOTAS</span><span class="valor" id="s-total-v">R$ 0,00</span></div>
       <div class="cartao" id="s-gasto"><div class="rot">GASTO DO MÊS</div><div class="valor" id="s-gasto-v">R$ 1.098,20</div></div>
@@ -183,7 +191,7 @@
       <div id="cam">
         <div id="nota">
           <div class="cartao" id="nota-fundo"></div>
-          <div id="nota-topo"><div class="n">Mercado São Jorge</div><div class="d">13/12/2026 · NOTA 048213 · 12 ITENS</div></div>
+          <div id="nota-topo"><div class="n">Mercado Bom Preço</div><div class="d">13/12/2026 · NOTA 048213 · 12 ITENS</div></div>
           <div class="it" id="k0" style="top: 96px"><span class="n">Café torrado 500 g</span><span class="selo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-4 2 2 4-4M13 9V5H9" /></svg>18,6%</span><span class="v">21,90</span></div>
           <div class="it" id="k1" style="top: 160px"><span class="n">Arroz 5 kg</span><span class="v">27,90</span></div>
           <div class="it" id="k2" style="top: 224px"><span class="n">Leite integral 1 L ×6</span><span class="selo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-4 2 2 4-4M13 9V5H9" /></svg>7,2%</span><span class="v">32,94</span></div>
@@ -297,7 +305,7 @@
       tl.to("#s-gasto", { scaleY: 0.02, duration: 0.22, ease: "power2.in" }, 6.0);
       tl.to("#s-gasto", { scaleX: 0, opacity: 0, duration: 0.15, ease: "power2.in" }, 6.22);
 
-      // ---- 4 (6,0): a soma fecha; a nota do Mercado São Jorge ganha o azul (7,0)
+      // ---- 4 (6,0): a soma fecha; a nota do Mercado Bom Preço ganha o azul (7,0)
       tl.to("#foco", { opacity: 1, duration: 0.3, ease: "power2.out" }, 7.0);
 
       // ---- 5 (8,0): a linha se expande na nota inteira; a luz desce e acende um item por semicolcheia
@@ -329,7 +337,8 @@
       tl.set(".li", { opacity: 0 }, 0);
       tl.set("#l-total", { opacity: 0 }, 0);
       tl.set("#a-ini", { color: "#989fa7" }, 12.0);
-      tl.set("#a-lis", { color: "#4dacf6" }, 12.0);
+      tl.set("#a-lista", { color: "#4dacf6" }, 12.0);
+      tl.set("#aba-ativa", { x: 94.4 }, 12.0);
       tl.set("#aparelho", { x: 0, y: 20 }, 12.0);
       tl.to("#aparelho", { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 12.25);
       // (item no painel, linha da lista): de baixo para cima, para nenhum alcançar o outro no caminho
