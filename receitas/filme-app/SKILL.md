@@ -12,6 +12,7 @@ Objetivo: um filme de 15 s em 16:9 que mostra o app em uso, feito só em código
 
 ## Passos
 1. **História.** Propor três histórias diferentes em uma linha cada e deixar o Fernando escolher (ex.: "um dia em 15 s", "dois apps viram um", "showreel de especificações").
+   Depois da escolha, escrever o storyboard (planos com tempos e, em cada um, as leituras na ordem em que o espectador precisa entender; formato em `receitas/mascote/SKILL.md`) e mostrar antes de codificar.
 2. **Cena.** Copiar o filme mais parecido de `clientes/<cliente>/projetos/*/filmes/` para `clientes/<cliente>/projetos/<projeto>/filmes/<filme>/` e trocar interface, legendas e final. Regras do formato:
    - quadro 0 já com a interface na tela;
    - uma virada a cada 2 s (ou em tempos fixos anotados), com legenda curta à esquerda;
