@@ -51,7 +51,7 @@ Storyboard: `storyboard.jpg` (fonte em HTML na pasta de trabalho, `projetos/blac
 | 5 | 8,0 | Linha se expande (8,0–8,5); luz e câmera descem 8,5–10,0 (12 itens) | — |
 | 6 | 10,0 | Silêncio 10,0–10,5 e itens sem alta saem; altas em 10,5 · 11,0 · 11,5 | 03 / 04 · ALTAS: "Pagou mais / pelo mesmo." (10,0–13,0) |
 | 7 | 12,0 | Recolher, uma peça por 0,25 s | — |
-| 7–8 | 13,0 | Lista no celular; caixa marcada em 14,0; total conta 14,0–15,0 | 04 / 04 · LISTA: "Compre / sabendo o preço." (13,0–16,0) |
+| 7–8 | 13,0 | Lista no celular; caixa marcada em 14,0; total conta 14,0–15,0 | 04 / 04 · LISTA: "A próxima / lista, já somada." (13,0–16,0; trocada em 18/12 pela regra de foco da linha editorial, antes "Compre / sabendo o preço.") |
 | 8 | 15,5–16,0 | Celular se achata num ponto; quase silêncio | — |
 | 9–10 | 16,0–20,0 | Alça 16,0–16,25 · borda 16,25–16,5 · ripas 16,5 · 16,625 · 16,75 · nome e slogan 16,5 | Slogan: "Lembre quanto custa sua lista." |
 
