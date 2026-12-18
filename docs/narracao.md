@@ -5,8 +5,9 @@ Duas vias. A escolhida para filmes de cliente é a do ElevenLabs; o Piper fica c
 ## ElevenLabs pelo Higgsfield (padrão, pago)
 Em 18/12/2026 o Fernando ouviu o slogan do kairo no Piper e achou que "não soa natural". Testamos três vozes prontas do ElevenLabs pelo Higgsfield e a **Helena** foi a escolhida.
 - Modelo `text2speech_v2`, `variant: "elevenlabs"`, `voice_type: "preset"`, voz Helena `3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd`. Também testadas: Livia `984ddbed-83d3-5388-84ce-02fe6c24befa` e Andre `f1e8226e-2248-4d5f-b43c-0a79e9949dbf`.
-- Custo: 0,15 crédito por frase curta. Só com ok do Fernando para cada lote; os créditos do Higgsfield se renovam todo mês e não acumulam.
-- Gerado pelo conector do Higgsfield (não há ferramenta no repositório). Salvar o MP3 em `projetos/<pasta>/pecas/narracao-<voz>-vN.mp3` e usar no `finalizar`.
+- Custo: 0,15 crédito por frase curta (mínimo). Só com ok do Fernando para cada lote; os créditos do Higgsfield se renovam todo mês e não acumulam.
+- Pela ferramenta: `node ferramentas/narrar.mjs <projeto> --texto "..." --voz helena` (ou `livia`, `andre`). Checa o teto, sai em `projetos/<projeto>/pecas/narracao-helena-vN.mp3` e registra o custo real. O catálogo de vozes fica em `config/modelos.json` (`tarefas.narracao.higgsfield.vozes`); a lista completa do Higgsfield sai de `higgsfield voices list`.
+- Preço pela CLI em 18/12/2026: 0,003 crédito por caractere, mínimo de 0,15 (até 50 caracteres).
 - Para a voz cair num momento do filme, use `--atraso <segundos>`. Ex.: o slogan do "Areia que escapa" aparece em 12,9 s, então a voz entra em 12,35 s.
 
 # Narração local com o Piper

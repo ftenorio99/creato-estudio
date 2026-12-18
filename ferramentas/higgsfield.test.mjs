@@ -10,6 +10,9 @@ import { nomeDoProvedor, prepararPago } from './lib/pago.mjs';
 import { gerarImagens } from './imagem-gerar.mjs';
 import { editarImagem } from './imagem-editar.mjs';
 import { gerarClipe } from './video-clipe.mjs';
+import { narrarPago } from './narrar.mjs';
+import { gerarTrilha } from './trilha.mjs';
+import { listarEfeitos } from './efeitos.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const USD = 0.0704;
@@ -162,4 +165,48 @@ test('video-clipe pelo Higgsfield: start/end image, adaptive vira auto e o preç
   await gerarClipe({ projeto: 'p', arquivo: 'foto-v1.jpg', prompt: 'x', segundos: 4, final: true, formato: '9:16', raiz: r, provedor: final });
   assert.equal(final.tarefas[0][1].resolution, '720p'); assert.equal(final.tarefas[0][1].generate_audio, true);
   assert.equal(final.tarefas[0][1].aspect_ratio, '9:16');
+});
+
+test('narrar pago: voz Helena pelo nome, preço por caractere com mínimo de 50 e texto limpo', async () => {
+  const r = await raizNova(), p = falso(null);
+  const out = await narrarPago({ projeto: 'p', texto: '  Leve como\n o seu dia. ', voz: 'helena', raiz: r, provedor: p });
+  assert.deepEqual(p.tarefas[0], ['text2speech_v2', { variant: 'elevenlabs', voice_type: 'preset', prompt: 'Leve como o seu dia.', voice_id: '3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd' }]);
+  assert.deepEqual(out.feitos, ['narracao-helena-v1.png']); // a extensão vem da URL do provedor (o falso devolve .png)
+  assert.equal(out.estimativa, Math.round(50 * 0.003 * USD * 1e6) / 1e6); // 20 caracteres cobram como 50 (0,15 crédito)
+  const longo = await narrarPago({ projeto: 'p', texto: 'a'.repeat(200), voz: 'livia', raiz: r, provedor: falso(0.6) });
+  assert.equal(longo.estimativa, Math.round(200 * 0.003 * USD * 1e6) / 1e6);
+  assert.equal(longo.gasto, Math.round(0.6 * USD * 1e6) / 1e6);
+  await assert.rejects(narrarPago({ projeto: 'p', texto: 'oi', voz: 'zeca', raiz: r, provedor: falso() }), /Voz desconhecida: zeca. Vozes pagas: helena, livia, andre/);
+  await assert.rejects(narrarPago({ projeto: 'p', texto: 'oi', voz: 'helena', raiz: r, provedor: 'kie' }), /não tem modelo do Kie/);
+});
+
+test('trilha gerar: pedido preso aos cortes do vídeo, duração do vídeo e preço por segundo', async () => {
+  const r = await raizNova(), p = falso(2.18);
+  mkdirSync(join(r, 'projetos/p/saida'));
+  writeFileSync(join(r, 'projetos/p/saida/promo-v1.mp4'), '');
+  writeFileSync(join(r, 'projetos/p/saida/promo-v1.json'), JSON.stringify({ operacao: 'video-promo', duracao: 15, fotos: ['a', 'b', 'c'], frases: ['Um'] }));
+  const out = await gerarTrilha({ projeto: 'p', video: 'saida/promo-v1.mp4', raiz: r, provedor: p });
+  const [modelo, input] = p.tarefas[0];
+  assert.equal(modelo, 'elevenlabs_music_v2_5');
+  assert.equal(input.force_instrumental, true); assert.equal(input.duration, 15);
+  assert.match(input.prompt, /exactly 15 seconds total/);
+  assert.deepEqual(out.feitos, ['trilha-promo-v1.png']);
+  assert.ok(out.bpm > 0); // o andamento do pedido volta para a conferência
+  assert.equal(out.estimativa, Math.round(15 * 0.1454 * USD * 1e6) / 1e6);
+  const meta = JSON.parse(readFileSync(join(r, 'projetos/p/pecas/trilha-promo-v1.json'), 'utf8'));
+  assert.equal(meta.video, 'promo-v1.mp4'); assert.equal(meta.operacao, 'trilha-gerar'); assert.equal(meta.segundos, 15);
+  const solta = falso(1);
+  await gerarTrilha({ projeto: 'p', prompt: 'calm piano', segundos: '8', raiz: r, provedor: solta });
+  assert.deepEqual(solta.tarefas[0][1], { force_instrumental: true, prompt: 'calm piano', duration: 8 });
+  await assert.rejects(gerarTrilha({ projeto: 'p', prompt: 'x', segundos: 2, raiz: r, provedor: falso() }), /de 3 a 300 segundos/);
+  await assert.rejects(gerarTrilha({ projeto: 'p', raiz: r, provedor: falso() }), /vídeo de saida\/ ou --prompt/);
+});
+
+test('efeitos: o custo listado é o do provedor padrão', async () => {
+  const r = await raizNova();
+  mkdirSync(join(r, 'config'), { recursive: true });
+  cpSync(join(AQUI, '..', 'config', 'efeitos.json'), join(r, 'config', 'efeitos.json'));
+  const [e] = listarEfeitos({ raiz: r });
+  assert.equal(e.rascunho, +(e.segundos * 0.75 * USD).toFixed(2));
+  assert.equal(listarEfeitos({ raiz: r, provedor: 'kie' })[0].rascunho, +(e.segundos * 0.04).toFixed(2));
 });

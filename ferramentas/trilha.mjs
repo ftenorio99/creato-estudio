@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Trilha sincronizada com os cortes de um vídeo de saida/. Não gera música: monta o pedido para qualquer provedor
-// (ElevenLabs Music, Suno etc.) e confere a música recebida contra os cortes. Grátis; usa só o FFmpeg do PC.
+// Trilha sincronizada com os cortes de um vídeo de saida/. Monta o pedido para qualquer provedor (ElevenLabs Music, Suno etc.)
+// e confere a música recebida contra os cortes, grátis, só com o FFmpeg do PC. O gerar é a única ação paga: manda o pedido ao
+// ElevenLabs Music pelo Higgsfield (cerca de 0,145 crédito por segundo), registra o custo e já confere a música contra os cortes.
 // Uso:
+//   node ferramentas/trilha.mjs gerar <projeto> <video-em-saida> [--estilo "..."] [--bpm 120] [--confirmado]   (pago)
+//   node ferramentas/trilha.mjs gerar <projeto> --prompt "..." --segundos 20 [--confirmado]                (pago, sem vídeo)
 //   node ferramentas/trilha.mjs pedido <projeto> <video-em-saida> [--estilo "..."] [--bpm 120]
 //   node ferramentas/trilha.mjs conferir <projeto> <video-em-saida> <musica-em-pecas> [--bpm 120]
 //   node ferramentas/trilha.mjs analisar <projeto> <musica-em-pecas> [--bpm 120]   (andamento, batidas e compassos da música)
@@ -11,6 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RAIZ, validarNome, pastaPecas, acharPeca, proximaVersao, baseDe, lerArgs, ehPrincipal } from './lib/pecas.mjs';
+import { prepararPago, executarPago, relatar, nomeDoProvedor, obterProvedor, entradaPara } from './lib/pago.mjs';
 
 const FIM = 3, FIM_COM_PRECO = 4.5; // iguais aos do video-promo
 // Percussão marcada: nos testes, estilos só de pads ignoraram os tempos pedidos (18/12/2026).
@@ -200,6 +204,24 @@ export function pedido({ projeto, video, estilo, bpm, raiz = RAIZ }) {
   return { ...montarPedido({ ...cortesDoMeta(meta), frases: meta.frases ?? [], estilo, bpm }), ...cortesDoMeta(meta) };
 }
 
+// Gera a música pelo provedor (pago). Com vídeo, o pedido e a duração saem do pedido(); sem vídeo, de --prompt e --segundos.
+export async function gerarTrilha({ projeto, video, prompt, segundos, estilo, bpm, nome, confirmado = false, raiz = RAIZ, provedor, agora = () => new Date() }) {
+  let meta = {};
+  if (video) {
+    const p = pedido({ projeto, video, estilo, bpm, raiz });
+    prompt = p.texto; segundos = p.duracao;
+    meta = { video: video.replace(/^saida\//, ''), bpm: p.bpm };
+  } else if (!prompt?.trim()) throw new Error('Passe um vídeo de saida/ ou --prompt "..." com --segundos');
+  segundos = Number(segundos);
+  if (!(segundos >= 3 && segundos <= 300)) throw new Error('A música deve ter de 3 a 300 segundos (--segundos)');
+  const nomeProv = nomeDoProvedor(raiz, provedor);
+  const plano = prepararPago({ raiz, tarefa: 'trilha', n: 1, unidades: segundos, confirmado, agora, provedor: nomeProv });
+  const r = await executarPago({ raiz, projeto, nome: nome ?? (video ? `trilha-${baseDe(meta.video)}` : 'trilha'), tarefa: 'trilha', n: 1, plano, agora,
+    prov: obterProvedor(nomeProv, provedor), input: entradaPara(nomeProv, 'musica', { prompt: prompt.trim(), segundos }),
+    meta: { operacao: 'trilha-gerar', prompt: prompt.trim(), segundos, ...meta }, espera: { limiteMs: 600000 } });
+  return { ...r, bpm: meta.bpm };
+}
+
 export function editar({ projeto, musica, trechos, raiz = RAIZ, rodar = executar }) {
   const pecas = pastaPecas(raiz, projeto), arq = acharPeca(pecas, musica), lista = lerTrechos(trechos);
   const base = `${baseDe(arq.nome)}-editada`, v = proximaVersao(pecas, base), nome = `${base}-v${v}.wav`;
@@ -236,9 +258,18 @@ const avisoPulso = (g) => (g.contraste < PULSO ? `\nAtenção: contraste ${g.con
 
 if (ehPrincipal(import.meta)) {
   try {
-    const { pos, op } = lerArgs(process.argv.slice(2));
+    const { pos, op } = lerArgs(process.argv.slice(2), ['confirmado']);
     const [acao, projeto, video, musica] = pos;
-    if (acao === 'pedido') {
+    if (acao === 'gerar') {
+      const r = await gerarTrilha({ projeto, video, prompt: op.prompt, segundos: op.segundos, estilo: op.estilo, bpm: op.bpm ? Number(op.bpm) : undefined,
+        nome: op.nome, provedor: op.provedor, confirmado: !!op.confirmado });
+      relatar(projeto, r);
+      if (video && r.feitos[0]) {
+        // Confere no andamento pedido: sozinha, a detecção pode cair numa fração dele (91 BPM em vez de 137 na prova de 18/12).
+        const g = conferir({ projeto, video, musica: r.feitos[0], bpm: r.bpm });
+        console.log(`Conferência no andamento pedido: ${g.bpm} BPM (contraste ${g.contraste}), ${g.comparacao.filter((c) => c.ok).length} de ${g.comparacao.length} cortes na batida.${avisoPulso(g)}`);
+      }
+    } else if (acao === 'pedido') {
       const p = pedido({ projeto, video, estilo: op.estilo, bpm: op.bpm ? Number(op.bpm) : undefined });
       console.log(`Pedido de música (${p.duracao} s, ${p.bpm} BPM). Cole no provedor e salve o resultado em pecas/:\n\n${p.texto}`);
     } else if (acao === 'conferir') {
@@ -253,6 +284,6 @@ if (ehPrincipal(import.meta)) {
     } else if (acao === 'editar') {
       const r = editar({ projeto, musica: video, trechos: op.trechos });
       console.log(`Gerado: projetos/${projeto}/pecas/${r.arquivo} (${r.duracao} s)`);
-    } else throw new Error('Use: trilha.mjs pedido|conferir <projeto> <video> [musica], trilha.mjs analisar <projeto> <musica> ou trilha.mjs editar <projeto> <musica> --trechos "..."');
+    } else throw new Error('Use: trilha.mjs gerar|pedido|conferir <projeto> <video> [musica], trilha.mjs analisar <projeto> <musica> ou trilha.mjs editar <projeto> <musica> --trechos "..."');
   } catch (e) { console.error('Erro: ' + e.message); process.exitCode = 1; }
 }

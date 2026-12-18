@@ -1,16 +1,17 @@
 #!/usr/bin/env node
-// Lista os efeitos prontos do catálogo (config/efeitos.json) com duração e custo estimado em rascunho e final. Grátis.
+// Lista os efeitos prontos do catálogo (config/efeitos.json) com duração e custo estimado em rascunho e final, no provedor padrão. Grátis.
 // Uso: node ferramentas/efeitos.mjs [nome | categoria]   (com nome, mostra também o prompt completo; com categoria, só os dela)
 import { RAIZ, lerConfig, ehPrincipal } from './lib/pecas.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lerEfeitos } from './video-clipe.mjs';
+import { nomeDoProvedor, opcaoDaTarefa } from './lib/pago.mjs';
 
 export const lerCategorias = (raiz = RAIZ) => JSON.parse(readFileSync(join(raiz, 'config', 'efeitos.json'), 'utf8')).categorias ?? {};
 
-export function listarEfeitos({ raiz = RAIZ, nome, categoria } = {}) {
-  const efeitos = lerEfeitos(raiz), tarefas = lerConfig(raiz).tarefas;
-  const preco = (t) => tarefas[t]?.preco_estimado ?? 0;
+export function listarEfeitos({ raiz = RAIZ, nome, categoria, provedor } = {}) {
+  const efeitos = lerEfeitos(raiz), config = lerConfig(raiz), prov = nomeDoProvedor(raiz, provedor);
+  const preco = (t) => opcaoDaTarefa(config, t, prov).preco ?? 0;
   const nomes = nome ? [nome] : Object.keys(efeitos).filter((n) => !categoria || efeitos[n].categoria === categoria);
   return nomes.map((n) => {
     const ef = efeitos[n];
