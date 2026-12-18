@@ -65,6 +65,9 @@ test('higgsfield: cria, espera pelo get e acha o custo real no extrato', async (
   assert.equal(id, 'job-1');
   assert.deepEqual(chamadas[0], ['generate', 'create', 'seedream_5_5', '--prompt', 'p', '--resolution', '1k']);
   assert.deepEqual(await hf.esperar(id), { urls: ['https://d.cloudfront.net/a.png'], creditos: 1.5 });
+  // formato real da CLI 1.2.2: lista com o número da tarefa
+  const real = criarHiggsfield({ rodar: cliFalsa({ 'generate create': ['80713134-1d00-431b-9798-178d39b4f585'] }).rodar });
+  assert.equal(await real.criarTarefa('seedream_5_5', { prompt: 'p' }), '80713134-1d00-431b-9798-178d39b4f585');
 });
 
 test('higgsfield: duas tarefas no mesmo instante não pegam o mesmo lançamento do extrato', async () => {

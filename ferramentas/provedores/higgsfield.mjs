@@ -50,8 +50,9 @@ export function criarHiggsfield({ bin = process.env.HIGGSFIELD_BIN || 'higgsfiel
 
   async function criarTarefa(modelo, input) {
     const d = await cli(['generate', 'create', modelo, ...argumentosCli(input)]);
+    // A CLI 1.2.2 devolve uma lista com os números das tarefas (["uuid"]); aceita também um objeto com id.
     const job = Array.isArray(d) ? d[0] : (lista(d)[0] ?? d.job ?? d);
-    const id = job?.id ?? job?.job_id;
+    const id = typeof job === 'string' ? job : job?.id ?? job?.job_id;
     if (!id) throw new Error(`Higgsfield não devolveu o número da tarefa: ${JSON.stringify(d).slice(0, 160)}`);
     return id;
   }
