@@ -10,7 +10,7 @@ pipx install piper-tts
 ## Baixar uma voz em português (uma vez)
 As vozes são arquivos `.onnx` com um `.onnx.json` ao lado. Ficam em `vozes/`, que não entra no Git (são dezenas de MB).
 ```bash
-cd vozes
+mkdir -p vozes && cd vozes
 "$(pipx environment --value PIPX_LOCAL_VENVS)/piper-tts/bin/python" -m piper.download_voices pt_BR-faber-medium
 ```
 O comando baixa do repositório oficial de vozes do Piper (huggingface.co/rhasspy/piper-voices). Outras vozes pt_BR aparecem na lista de lá; cada uma traz um MODEL_CARD com a licença.
