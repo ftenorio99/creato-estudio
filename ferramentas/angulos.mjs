@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Gera novos ângulos de uma foto aprovada (mesmo produto, mesma luz, câmera em outro lugar) pelo imagem-editar. Pago: cerca de US$ 0,02 por ângulo.
+// Gera novos ângulos de uma foto aprovada (mesmo produto, mesma luz, câmera em outro lugar) pelo imagem-editar. Pago: o preço por ângulo aparece na lista.
 // Serve para ter várias tomadas no vídeo promo sem pagar clipe e para criar o último quadro dos efeitos de transição.
 // Uso: node ferramentas/angulos.mjs                          (lista o catálogo, grátis)
-//      node ferramentas/angulos.mjs <projeto> <foto> --angulos tres-quartos,close --sujeito "the white sneaker" [--confirmado]
+//      node ferramentas/angulos.mjs <projeto> <foto> --angulos tres-quartos,close --sujeito "the white sneaker" [--provedor higgsfield|kie] [--confirmado]
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RAIZ, lerArgs, ehPrincipal, baseDe, lerConfig } from './lib/pecas.mjs';
-import { relatar } from './lib/pago.mjs';
+import { relatar, nomeDoProvedor, opcaoDaTarefa } from './lib/pago.mjs';
 import { editarImagem } from './imagem-editar.mjs';
 
 export const lerAngulos = (raiz = RAIZ) => JSON.parse(readFileSync(join(raiz, 'config', 'angulos.json'), 'utf8'));
@@ -33,8 +33,8 @@ export async function gerarAngulos({ projeto, arquivo, angulos, sujeito, confirm
   return { feitos, falhas, estimativa: +estimativa.toFixed(4), gasto: +gasto.toFixed(4) };
 }
 
-export function listarAngulos({ raiz = RAIZ } = {}) {
-  const preco = lerConfig(raiz).tarefas.imagem_edicao?.preco_estimado ?? 0;
+export function listarAngulos({ raiz = RAIZ, provedor } = {}) {
+  const preco = opcaoDaTarefa(lerConfig(raiz), 'imagem_edicao', nomeDoProvedor(raiz, provedor)).preco ?? 0;
   return Object.entries(lerAngulos(raiz).angulos).map(([nome, a]) => ({ nome, descricao: a.descricao, preco }));
 }
 
@@ -45,6 +45,6 @@ if (ehPrincipal(import.meta)) {
     if (!pos.length) {
       for (const a of listarAngulos()) console.log(`${a.nome} (US$ ${a.preco.toFixed(2)})\n  ${a.descricao}`);
       console.log('\nUso: npm run angulos -- <projeto> <foto> --angulos tres-quartos,close --sujeito "the white sneaker"');
-    } else relatar(pos[0], await gerarAngulos({ projeto: pos[0], arquivo: pos[1], angulos: op.angulos, sujeito: op.sujeito, confirmado: !!op.confirmado }));
+    } else relatar(pos[0], await gerarAngulos({ projeto: pos[0], arquivo: pos[1], angulos: op.angulos, sujeito: op.sujeito, provedor: op.provedor, confirmado: !!op.confirmado }));
   } catch (e) { console.error('Erro: ' + e.message); process.exitCode = 1; }
 }

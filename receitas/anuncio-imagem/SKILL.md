@@ -21,4 +21,4 @@ Objetivo: sair de um pedido ("anúncio do tênis branco para o Instagram") e che
 - Nunca apagar nem sobrescrever peças; cada passo cria uma versão nova com o `pai` no `.json` ao lado.
 - Imagem final em alta só depois da escolha: `--tarefa imagem_final`.
 - Se uma ferramenta responder "Precisa de confirmação", perguntar ao Fernando e só então repetir com `--confirmado`.
-- A edição envia a imagem ao Kie. Não enviar fotos de pessoas ou documentos sem o ok dele.
+- A edição envia a imagem ao provedor (Higgsfield, ou Kie com `--provedor kie`). Não enviar fotos de pessoas ou documentos sem o ok dele.

@@ -1,44 +1,80 @@
-// Fluxo comum de toda chamada paga ao Kie: checa o teto, cria as tarefas, espera, salva versões novas e registra o custo real.
+// Fluxo comum de toda chamada paga: escolhe o provedor, checa o teto, cria as tarefas, espera, salva versões novas e registra o custo real.
 import { extname } from 'node:path';
 import { lerLimites, lerLancamentos, resumo, checar, registrar } from '../custos.mjs';
 import { pastaPecas, salvarPeca, lerConfig, validarNome } from './pecas.mjs';
+import { ADAPTADORES, ROTULOS, criarProvedor } from '../provedores/index.mjs';
 
 const dolar = (n) => Math.round(n * 1e6) / 1e6;
+const rotulo = (nome) => ROTULOS[nome] ?? nome;
+
+// Qual provedor usar: o nome pedido (--provedor ou CREATO_PROVEDOR), o do objeto passado (objeto sem nome conta como Kie,
+// como nos testes antigos) ou o primeiro de config/modelos.json que tem adaptador.
+export function nomeDoProvedor(raiz, provedor) {
+  if (typeof provedor === 'string') return provedor;
+  if (provedor) return provedor.nome ?? 'kie';
+  if (process.env.CREATO_PROVEDOR) return process.env.CREATO_PROVEDOR;
+  const nome = (lerConfig(raiz).ordem_de_provedores ?? []).find((n) => ADAPTADORES[n]);
+  if (!nome) throw new Error('Nenhum provedor de config/modelos.json tem adaptador');
+  return nome;
+}
+
+export const obterProvedor = (nome, provedor) => (provedor && typeof provedor === 'object' ? provedor : criarProvedor(nome));
+
+// Modelo, entrada fixa e preço estimado (US$ por unidade) de uma tarefa num provedor.
+// O Kie usa os campos antigos da tarefa (ids.kie, entrada, preco_estimado); os outros, um bloco com o nome do provedor.
+export function opcaoDaTarefa(config, tarefa, nome) {
+  const cfg = config.tarefas[tarefa];
+  if (nome === 'kie') return { modelo: cfg?.ids?.kie, entrada: cfg?.entrada ?? {}, preco: cfg?.preco_estimado };
+  const b = cfg?.[nome], usd = config.provedores?.[nome]?.usd_por_credito;
+  return { modelo: b?.id, entrada: b?.entrada ?? {}, preco: b && usd ? b.creditos_estimados * usd : undefined };
+}
+
+// Traduz o pedido das ferramentas para os nomes de parâmetro de cada provedor.
+export function entradaPara(nome, tipo, p) {
+  const hf = nome === 'higgsfield';
+  if (tipo === 'imagem') return { prompt: p.prompt, aspect_ratio: p.formato };
+  if (tipo === 'edicao') return hf ? { prompt: p.prompt, image_references: p.refs, aspect_ratio: p.formato } : { prompt: p.prompt, image_input: p.refs, aspect_ratio: p.formato };
+  if (tipo === 'clipe') {
+    return hf
+      ? { prompt: p.prompt, start_image: p.inicio, ...(p.fim ? { end_image: p.fim } : {}), aspect_ratio: p.formato === 'adaptive' ? 'auto' : p.formato, duration: p.segundos }
+      : { prompt: p.prompt, first_frame_url: p.inicio, ...(p.fim ? { last_frame_url: p.fim } : {}), aspect_ratio: p.formato, duration: p.segundos };
+  }
+  throw new Error(`Tipo de pedido desconhecido: ${tipo}`);
+}
 
 // "unidades" multiplica o preço quando a tarefa cobra por unidade (segundos de vídeo, por exemplo).
-export function prepararPago({ raiz, tarefa, n, confirmado, agora, unidades = 1 }) {
+export function prepararPago({ raiz, tarefa, n, confirmado, agora, unidades = 1, provedor = nomeDoProvedor(raiz) }) {
   if (!(Number.isInteger(n) && n >= 1 && n <= 8)) throw new Error('--n deve ser um número de 1 a 8');
   const config = lerConfig(raiz);
-  const cfg = config.tarefas[tarefa];
-  const modelo = cfg?.ids?.kie;
-  if (!modelo) throw new Error(`A tarefa "${tarefa}" não tem modelo do Kie confirmado em config/modelos.json`);
+  const { modelo, entrada, preco } = opcaoDaTarefa(config, tarefa, provedor);
+  if (!modelo || typeof preco !== 'number') throw new Error(`A tarefa "${tarefa}" não tem modelo do ${rotulo(provedor)} confirmado em config/modelos.json`);
   // Regra do estúdio: checar o gasto antes de toda chamada paga.
-  const estimativa = dolar(cfg.preco_estimado * unidades * n);
+  const estimativa = dolar(preco * unidades * n);
   const total = resumo(lerLancamentos(raiz), agora().toISOString().slice(0, 7)).total;
   const decisao = checar(estimativa, total, lerLimites(raiz));
   if (decisao === 'bloqueado') throw new Error(`Bloqueado: US$ ${estimativa.toFixed(2)} estouraria o teto do mês (já gasto: US$ ${total.toFixed(2)})`);
   if (decisao === 'perguntar' && !confirmado) throw new Error(`Precisa de confirmação: custo estimado de US$ ${estimativa.toFixed(2)}. Repita com --confirmado depois do ok.`);
-  return { cfg, modelo, estimativa, porTarefa: dolar(cfg.preco_estimado * unidades), usdPorCredito: config.provedores?.kie?.usd_por_credito };
+  return { provedor, modelo, entrada, estimativa, porTarefa: dolar(preco * unidades), usdPorCredito: config.provedores?.[provedor]?.usd_por_credito };
 }
 
-export async function executarPago({ raiz, projeto, nome, tarefa, n, input, kie, plano, meta = {}, agora, espera }) {
+export async function executarPago({ raiz, projeto, nome, tarefa, n, input, prov, plano, meta = {}, agora, espera }) {
   validarNome(nome, '--nome');
   const dir = pastaPecas(raiz, projeto);
-  const { cfg, modelo, estimativa, porTarefa, usdPorCredito } = plano;
+  const { provedor, modelo, entrada, estimativa, porTarefa, usdPorCredito } = plano;
   const ids = [];
-  for (let i = 0; i < n; i++) ids.push(await kie.criarTarefa(modelo, { ...(cfg.entrada ?? {}), ...input }));
+  for (let i = 0; i < n; i++) ids.push(await prov.criarTarefa(modelo, { ...entrada, ...input }));
   const feitos = [], falhas = []; let gasto = 0;
   for (const taskId of ids) {
     try {
-      const { urls, creditos } = await kie.esperar(taskId, espera);
-      // O Kie cobra por tarefa: o custo vai inteiro para o primeiro arquivo dela.
+      const { urls, creditos } = await prov.esperar(taskId, espera);
+      // A cobrança é por tarefa: o custo vai inteiro para o primeiro arquivo dela.
       let cobrar = true;
       for (const url of urls) {
         const ext = (extname(new URL(url).pathname) || '.png').toLowerCase();
-        const arq = salvarPeca(dir, nome, ext, await kie.baixar(url), { ...meta, tarefa, provedor: 'kie', modelo, taskId, creditos }, agora());
+        const arq = salvarPeca(dir, nome, ext, await prov.baixar(url), { ...meta, tarefa, provedor, modelo, taskId, creditos }, agora());
         const real = creditos != null && usdPorCredito > 0;
         const custo = !cobrar ? 0 : real ? dolar(creditos * usdPorCredito) : porTarefa;
-        registrar(projeto, { tarefa, provedor: 'kie', modelo, custo, arquivo: `pecas/${arq}`, obs: real ? `${creditos} créditos Kie` : 'custo estimado' }, raiz, agora());
+        registrar(projeto, { tarefa, provedor, modelo, custo, arquivo: `pecas/${arq}`, obs: real ? `${creditos} créditos ${rotulo(provedor)}` : 'custo estimado' }, raiz, agora());
         gasto += custo; cobrar = false;
         feitos.push(arq);
       }

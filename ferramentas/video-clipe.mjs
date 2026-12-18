@@ -1,15 +1,14 @@
 #!/usr/bin/env node
 // Anima uma imagem aprovada num clipe curto (imagem para vídeo). É a chamada mais cara do estúdio: cobra por segundo.
-// Atenção: a imagem é enviada ao Kie (o envio fica disponível por 24 h no servidor deles).
-// Uso: node ferramentas/video-clipe.mjs <projeto> <arquivo-em-pecas> --prompt "movimento desejado" [--segundos 5] [--final] [--formato adaptive] [--ate outra.jpg] [--confirmado]
+// Atenção: a imagem é enviada ao provedor (Higgsfield ou Kie).
+// Uso: node ferramentas/video-clipe.mjs <projeto> <arquivo-em-pecas> --prompt "movimento desejado" [--segundos 5] [--final] [--formato adaptive] [--ate outra.jpg] [--provedor higgsfield|kie] [--confirmado]
 //   Ou com um efeito pronto de config/efeitos.json: --efeito orbita --sujeito "the white sneaker" [--prompt "detalhe extra"]. Lista: npm run efeitos.
-//   Sem --final: rascunho em 480P sem áudio (8 créditos por segundo). Com --final: 720P com áudio (16 créditos por segundo).
+//   Sem --final: rascunho em 480p sem áudio. Com --final: 720p com áudio. Preço por segundo de cada provedor em config/modelos.json.
 import { readFileSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import sharp from 'sharp';
 import { RAIZ, pastaPecas, acharPeca, baseDe, lerArgs, ehPrincipal } from './lib/pecas.mjs';
-import { prepararPago, executarPago, relatar } from './lib/pago.mjs';
-import { criarKie } from './provedores/kie.mjs';
+import { prepararPago, executarPago, relatar, nomeDoProvedor, obterProvedor, entradaPara } from './lib/pago.mjs';
 
 const FORMATOS = ['adaptive', '16:9', '4:3', '1:1', '3:4', '9:16'];
 const TIPOS = ['.jpg', '.jpeg', '.png', '.bmp', '.webp'];
@@ -54,13 +53,14 @@ export async function gerarClipe({ projeto, arquivo, prompt, efeito, sujeito, se
   for (const p of pecas) dados.push(await conferirImagem(p));
   const tarefa = final ? 'video_final' : 'video_rascunho';
   // Checa o teto antes de enviar qualquer arquivo para fora. O preço é por segundo.
-  const plano = prepararPago({ raiz, tarefa, n: 1, unidades: segundos, confirmado, agora });
-  const kie = provedor ?? criarKie();
-  const urls = [];
-  for (let i = 0; i < pecas.length; i++) urls.push(await kie.enviar(dados[i], pecas[i].nome, `creato/${projeto}`));
-  const input = { prompt: prompt.trim(), first_frame_url: urls[0], ...(urls[1] ? { last_frame_url: urls[1] } : {}), aspect_ratio: formato, duration: segundos };
+  const nomeProv = nomeDoProvedor(raiz, provedor);
+  const plano = prepararPago({ raiz, tarefa, n: 1, unidades: segundos, confirmado, agora, provedor: nomeProv });
+  const prov = obterProvedor(nomeProv, provedor);
+  const refs = [];
+  for (let i = 0; i < pecas.length; i++) refs.push(await prov.enviar(dados[i], pecas[i].nome, `creato/${projeto}`, pecas[i].caminho));
+  const input = entradaPara(nomeProv, 'clipe', { prompt: prompt.trim(), inicio: refs[0], fim: refs[1], formato, segundos });
   // Vídeo demora mais que imagem: espera até 10 minutos antes de desistir.
-  return executarPago({ raiz, projeto, nome: `${baseDe(pecas[0].nome)}-clipe`, tarefa, n: 1, plano, agora, kie, input, espera: { limiteMs: 600000, intervaloMs: 8000 },
+  return executarPago({ raiz, projeto, nome: `${baseDe(pecas[0].nome)}-clipe`, tarefa, n: 1, plano, agora, prov, input, espera: { limiteMs: 600000, intervaloMs: 8000 },
     meta: { pai: pecas[0].nome, ate: pecas[1]?.nome ?? null, operacao: 'clipe', efeito: efeito ?? null, prompt: prompt.trim(), segundos, formato, qualidade: final ? 'final' : 'rascunho' } });
 }
 
@@ -68,6 +68,6 @@ if (ehPrincipal(import.meta)) {
   try {
     try { process.loadEnvFile(join(RAIZ, '.env')); } catch {}
     const { pos, op } = lerArgs(process.argv.slice(2), ['confirmado', 'final']);
-    relatar(pos[0], await gerarClipe({ projeto: pos[0], arquivo: pos[1], prompt: op.prompt, efeito: op.efeito, sujeito: op.sujeito, segundos: op.segundos ? Number(op.segundos) : undefined, final: !!op.final, formato: op.formato, ate: op.ate, confirmado: !!op.confirmado }));
+    relatar(pos[0], await gerarClipe({ projeto: pos[0], arquivo: pos[1], prompt: op.prompt, efeito: op.efeito, sujeito: op.sujeito, segundos: op.segundos ? Number(op.segundos) : undefined, final: !!op.final, formato: op.formato, ate: op.ate, provedor: op.provedor, confirmado: !!op.confirmado }));
   } catch (e) { console.error('Erro: ' + e.message); process.exitCode = 1; }
 }
