@@ -33,7 +33,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`.
 
 ## Pendências
 - Rodar no PC: `trilha`, `finalizar` e `narrar` (o Piper rodou lá em 18/12 com a voz pt_BR-faber-medium, mas não soou natural; voz padrão agora é a Helena do ElevenLabs, ver docs/narracao.md). `filme` e `quadros` já rodaram no PC.
-- Opsonia: o Fernando revisar a linha editorial (slogan "Da nota fiscal ao preço certo.") e o filme; depois, trilha (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
+- Opsonia: o Fernando revisar a linha editorial (slogan "Lembre quanto custa sua lista.", trocado em 18/12; o filme "Para onde foi o dinheiro?" do teste do Lemo-Opuscar já usa) e o filme; depois, trilha (paga, com ok) e as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
 - O Fernando revisar as linhas editoriais do kairo, do skopia e do opsonia.
 - Escolher o provedor depois do Higgsfield.
 - Mascote do kairo: folha de modelo e o filme "Areia que escapa" (15 s, com trilha que bateu 3 de 3 viradas) feitos e aprovados em 18/12; renderizados só na nuvem.
