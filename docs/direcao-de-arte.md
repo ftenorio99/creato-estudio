@@ -57,5 +57,13 @@ Regras de uso no estúdio:
 - Telemetria: antes do primeiro uso da skill, rodar uma vez `npx impeccable telemetry off`. O detector do estúdio já roda com `DO_NOT_TRACK=1`. Mesmo desligada, a skill ainda busca um catálogo de direções visuais no site dela quando começa um design novo; por isso, no estúdio, a direção de arte vem deste documento e do `brief.md`, e o Impeccable entra só para criticar e ajustar.
 - Não usar `/impeccable live` nem a extensão de navegador em cenas: são feitos para páginas da web em execução.
 
+## Biblioteca de estilos (Lemo-Opuscar)
+Quando um filme pede uma linguagem que o estúdio ainda não tem (aquarela, giz, risografia, mapa de metrô, keynote escuro, interface voando sobre a mesa…), consultar o Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar): 99 estilos, cada um com um filme de demonstração e as regras do estilo. Galeria: lemomo-ai.github.io/lemo-opuscar.
+
+- **Como usar**: pelo plugin do Claude Code no PC do Fernando (`claude plugin marketplace add lemomo-ai/lemo-opuscar` e `claude plugin install lemo-opuscar@lemolab`; a biblioteca vai para `~/lemo-opuscar`). Exige FFmpeg 7 ou mais novo (o do Ubuntu 24.04 é 6.1).
+- **Licença**: o código é MIT, mas os textos dos estilos (`STYLE.md`, guias, prompts) são CC BY-NC 4.0 com uma permissão extra para fazer filmes próprios e de cliente. Podemos ler, seguir e adaptar para um filme e entregar a versão adaptada junto dele; **não copiar esses textos para este repositório** nem redistribuí-los. Os filmes feitos com eles são nossos.
+- **No estúdio**: a `linha-editorial.md` do projeto pode nomear um estilo de referência (ex.: "Estilo de referência: Dark Tech Keynote, do Lemo-Opuscar") e dizer o que dele vale e o que a marca proíbe. A linha editorial continua mandando: cores, fontes e símbolo são do cliente.
+- **Fica de fora**: o personagem Clawd e as narrações de seis demos (não licenciados), e os três estilos marcados com ✦, que pedem um gerador de imagem externo.
+
 ## Outras referências
 O Taste Skill (MIT) é voltado a sites e traz links de afiliado no material dele; aqui só as ideias foram aproveitadas, na lista de sinais acima.
