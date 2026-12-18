@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>kairo · folha de modelo V2</title>
+<style>
+  @font-face { font-family: Archivo; src: url(../../clientes/blackbox-inovacao/fontes/Archivo.ttf); }
+  @font-face { font-family: Mono; src: url(../../clientes/blackbox-inovacao/fontes/JetBrainsMono-Medium.ttf); }
+  * { box-sizing: border-box }
+  body { width: 1600px; margin: 0 auto; color: #121212; background: white; font: 15px Mono, monospace; }
+  header, section, footer { padding: 0 64px; display: flex; justify-content: space-between; align-items: center; }
+  header { border-bottom: 2px solid; height: 115px; align-items: baseline; padding-top: 36px }
+  h1 { margin: 0; font: 800 46px Archivo, sans-serif; letter-spacing: -1.5px; }
+  span, figcaption, footer { text-transform: uppercase; letter-spacing: .035em; }
+  span { color: #9f1239 }
+  section { padding-block: 30px; gap: 10px }
+  figure { margin: 0; flex: 1; text-align: center; }
+  img { display: block; width: 100%; height: 358px; object-fit: contain; }
+  figcaption { padding-top: 12px; }
+  .gestos { border-block: 1px solid #c9c9c2; }
+  .gestos img { height: 196px; background: #f4f4f1; border-radius: 4px; padding: 8px; }
+  footer { height: 86px; justify-content: flex-start; gap: 14px; }
+  i { width: 32px; height: 22px; border-radius: 4px; }
+  code { margin-right: 20px; font: inherit; }
+  b { margin-left: auto; font-weight: normal; }
+</style>
+<header><h1>kairo · mascote</h1><span>Folha de modelo &nbsp; / &nbsp; V2 &nbsp; / &nbsp; 18.12.2026</span></header>
+<section>
+  <figure><img alt="Ampulheta em desenho plano" src="pecas/kairo-neutro-v2.svg"><figcaption>Aplicação · SVG</figcaption></figure>
+  <figure><img alt="Mascote de frente" src="pecas/kairo-mascote-v2-frente.png"><figcaption>3D · Frente</figcaption></figure>
+  <figure><img alt="Mascote em três-quartos" src="pecas/kairo-mascote-v2-tres-quartos.png"><figcaption>3D · Três-quartos</figcaption></figure>
+  <figure><img alt="Mascote de costas" src="pecas/kairo-mascote-v2-costas.png"><figcaption>3D · Costas</figcaption></figure>
+</section>
+<section class="gestos" aria-label="Expressões e gestos"></section>
+<footer>
+  <i style="background:#9f1239"></i><code>#9F1239</code>
+  <i style="background:#f08a9f"></i><code>#F08A9F</code>
+  <i style="background:#fbdde2"></i><code>#FBDDE2</code>
+  <b>Agenda e tarefas num lugar só.</b>
+</footer>
+<script>
+  for (const nome of ['neutro','curioso','surpreso','contente','orgulhoso','preocupado','cansado','dormindo']) {
+    document.querySelector('.gestos').insertAdjacentHTML('beforeend',
+      `<figure><img alt="" src="pecas/kairo-${nome}-v2.svg"><figcaption>${nome}</figcaption></figure>`);
+  }
+</script>
+</html>
