@@ -33,3 +33,11 @@ Regras fixas para toda peça do opsonia. Mudar uma regra é decisão do Fernando
 - Uma virada a cada 2 s, na batida (120 BPM).
 - Final: a alça da cesta se desenha, a borda assenta e as três ripas caem uma a uma; depois o nome e o slogan.
 - Trilha: eletrônica leve com percussão marcada (caixa seca, clap ou shaker), sensação de supermercado bem organizado; impacto no símbolo.
+
+## Mascote
+Decisão do Fernando em 19/12/2026: o opsonia tem um mascote, a cesta do símbolo com rosto, braços e pés. Desenho, expressões e poses em `marca/mascote/` (`mascote.js` e a folha de modelo v2, aprovada).
+- O corpo é o símbolo escuro (alça e borda #d6e6fb, ripas #7da7ee), com a ripa do meio alargada para o rosto caber: 56 de largura e vãos de 8, contra 40 e 16 no símbolo. O contorno de fora da cesta não muda.
+- O rosto mora na ripa do meio, no azul-marinho #17234e; nunca atravessa um vão entre ripas. No perfil, passa para a ripa de fora.
+- Por ser o símbolo, o mascote leva o azul da marca para fora do final: é a única exceção à regra do azul só no final.
+- No 3D (`marca/mascote/PADRAO-3D.md`), a borda e a alça têm a espessura da parede da cesta e a borda fica rente às ripas, como numa cesta de verdade (decisão do Fernando em 19/12/2026).
+- No final, quando o mascote vira o símbolo, as ripas voltam às medidas oficiais antes do desenho do logo; o símbolo do fim é sempre o oficial.

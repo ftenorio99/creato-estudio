@@ -47,6 +47,13 @@ de cliente e "nada é sobrescrito".
     Seedream 4.5, GPT Image 2.6 e Cinema Studio; vídeo no Seedance 2.0, Cinema Studio Video e Kling 3.0 (este só com
     quadro inicial). **Nenhum dos padrões do estúdio** (Seedream 5.5 na imagem, Wan 3.0 no clipe) aceita element: usar
     um deles muda o modelo e o preço da tarefa.
+  - Testado em 19/12 no mascote do opsonia: element `char_mascote-opsonia-cesta` criado com 3 vistas grandes e a
+    folha de modelo v2 (criar não custou nada); 3 poses no Nano Banana 2 em 1k, 1,5 crédito cada (4,5 no total,
+    cerca de US$ 0,32). O Higgsfield serve o pedido como `nano_banana_flash`. A identidade se manteve nas três: alça,
+    borda, ripas com a do meio larga, cores e o rosto na ripa do meio (no perfil, na ripa de fora, como na folha).
+    Desvios: os pés viraram pernas nas três, o perfil ganhou uma ripa a mais, as compras vieram coloridas e a vista
+    de três-quartos deu volume à cesta. Para usar: descrever os pés e as cores das compras no prompt. Serve bem de
+    referência de volume para o 3D.
 
 ## Áudio local e grátis (invariante 5)
 audio.cpp (um "Ollama para áudio": voz, transcrição e clonagem no PC), KittenTTS 2 (voz leve no processador) e
@@ -112,7 +119,7 @@ earshot ainda não foram ouvidos por ele). O Fernando decidiu em 19/12 que ele e
 | earshot | Entrou como segunda opinião do som: `npm run ouvir`. |
 | video-director | Os testes de QA entraram no `quadros --qa`. |
 | rust-blender-mcp | Instalado; primeiro uso de verdade no mascote do opsonia. |
-| Elements do Higgsfield | Avaliar no mascote do opsonia (pede modelo diferente do padrão). |
+| Elements do Higgsfield | Testado no mascote do opsonia: mantém a identidade; os pés e as cores pedem prompt explícito. |
 | product-film-skill | Lida; as quatro lições valem para o mascote. Não se adota o código (Remotion). |
 | reelmimic | Depois, quando for a vez de "copiar o estilo de um vídeo de referência". |
 | openfilm, Videohub, v2 | Fase 5, ao lado do Open Design e do OpenStudio. |
