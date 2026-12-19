@@ -35,3 +35,22 @@ Para exportar, informe uma versão livre e execute a verificação em cada forma
 node "$k/finalizar.mjs" "$t/16x9" 16x9 5
 node ferramentas/quadros.mjs blackbox-opsonia mascote-o-leite-mais-caro-16x9-v5.mp4 --qa
 ```
+
+## Revisão da preensão no filme
+
+A animação v3 usa uma cópia da cena v2 em duas etapas. A abertura leva a embalagem por cima da borda, abre o volume interno e deixa a caixa assentar. A preensão aproxima a mão da lateral da embalagem durante a subida, com extensão IK localizada nesse gesto. Depois de soltar, a mão sai pelo alto antes de baixar. A versão padrão do mascote permanece como entrada para novos filmes.
+
+```bash
+node "$k/blender.cjs" abertura "$p/pecas/opsonia-leite-anim-v2.blend" "$t/abertura.blend"
+node "$k/blender.cjs" preensao "$t/abertura.blend" "$t/animacao-revista.blend"
+blender -b --factory-startup --gpu-backend opengl -Y "$t/animacao-revista.blend" -o "$t/frames/q####" -f 0..329
+```
+
+Repita a montagem acima com os novos quadros. Ao exportar uma revisão, indique o MP4 anterior do formato correspondente e a cena de origem após o número da versão.
+
+```bash
+node "$k/finalizar.mjs" "$t/16x9" 16x9 5 mascote-o-leite-mais-caro-16x9-v4.mp4 opsonia-leite-anim-v3.blend
+node "$k/finalizar.mjs" "$t/9x16" 9x16 2 mascote-o-leite-mais-caro-9x16-v1.mp4 opsonia-leite-anim-v3.blend
+```
+
+Na revisão, a inspeção de geometria avaliou os quadros 77–307. A caixa passou sem interseções com borda, alça e núcleo. A menor separação entre palma e a região mais próxima da caixa ficou abaixo de 0,005 unidade Blender nos quadros de levantamento 250–271 quando as superfícies não se encontraram. A soltura acontece depois do quadro 271 e a mão recolhe pelo alto até o quadro 293. As duas saídas têm 14 segundos a 30 fps e ficam sem áudio.

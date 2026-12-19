@@ -4,8 +4,8 @@ const {readFileSync,existsSync}=require('node:fs');
 const {resolve,join}=require('node:path');
 const {createInterface}=require('node:readline');
 const [modo,origem,destino]=process.argv.slice(2);
-if(!['modelo','folha','animacao'].includes(modo)||!origem||!destino||existsSync(destino)){
-  throw Error('Use modelo, folha ou animacao, entrada e destino novo.');
+if(!['modelo','folha','animacao','abertura','preensao'].includes(modo)||!origem||!destino||existsSync(destino)){
+  throw Error('Informe modelo, folha, animacao, abertura ou preensao, o arquivo de entrada e um destino novo.');
 }
 const bin=process.env.BLENDER_MCP||join(process.env.HOME,'.local/share/rust-blender-mcp/bin/rust-blender-mcp');
 const b=spawn(bin,['--exec','guarded','--factory-startup','serve'],{stdio:['pipe','pipe','inherit']});
