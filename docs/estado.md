@@ -9,7 +9,7 @@ Resumo para quem continua o trabalho, no Claude Code do PC ou na nuvem. O histó
 | Imagem | `imagem-gerar` (Seedream), `imagem-editar` (Nano Banana 2.1), `angulos`, `recortar-fundo`, `formatos`, `titulo` | gerar e editar no PC pelo Kie (16/12) e pelo Higgsfield (18/12); ângulos só pelo conector do Higgsfield (ver abaixo) |
 | Clipe pago | `video-clipe` (Wan 3.0), `efeitos` (108 efeitos em `config/efeitos.json`) | rascunho 480p no PC: Kie (40 créditos por 5 s) e Higgsfield (1,5 crédito por 2 s, 18/12) |
 | Vídeo por código | `video-promo` (com `--preco`, `--animatic --movimentos`), `video-explicativo`, `video-produto3d`, `filme` | promo, explicativo e 3D no PC; `filme` no PC (opsonia, 18/12) e na nuvem |
-| Som | `narrar` (Piper, ou ElevenLabs pelo Higgsfield com `--voz helena`), `trilha` (pedido, gerar, conferir, analisar, editar), `finalizar` (-16 LUFS; música abaixa sob a voz) | `trilha` também no PC (kairo e opsonia). O kairo 3D foi finalizado direto no FFmpeg. |
+| Som | `narrar` (Piper, ou ElevenLabs pelo Higgsfield com `--voz helena`), `trilha` (pedido, gerar, conferir, analisar, editar), `ouvir` (earshot), `finalizar` (-16 LUFS; música abaixa sob a voz) | `trilha` também no PC (kairo e opsonia). O kairo 3D foi finalizado direto no FFmpeg. |
 | Crítica | `quadros`, `detectar` (Impeccable) | na nuvem |
 | Clientes | `clientes/<cliente>/projetos/<projeto>/` com linha editorial rígida | Blackbox Inovação: kairo, skopia e opsonia |
 
@@ -42,7 +42,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`, `mascote`
 - Filmes curtos novos para outro app: ideia do Fernando, app a decidir depois.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só depois de fechar as pendências e ter mais exemplos feitos (decisão do Fernando em 18/12).
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
-- Pesquisa de 19/12 (projetos parecidos, skills, MCPs e ferramentas) em `docs/pesquisa-ferramentas.md`. O earshot foi testado como segunda opinião do som e acertou a grade do "Da nota à lista"; falta o Fernando decidir se ele entra no estúdio.
+- Pesquisa de 19/12 (projetos parecidos, skills, MCPs e ferramentas) em `docs/pesquisa-ferramentas.md`. O earshot entrou como segunda opinião do som (decisão do Fernando, 19/12): `npm run ouvir`. Testado numa instalação temporária; falta instalar no PC (`uv tool install` e `earshot doctor --fetch`, ver AGENTS.md).
 - Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1). Primeiro filme no fluxo novo feito em 18/12 ("Para onde foi o dinheiro?", opsonia). No sandbox do Claude Code a biblioteca não cabe em `~/lemo-opuscar` nem instala pacotes (o cache `~/.npm` é só leitura): usar `LEMO_OPUSCAR_HOME` numa pasta temporária; para tratamento e storyboard os pacotes não fazem falta (os quadros saem em HTML com os tokens da marca).
 
 ## Onde estão os vídeos de teste

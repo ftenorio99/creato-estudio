@@ -60,11 +60,10 @@ Com o "Da nota à lista" (final v1):
 
 Conclusão: serve como segunda opinião local para o `trilha conferir` e para a crítica do som, e o `make` dá efeitos
 sonoros livres para uso comercial (o Fernando rejeitou o som sintetizado do PR #13 por não soar comercial; os efeitos do
-earshot ainda não foram ouvidos por ele). Falta decidir se entra no estúdio. Se entrar, instalar no PC com
-`uv tool install "earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot@v1.0.0"` (ou pipx).
+earshot ainda não foram ouvidos por ele). O Fernando decidiu em 19/12 que ele entra como segunda opinião do som: `npm run ouvir` (ver AGENTS.md).
 
 ## Sugestão de ordem
-1. earshot como segunda opinião do som (testado; falta a decisão de adotar).
+1. earshot como segunda opinião do som (entrou: `npm run ouvir`).
 2. QA do video-director dentro do `quadros` (código pequeno e grátis).
 3. Mascote do opsonia com o MCP do Blender e os elements do Higgsfield na mesa.
 4. reelmimic quando for a vez de "copiar o estilo de um vídeo de referência".
