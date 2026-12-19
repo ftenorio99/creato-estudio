@@ -113,6 +113,20 @@ export function acharGrade(db, { passo = PASSO, bpm } = {}) {
   return comum.contraste >= 0.9 * geral.contraste ? comum : geral;
 }
 
+// Instante do primeiro som da música (primeira janela a menos de 30 dB do pico): música gerada e trecho montado
+// pelo editar começam na batida 1, então ele desempata grades parecidas.
+export function primeiroSom(db, passo = PASSO) {
+  const pico = Math.max(...db), i = db.findIndex((v) => v > pico - 30);
+  return i < 0 ? 0 : i * passo;
+}
+
+// Distância de t até a batida mais próxima de uma grade de período P e fase `fase`.
+const longe = (t, P, fase) => { const d = (((t - fase) % P) + P) % P; return Math.min(d, P - d); };
+// Empate: nota a pelo menos 90% da melhor (fase) ou 93% (começo do compasso). Medido em 18/12/2026: nas trilhas com
+// bumbo sincopado a grade meio tempo ao lado deu 95–99% e os tempos 1 e 4, 94–99%; nas outras a fase vizinha ficou
+// abaixo de 75%, e um tempo forte só 8 dB acima dos outros já fica em 91%.
+const EMPATE_FASE = 0.9, EMPATE_COMPASSO = 0.93;
+
 function gradeEntre(db, passo, min, max) {
   const ataques = db.map((v, i) => (i ? Math.max(0, v - db[i - 1]) : 0)), duracao = db.length * passo;
   let melhor = { s: 0, bpm: min, fase: 0 };
@@ -145,14 +159,18 @@ function gradeEntre(db, passo, min, max) {
       melhor = { s: nota(ataques, P, fase - P * Math.floor(fase / P), passo), bpm: 60 / P, fase: fase - P * Math.floor(fase / P) };
     }
   }
+  // Batida ou contratempo: com bumbo sincopado, a grade meio tempo ao lado empata (trilha do "Da nota à lista",
+  // 18/12/2026, que dava 0,24 s de diferença em todos os cortes). No empate, fica a que passa pelo primeiro som.
+  const t0 = primeiroSom(db, passo), Pm = 60 / melhor.bpm, meio = (melhor.fase + Pm / 2) % Pm, sMeio = nota(ataques, Pm, meio, passo);
+  if (sMeio >= EMPATE_FASE * melhor.s && longe(t0, Pm, meio) < longe(t0, Pm, melhor.fase)) melhor = { ...melhor, s: Math.max(melhor.s, sMeio), fase: meio };
   const P = 60 / melhor.bpm, outras = [];
   for (let fase = 0; fase < P; fase += 0.01) outras.push(nota(ataques, P, fase, passo));
   const media = outras.reduce((a, c) => a + c, 0) / outras.length;
   const batidas = [];
   for (let t = melhor.fase; t < duracao; t += P) batidas.push(r1(t));
-  // O compasso começa no tempo (de 4) com os ataques mais fortes.
-  const forca = [0, 1, 2, 3].map((k) => nota(ataques, 4 * P, melhor.fase + k * P, passo));
-  const k = forca.indexOf(Math.max(...forca));
+  // O compasso começa no tempo (de 4) com os ataques mais fortes; no empate, no que passa pelo primeiro som.
+  const forca = [0, 1, 2, 3].map((k) => nota(ataques, 4 * P, melhor.fase + k * P, passo)), topo = Math.max(...forca);
+  const k = [0, 1, 2, 3].filter((j) => forca[j] >= EMPATE_COMPASSO * topo).sort((a, b) => longe(t0, 4 * P, melhor.fase + a * P) - longe(t0, 4 * P, melhor.fase + b * P))[0];
   return { bpm: r1(melhor.bpm), batidas, compassos: batidas.filter((_, i) => i % 4 === k), contraste: r1(media ? melhor.s / media : 0) };
 }
 

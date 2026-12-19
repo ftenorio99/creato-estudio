@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { cortesDoMeta, escolherBpm, montarPedido, volumes, acharGrade, compararCortes, conferir, analisar, pedido } from './trilha.mjs';
+import { cortesDoMeta, escolherBpm, montarPedido, volumes, acharGrade, compararCortes, conferir, analisar, pedido, primeiroSom } from './trilha.mjs';
 
 const META = { operacao: 'video-promo', duracao: 27, fotos: ['a', 'b', 'c', 'd', 'e', 'f'], frases: ['Um', 'Dois'] };
 
@@ -43,6 +43,20 @@ test('trilha: acha a grade de batidas e os compassos', () => {
   assert.ok(g.contraste >= 4, `contraste ${g.contraste}`);
   const ruido = new Int16Array(11000 * 6).map((_, i) => Math.round(Math.sin(i * 0.05) * 3000)); // som contínuo, sem ataques
   assert.ok(acharGrade(volumes(Buffer.from(ruido.buffer))).contraste < 4);
+});
+
+// Bumbo sincopado: batida em 0, 1, 1,5... e contratempo forte em 0,25 e 0,75 de cada segundo, como na trilha do
+// "Da nota à lista" (18/12/2026). A grade e o compasso devem começar no primeiro som, não no contratempo.
+test('trilha: no empate entre batida e contratempo, vence a grade do primeiro som', () => {
+  const taxa = 11000, pcm = new Int16Array(taxa * 12);
+  const bater = (t, amp) => { const ini = Math.round(t * taxa); for (let i = ini; i < Math.min(pcm.length, ini + 400); i++) pcm[i] = i % 2 ? amp : -amp; };
+  for (let s = 0; s < 12; s++) { bater(s, 12000); bater(s + 0.5, 12000); bater(s + 0.25, 12000); bater(s + 0.75, 12000); }
+  for (let s = 0; s < 12; s += 0.5) bater(s + 0.125, 3000); // chimbal leve, para não ser só pulso
+  const g = acharGrade(volumes(Buffer.from(pcm.buffer)), { bpm: 120 });
+  const fora = (t, P) => Math.min(t % P, P - (t % P)); // distância até a grade que passa pelo 0
+  assert.ok(fora(g.batidas[0], 0.5) <= 0.02, `fase ${g.batidas[0]}`);
+  assert.ok(fora(g.compassos[0], 2) <= 0.02, `compasso ${g.compassos[0]}`);
+  assert.equal(primeiroSom(volumes(Buffer.from(pcm.buffer))), 0);
 });
 
 test('trilha: compara cortes com as batidas', () => {
