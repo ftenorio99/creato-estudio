@@ -4,7 +4,7 @@ Regras fixas para toda peça do skopia. Mudar uma regra é decisão do Fernando,
 
 ## Mensagem
 - O que é: um painel de mesa num celular deitado em paisagem, lido de relance (σκοπιά, mirante).
-- Promessa: "Seu painel de mesa. Tudo de relance." É o slogan de fechamento.
+- Promessa: "Dashboard de mesa, do dia a dia." É o slogan de fechamento (escolhido pelo Fernando em 18/12/2026; substituiu "Seu painel de mesa. Tudo de relance.").
 - Provas que podem aparecer: os painéis Hoje, Clima, Tarefas (vindas do kairo, concluídas com um toque), Foco (pomodoro), Música e o modo noturno.
 - Nunca mostrar o que o skopia não faz: criar ou editar eventos, montar dashboards livres, widgets genéricos, app nativo.
 
