@@ -8,6 +8,8 @@ Objetivo: o símbolo do projeto (a ampulheta do kairo, o halter do kineo, a cest
 
 Base: o guia de animação de personagem do ClaudeAnimationBase (github.com/JohnHeibel/ClaudeAnimationBase, MIT), reescrito para o nosso motor (HyperFrames + GSAP, SVG). O personagem de lá (Clawd) é da Anthropic: não usar, nem como referência visual.
 
+Para um filme com o mascote 3D, use também o [roteiro de produção no Blender](PRODUCAO-3D.md). As instruções de SVG e GSAP abaixo valem para a produção em 2D.
+
 ## Antes de começar
 1. Ler `clientes/<cliente>/identidade.md` e a `linha-editorial.md` do projeto. Ela manda: se pedir legenda ou slogan, entram, mesmo que esta receita prefira sem texto.
 2. **Folha de modelo do mascote** (uma vez por projeto, guardada em `clientes/<cliente>/projetos/<projeto>/marca/mascote/`):
