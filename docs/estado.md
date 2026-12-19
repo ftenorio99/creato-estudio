@@ -42,6 +42,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`, `mascote`
 - Filmes curtos novos para outro app: ideia do Fernando, app a decidir depois.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só depois de fechar as pendências e ter mais exemplos feitos (decisão do Fernando em 18/12).
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
+- Pesquisa de 19/12 (projetos parecidos, skills, MCPs e ferramentas) em `docs/pesquisa-ferramentas.md`. O earshot foi testado como segunda opinião do som e acertou a grade do "Da nota à lista"; falta o Fernando decidir se ele entra no estúdio.
 - Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1). Primeiro filme no fluxo novo feito em 18/12 ("Para onde foi o dinheiro?", opsonia). No sandbox do Claude Code a biblioteca não cabe em `~/lemo-opuscar` nem instala pacotes (o cache `~/.npm` é só leitura): usar `LEMO_OPUSCAR_HOME` numa pasta temporária; para tratamento e storyboard os pacotes não fazem falta (os quadros saem em HTML com os tokens da marca).
 
 ## Onde estão os vídeos de teste
