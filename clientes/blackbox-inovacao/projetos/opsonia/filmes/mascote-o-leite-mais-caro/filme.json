@@ -1,0 +1,12 @@
+{
+  "app": "opsonia",
+  "titulo": "O leite mais caro",
+  "formato": "16:9",
+  "duracao": 14,
+  "fontes": ["Archivo.ttf", "JetBrainsMono-Medium.ttf", "JetBrainsMono-Bold.ttf"],
+  "arquivos": {},
+  "pecas": { "mascote-3d.mp4": "opsonia-leite-mascote-3d-v1.mp4" },
+  "cortes": [10],
+  "fim": 10,
+  "trilha": "Ainda sem trilha."
+}
