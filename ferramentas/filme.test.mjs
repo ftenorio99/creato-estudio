@@ -31,6 +31,20 @@ test('filme: carrega fontes e arquivos e usa a pasta de trabalho do projeto', ()
   assert.throws(() => carregarFilme({ cliente: '../x', projeto: 'app', filme: 'um-dia', raiz }), /inválido/);
 });
 
+test('filme: copia peças da pasta de trabalho, fora do Git', () => {
+  const raiz = raizComFilme();
+  const f = join(raiz, 'clientes/acme/projetos/app/filmes/um-dia/filme.json');
+  const meta = JSON.parse(readFileSync(f, 'utf8'));
+  writeFileSync(f, JSON.stringify({ ...meta, pecas: { 'mascote.mp4': 'cena/mascote-v1.mp4' } }));
+  assert.throws(() => carregarFilme({ cliente: 'acme', projeto: 'app', filme: 'um-dia', raiz }), /Peça do filme não encontrada: projetos\/acme-app\/pecas\/cena\/mascote-v1.mp4/);
+  mkdirSync(join(raiz, 'projetos/acme-app/pecas/cena'), { recursive: true });
+  writeFileSync(join(raiz, 'projetos/acme-app/pecas/cena/mascote-v1.mp4'), 'mp4');
+  const r = carregarFilme({ cliente: 'acme', projeto: 'app', filme: 'um-dia', raiz });
+  assert.deepEqual(r.copias.map((c) => c.para), ['fonts/Texto.ttf', 'app-simbolo.svg', 'mascote.mp4']);
+  writeFileSync(f, JSON.stringify({ ...meta, pecas: { 'x.mp4': '../segredo.mp4' } }));
+  assert.throws(() => carregarFilme({ cliente: 'acme', projeto: 'app', filme: 'um-dia', raiz }), /não encontrada/);
+});
+
 test('filme: renderiza com metadados de cortes para a trilha', () => {
   const raiz = raizComFilme();
   const executar = (args, pasta) => { if (args[0] === 'render') writeFileSync(join(pasta, 'render.mp4'), 'mp4'); return { ok: true, saida: '' }; };

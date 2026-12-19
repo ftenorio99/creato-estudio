@@ -38,6 +38,12 @@ export function carregarFilme({ cliente, projeto, filme, raiz = RAIZ }) {
     if (!existsSync(de) || rel.includes('..')) throw new Error(`Arquivo do filme não encontrado: ${rel}`);
     copias.push({ de, para });
   }
+  // Peças pesadas (vídeo do Blender, por exemplo) ficam fora do Git, em projetos/<trabalho>/pecas/.
+  for (const [para, rel] of Object.entries(meta.pecas ?? {})) {
+    const de = join(raiz, 'projetos', trabalho, 'pecas', rel);
+    if (rel.includes('..') || !existsSync(de)) throw new Error(`Peça do filme não encontrada: projetos/${trabalho}/pecas/${rel}`);
+    copias.push({ de, para });
+  }
   if (!(meta.duracao > 0)) throw new Error('filme.json precisa de "duracao" em segundos');
   return { html: readFileSync(join(dir, 'index.html'), 'utf8'), meta, copias, trabalho };
 }
