@@ -2,7 +2,7 @@
 import {copyFileSync,constants,existsSync,writeFileSync} from 'node:fs';
 import {join,resolve,basename} from 'node:path';
 import {execFileSync as run} from 'node:child_process';
-const [origem,formato,versao]=process.argv.slice(2);
+const [origem,formato,versao,pai='mascote-o-leite-mais-caro-16x9-v3.mp4',cena='opsonia-leite-anim-v2.blend']=process.argv.slice(2);
 const horizontal=formato==='16x9';
 if(!['16x9','9x16'].includes(formato)||!/^\d+$/.test(versao))throw Error('Informe pasta de quadros, formato e versão.');
 const nome='mascote-o-leite-mais-caro-'+formato;
@@ -25,7 +25,7 @@ const [v]=streams;
 if(streams.length!==1||v.nb_frames!=='420'||v.r_frame_rate!=='30/1'||Number(v.duration)!==14||
    v.width!==(horizontal?1920:1080)||v.height!==(horizontal?1080:1920))throw Error('Confira os fluxos.');
 run('ffmpeg',['-v','error','-xerror','-i',arquivo,'-f','null','-']);
-meta(arquivo,{pai:'mascote-o-leite-mais-caro-16x9-v3.mp4',cena:'opsonia-leite-anim-v2.blend',formato,
+meta(arquivo,{pai,cena,formato,
   filme:'mascote-o-leite-mais-caro',operacao:'Montagem do mascote 3D',cortes:[10],fim:10,duracao:14,fps:30,audio:false});
 copyFileSync(join(origem,'q0114.png'),capa,constants.COPYFILE_EXCL);
 meta(capa,{pai:basename(arquivo),quadro:114});
