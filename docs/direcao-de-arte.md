@@ -13,6 +13,8 @@ Escrever no `brief.md` do projeto, em cinco linhas:
 ## 2. Crítica (antes de entregar)
 Rodar `node ferramentas/quadros.mjs <projeto> <video.mp4>` e olhar a folha de quadros. Para imagem, olhar a própria peça em tamanho de celular.
 
+No vídeo pronto, rodar também `node ferramentas/quadros.mjs <projeto> <video.mp4> --qa`. Toda **falha** se conserta antes de entregar (quadro 0 liso, piscada de um quadro, corte mais de 0,2 s fora do plano, volume fora de -16 LUFS ±1 ou pico acima de -1 dBTP). Cada **aviso** se olha nos quadros: pode ser de propósito. Os números pegam o que está quebrado, não o que está feio; por isso olhar também a folha do celular (o texto principal se lê a 360 px?) e a dos 3 primeiros segundos (sem som, dá para dizer o que é?).
+
 Responder com sim ou não, e corrigir cada não:
 - **Hierarquia:** dá para dizer em um segundo o que é mais importante em cada quadro?
 - **Leitura:** todo texto tem contraste com o fundo e cabe no tempo em que fica na tela?

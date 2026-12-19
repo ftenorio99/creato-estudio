@@ -64,7 +64,7 @@ earshot ainda não foram ouvidos por ele). O Fernando decidiu em 19/12 que ele e
 
 ## Sugestão de ordem
 1. earshot como segunda opinião do som (entrou: `npm run ouvir`).
-2. QA do video-director dentro do `quadros` (código pequeno e grátis).
+2. QA do video-director dentro do `quadros` (entrou: `quadros --qa`).
 3. Mascote do opsonia com o MCP do Blender e os elements do Higgsfield na mesa.
 4. reelmimic quando for a vez de "copiar o estilo de um vídeo de referência".
 5. Fase 5: openfilm, Videohub e v2 ao lado do Open Design e do OpenStudio.
