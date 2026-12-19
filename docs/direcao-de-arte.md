@@ -21,6 +21,7 @@ Responder com sim ou não, e corrigir cada não:
 - **Sobras:** existe algum elemento que pode sair sem fazer falta? Se sim, sai.
 - **Consistência:** mesma cor, mesma fonte e mesmo alinhamento do começo ao fim?
 - **Movimento:** cada animação tem uma razão (entrar, destacar, sair)? Nada se mexe só para se mexer.
+- **Som** (vídeo com música): `npm run ouvir -- <projeto> <video.mp4> --critica` dá a segunda opinião do earshot, ouvindo no PC: os cortes caem na grade de batidas? Há um ataque em cada corte? A crítica contra filmes de lançamento é conselho; o alvo de -16 LUFS e o final que se apaga no símbolo são escolhas do estúdio. Quem decide é o ouvido do Fernando.
 
 ## Vocabulário para o prompt de imagem
 Depois das cinco linhas, o prompt de imagem (`imagem-gerar`) fica melhor com termos que o modelo reconhece. Escolha **um** de cada linha, no máximo; misturar dois looks ou duas luzes deixa o resultado genérico. Termos em inglês, porque os modelos foram treinados assim. Seleção a partir da lista "112 códigos para imagens" (Human Academy), com descrições nossas.
