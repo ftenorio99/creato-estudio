@@ -2,7 +2,10 @@
 
 Modelo montado em 19/12/2026 pelo MCP do Blender a partir das medidas da folha de modelo v2 (1 unidade da folha = 5 mm; a cesta tem 74 cm de largura e cerca de 95 cm até o topo da alça). Os arquivos ficam no PC, em `projetos/blackbox-opsonia/pecas/`:
 
-- `opsonia-mascote-v5.blend`: o padrão, na pose de descanso. Salve uma cópia por tomada; nunca salve por cima.
+- `opsonia-mascote-v6.blend` é o padrão para as próximas cenas. Faça uma cópia por tomada.
+- `opsonia-folha-v1.blend` reúne as 30 vistas da folha 3D nos quadros 0–29.
+- `opsonia-leite-anim-v2.blend` é a atuação de “O leite mais caro”, com corredor, luz e embalagem.
+- `opsonia-mascote-v5.blend`: base original em pose de descanso.
 - Versões anteriores, para consulta: v2 (alça e borda grossas, como a folha 2D), v3 e v4 (afinadas aos poucos, com a borda ainda saliente).
 - `opsonia-mascote-v1.blend`: o mesmo modelo salvo por engano na pose de teste (contente, dando tchau). Não usar como base.
 
@@ -28,3 +31,15 @@ Peças rígidas presas aos ossos (sem pesos de pele). Os ossos apontam para cima
 - Pose de tchau com o IK, piscada, compressão do corpo e alça inclinada: as peças seguem os ossos e voltam ao lugar ao zerar a pose.
 - Render no Eevee, 800 px, em cerca de 1 s.
 - A iluminação de estúdio do MCP deixa a alça e a borda quase brancas: no filme, acertar a luz para o #d6e6fb continuar azul-claro.
+
+## Usar a V6 no Blender
+
+Abra uma cópia de `opsonia-mascote-v6.blend`. Selecione a armadura `opsonia | Controles` e abra o Editor de ações. A pose inicial é neutra. As vinte ações com prefixo `opsonia |` incluem dez expressões e dez poses ou gestos. Andar vai de 0 a 30, Acenar de 0 a 41 e Pular de 0 a 31. As demais são poses no quadro zero. Cada ação guarda o corpo inteiro. Duplique a ação antes de editar e use os canais específicos se quiser combinar um gesto com outro rosto.
+
+As propriedades personalizadas da armadura controlam cinco formas da boca, com valores de 0 a 1. Os olhos e as sobrancelhas usam os ossos originais. Os três itens Leite, Maçã e Pão também ficam na armadura. Em zero eles somem. Em um ficam no tamanho da pose Com compras. A pose Segurar deixa as mãos livres para você posicionar um objeto.
+
+A cesta tem 19 ossos. Os círculos nos pulsos e nas guias servem para posicionar as mãos e orientar a dobra dos cotovelos. Os polegares acompanham as mãos. A iluminação da V6 foi ajustada para fundo escuro, mantendo o azul da alça e da borda. O desenho da marca na tela final continua sendo o oficial.
+
+Na cena do leite, o balanço da alça combina a atuação original com uma mola amortecida calculada a partir da aceleração e inclinação da cesta. A caixa segue a posição da mão durante a pega. A trajetória foi gravada quadro a quadro, com a restrição antiga desativada para evitar o deslocamento duplo. A queda usa as chaves de animação da cena. Em outra tomada os movimentos da alça e da embalagem precisam ser adaptados.
+
+Os vídeos, a folha e os recortes ficam em `projetos/blackbox-opsonia/saida` no PC. O pacote Blender também inclui o arquivo da folha e a cena do filme. Os comandos de reprodução estão em [3d/LEIAME.md](3d/LEIAME.md).

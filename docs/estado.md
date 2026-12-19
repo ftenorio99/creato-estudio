@@ -37,6 +37,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`, `mascote`
 - **GSAP na checagem**: o HyperFrames barra `transform` no CSS de um elemento que o GSAP anima; ponha o estado inicial com `tl.set` no tempo 0. Um `fromTo` que começa depois do 0 aplica o estado inicial já no quadro 0: use `immediateRender: false`.
 
 ## Pendências
+- [Mascote 3D do opsonia](../clientes/blackbox-inovacao/projetos/opsonia/marca/mascote/PADRAO-3D.md) em revisão. V6 com 19 ossos, vinte ações e compras opcionais. Folha com trinta vistas e “O leite mais caro” em 16:9 e 9:16, 14 segundos sem áudio por decisão do Fernando.
 - Opsonia: linha editorial decidida pelo Fernando em 18/12 (lista de compras com memória; não é comparador de preços). A última legenda do "Para onde foi o dinheiro?" virou "A próxima lista, já somada." (final v2, com a mesma trilha). A interface segue a do "Da nota à lista" nos dois filmes: barra com 5 abas e as mesmas lojas (final v3). Falta: o mascote do opsonia, como o do kairo (pedido do Fernando em 18/12, no lugar das histórias 2 e 3, que saíram).
 - Linhas editoriais do kairo e do skopia revisadas pelo Fernando em 18/12: o kairo deixou de dizer "para uma pessoa"; o slogan do skopia virou "Dashboard de mesa, do dia a dia.". O filme do skopia foi renderizado de novo com o slogan novo em 19/12, no PC (`projetos/blackbox-skopia/saida/skopia-painel-16x9-v1.mp4`). Ficou sem música por decisão do Fernando; a trilha aprovada antes está na biblioteca da nuvem.
 - Filmes curtos novos para outro app: ideia do Fernando, app a decidir depois.
