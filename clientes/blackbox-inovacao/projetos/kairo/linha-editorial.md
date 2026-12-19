@@ -3,7 +3,7 @@
 Regras fixas para toda peça do kairo. Mudar uma regra é decisão do Fernando, registrada aqui.
 
 ## Mensagem
-- O que é: agenda e tarefas num lugar só, para uma pessoa.
+- O que é: agenda e tarefas num lugar só. Linha revisada pelo Fernando em 18/12/2026 (saiu "para uma pessoa").
 - Promessa: "Agenda e tarefas num lugar só." É o slogan de fechamento; não inventar outro.
 - Provas que podem aparecer: visão do dia (eventos e tarefas juntos), captura em linguagem natural ("dentista hoje 15h"), lembrete na hora certa, tarefas concluídas com progresso.
 - Nunca mostrar o que o kairo não faz: compartilhamento, convites de outras pessoas, sincronização com o Google, anexos.
