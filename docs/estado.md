@@ -38,7 +38,7 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`, `mascote`
 
 ## Pendências
 - Opsonia: linha editorial decidida pelo Fernando em 18/12 (lista de compras com memória; não é comparador de preços). A última legenda do "Para onde foi o dinheiro?" virou "A próxima lista, já somada." (final v2, com a mesma trilha). A interface segue a do "Da nota à lista" nos dois filmes: barra com 5 abas e as mesmas lojas (final v3). Falta: o mascote do opsonia, como o do kairo (pedido do Fernando em 18/12, no lugar das histórias 2 e 3, que saíram).
-- Linhas editoriais do kairo e do skopia revisadas pelo Fernando em 18/12: o kairo deixou de dizer "para uma pessoa"; o slogan do skopia virou "Dashboard de mesa, do dia a dia.". Falta renderizar de novo o filme do skopia, que já tem o slogan novo na fonte (`npm run filme -- blackbox-inovacao skopia skopia-painel`, no PC).
+- Linhas editoriais do kairo e do skopia revisadas pelo Fernando em 18/12: o kairo deixou de dizer "para uma pessoa"; o slogan do skopia virou "Dashboard de mesa, do dia a dia.". O filme do skopia foi renderizado de novo com o slogan novo em 19/12, no PC (`projetos/blackbox-skopia/saida/skopia-painel-16x9-v1.mp4`). Ficou sem música por decisão do Fernando; a trilha aprovada antes está na biblioteca da nuvem.
 - Filmes curtos novos para outro app: ideia do Fernando, app a decidir depois.
 - Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só depois de fechar as pendências e ter mais exemplos feitos (decisão do Fernando em 18/12).
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
