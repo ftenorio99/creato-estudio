@@ -8,7 +8,8 @@
 // Instalar uma vez no PC (cerca de 1,1 GB de modelos abertos, que depois rodam offline):
 //   uv tool install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot@v1.0.0" && earshot doctor --fetch
 import { spawnSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
+import { accessSync, constants, existsSync, mkdirSync, symlinkSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { RAIZ, validarNome, pastaPecas, acharPeca, lerArgs, ehPrincipal } from './lib/pecas.mjs';
 import { cortesDoMeta, lerVideo } from './trilha.mjs';
@@ -17,9 +18,24 @@ const INSTALAR = 'uv tool install "earshot[listen] @ git+https://github.com/Leon
 // Ajustes da crítica que contrariam escolhas do estúdio: o volume de -16 LUFS (redes) e o final que se apaga no símbolo.
 const ESCOLHAS = { lufs_i: 'o estúdio usa -16 LUFS de propósito', end_lu: 'o final se apaga no símbolo de propósito' };
 
+// O earshot grava o áudio decodificado na pasta dele. Se ela não aceita escrita (a sandbox do Claude Code), usa uma
+// pasta temporária com um atalho para os modelos já baixados, que só são lidos.
+export function pastaDoEarshot({ env = process.env, temp = tmpdir() } = {}) {
+  const casa = env.EARSHOT_HOME || join(homedir(), '.cache', 'earshot');
+  try { accessSync(casa, constants.W_OK); return casa; } catch {}
+  const alt = join(temp, 'creato-earshot');
+  mkdirSync(alt, { recursive: true });
+  if (existsSync(join(casa, 'hf')) && !existsSync(join(alt, 'hf'))) symlinkSync(join(casa, 'hf'), join(alt, 'hf'));
+  return alt;
+}
+
 function executar(bin, args) {
-  // Offline: os modelos já estão no cache; o cache do numba vai para uma pasta gravável (a sandbox não grava no pacote).
-  const env = { ...process.env, EARSHOT_OFFLINE: '1', HF_HUB_OFFLINE: '1', NUMBA_CACHE_DIR: process.env.NUMBA_CACHE_DIR || join(tmpdir(), 'creato-numba') };
+  // Offline: os modelos já estão no cache; caches do numba e do Hugging Face em pastas graváveis.
+  const t = tmpdir();
+  const env = {
+    ...process.env, EARSHOT_OFFLINE: '1', HF_HUB_OFFLINE: '1', EARSHOT_HOME: pastaDoEarshot({ temp: t }),
+    NUMBA_CACHE_DIR: process.env.NUMBA_CACHE_DIR || join(t, 'creato-numba'), HF_HOME: process.env.HF_HOME || join(t, 'creato-hf'),
+  };
   const r = spawnSync(bin, args, { encoding: 'utf8', env, maxBuffer: 64 * 1024 * 1024 });
   if (r.error?.code === 'ENOENT') throw new Error(`earshot não instalado. No PC: ${INSTALAR}`);
   return r;

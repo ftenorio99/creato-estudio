@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ouvir, argumentosTimeline, resumirTimeline, resumirCritica, marcosDoVideo } from './ouvir.mjs';
+import { ouvir, argumentosTimeline, resumirTimeline, resumirCritica, marcosDoVideo, pastaDoEarshot } from './ouvir.mjs';
 
 // Trechos do JSON real do earshot 1.0.0 no "Da nota à lista" (19/12/2026).
 const TIMELINE = {
@@ -66,4 +66,16 @@ test('ouvir: chama o earshot com os cortes, a música e a crítica', () => {
   const falha = () => ({ status: 1, stderr: 'earshot timeline: error: no audio stream' });
   assert.throws(() => ouvir({ projeto: 'p', video: 'filme-v1.mp4', raiz: r, rodar: falha }), /timeline falhou: earshot timeline: error: no audio/);
   assert.throws(() => ouvir({ projeto: 'p', video: 'filme-v1.mp4', raiz: r, bin: 'earshot-que-nao-existe-x' }), /earshot não instalado/);
+});
+
+test('ouvir: pasta do earshot só para leitura vira uma temporária com os modelos ligados', () => {
+  const r = mkdtempSync(join(tmpdir(), 'ouvir-casa-')), casa = join(r, 'casa'), temp = join(r, 'temp');
+  mkdirSync(join(casa, 'hf'), { recursive: true }); mkdirSync(temp);
+  assert.equal(pastaDoEarshot({ env: { EARSHOT_HOME: casa }, temp }), casa);
+  chmodSync(casa, 0o555);
+  try {
+    const alt = pastaDoEarshot({ env: { EARSHOT_HOME: casa }, temp });
+    assert.equal(alt, join(temp, 'creato-earshot'));
+    assert.ok(existsSync(join(alt, 'hf')));
+  } finally { chmodSync(casa, 0o755); }
 });
