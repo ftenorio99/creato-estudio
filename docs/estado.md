@@ -37,9 +37,10 @@ Receitas: `anuncio-imagem`, `promo-video`, `explicativo`, `filme-app`, `mascote`
 - **GSAP na checagem**: o HyperFrames barra `transform` no CSS de um elemento que o GSAP anima; ponha o estado inicial com `tl.set` no tempo 0. Um `fromTo` que começa depois do 0 aplica o estado inicial já no quadro 0: use `immediateRender: false`.
 
 ## Pendências
-- Opsonia: linha editorial decidida pelo Fernando em 18/12 (lista de compras com memória; não é comparador de preços). A última legenda do "Para onde foi o dinheiro?" virou "A próxima lista, já somada." (final v2, com a mesma trilha). A interface segue a do "Da nota à lista" nos dois filmes: barra com 5 abas e as mesmas lojas (final v3). Falta: as histórias 2 ("Um produto, seis meses") e 3 ("Mês fechado").
-- O Fernando revisar as linhas editoriais do kairo e do skopia.
-- Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só quando o Fernando pedir.
+- Opsonia: linha editorial decidida pelo Fernando em 18/12 (lista de compras com memória; não é comparador de preços). A última legenda do "Para onde foi o dinheiro?" virou "A próxima lista, já somada." (final v2, com a mesma trilha). A interface segue a do "Da nota à lista" nos dois filmes: barra com 5 abas e as mesmas lojas (final v3). Falta: o mascote do opsonia, como o do kairo (pedido do Fernando em 18/12, no lugar das histórias 2 e 3, que saíram).
+- Linhas editoriais do kairo e do skopia revisadas pelo Fernando em 18/12: o kairo deixou de dizer "para uma pessoa"; o slogan do skopia virou "Dashboard de mesa, do dia a dia.". Falta renderizar de novo o filme do skopia, que já tem o slogan novo na fonte (`npm run filme -- blackbox-inovacao skopia skopia-painel`, no PC).
+- Filmes curtos novos para outro app: ideia do Fernando, app a decidir depois.
+- Fase 5 (painel visual): candidatos Open Design (Apache-2.0, desktop, usa o Claude Code local) ou adaptar a interface do OpenStudio. Só depois de fechar as pendências e ter mais exemplos feitos (decisão do Fernando em 18/12).
 - Ideias ainda não feitas (doc "Ideias do kb-vault"): copiar o estilo de um vídeo de referência, vocabulário de movimento, checagem de continuidade do produto.
 - Biblioteca de estilos: plugin do Lemo-Opuscar instalado no PC em 18/12 (FFmpeg 8.0.1). Primeiro filme no fluxo novo feito em 18/12 ("Para onde foi o dinheiro?", opsonia). No sandbox do Claude Code a biblioteca não cabe em `~/lemo-opuscar` nem instala pacotes (o cache `~/.npm` é só leitura): usar `LEMO_OPUSCAR_HOME` numa pasta temporária; para tratamento e storyboard os pacotes não fazem falta (os quadros saem em HTML com os tokens da marca).
 
