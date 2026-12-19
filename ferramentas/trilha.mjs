@@ -209,7 +209,7 @@ function executar(bin, args) {
   return r;
 }
 
-function lerVideo(raiz, projeto, video) {
+export function lerVideo(raiz, projeto, video) {
   const saida = join(raiz, 'projetos', validarNome(projeto, 'Nome de projeto'), 'saida');
   const origem = acharPeca(saida, video?.replace(/^saida\//, ''));
   const metaArq = origem.caminho.replace(/\.[^.]+$/, '.json');

@@ -25,6 +25,7 @@
     "narrar": "node ferramentas/narrar.mjs",
     "finalizar": "node ferramentas/finalizar.mjs",
     "trilha": "node ferramentas/trilha.mjs",
+    "ouvir": "node ferramentas/ouvir.mjs",
     "filme": "node ferramentas/filme.mjs",
     "test": "node --test",
     "skills": "hyperframes skills update"
